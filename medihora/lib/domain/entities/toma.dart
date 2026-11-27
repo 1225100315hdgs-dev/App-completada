@@ -10,6 +10,8 @@ class Toma {
     required this.estado,
     this.fechaHoraConfirmacion,
     this.origenConfirmacion,
+    this.estadoAnterior,
+    this.fechaHoraCorreccion,
   });
 
   final String id;
@@ -19,10 +21,18 @@ class Toma {
   final DateTime? fechaHoraConfirmacion;
   final OrigenConfirmacion? origenConfirmacion;
 
+  /// Si la toma se corrigió, el estado que tenía antes (el registro anterior se conserva).
+  final EstadoToma? estadoAnterior;
+  final DateTime? fechaHoraCorreccion;
+
+  bool get corregida => estadoAnterior != null;
+
   Toma copyWith({
     EstadoToma? estado,
     DateTime? fechaHoraConfirmacion,
     OrigenConfirmacion? origenConfirmacion,
+    EstadoToma? estadoAnterior,
+    DateTime? fechaHoraCorreccion,
   }) {
     return Toma(
       id: id,
@@ -31,6 +41,8 @@ class Toma {
       estado: estado ?? this.estado,
       fechaHoraConfirmacion: fechaHoraConfirmacion ?? this.fechaHoraConfirmacion,
       origenConfirmacion: origenConfirmacion ?? this.origenConfirmacion,
+      estadoAnterior: estadoAnterior ?? this.estadoAnterior,
+      fechaHoraCorreccion: fechaHoraCorreccion ?? this.fechaHoraCorreccion,
     );
   }
 }

@@ -10,6 +10,7 @@ class AlertaCuidador {
     required this.cuidadorId,
     required this.fechaHoraEnvio,
     required this.estado,
+    this.tipo = TipoAlerta.omitida,
     this.atendidaEn,
     this.medio,
     this.nota,
@@ -21,6 +22,9 @@ class AlertaCuidador {
   final DateTime fechaHoraEnvio;
   final EstadoAlerta estado;
 
+  /// Causa del envío: toma sin confirmar u omitida.
+  final TipoAlerta tipo;
+
   /// Cuándo el cuidador registró que ya se comunicó con la persona.
   final DateTime? atendidaEn;
   final MedioContacto? medio;
@@ -28,13 +32,19 @@ class AlertaCuidador {
 
   bool get atendida => atendidaEn != null;
 
-  AlertaCuidador copyWith({DateTime? atendidaEn, MedioContacto? medio, String? nota}) {
+  AlertaCuidador copyWith({
+    EstadoAlerta? estado,
+    DateTime? atendidaEn,
+    MedioContacto? medio,
+    String? nota,
+  }) {
     return AlertaCuidador(
       id: id,
       tomaId: tomaId,
       cuidadorId: cuidadorId,
       fechaHoraEnvio: fechaHoraEnvio,
-      estado: estado,
+      estado: estado ?? this.estado,
+      tipo: tipo,
       atendidaEn: atendidaEn ?? this.atendidaEn,
       medio: medio ?? this.medio,
       nota: nota ?? this.nota,

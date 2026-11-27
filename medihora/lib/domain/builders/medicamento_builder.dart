@@ -26,6 +26,24 @@ class MedicamentoBuilder {
   DateTime? _fechaAlta;
   DateTime? _fechaInicio;
   int? _duracionDias;
+  bool _activo = true;
+  List<Horario> _adicionales = const <Horario>[];
+  double? _existencias;
+
+  MedicamentoBuilder conHorariosAdicionales(List<Horario> horarios) {
+    _adicionales = horarios;
+    return this;
+  }
+
+  MedicamentoBuilder conExistencias(double? existencias) {
+    _existencias = existencias;
+    return this;
+  }
+
+  MedicamentoBuilder conActivo(bool activo) {
+    _activo = activo;
+    return this;
+  }
 
   MedicamentoBuilder conId(String id) {
     _id = id;
@@ -34,6 +52,20 @@ class MedicamentoBuilder {
 
   MedicamentoBuilder conUsuario(String usuarioId) {
     _usuarioId = usuarioId;
+    return this;
+  }
+
+  String? _catalogoId;
+  String? _creadoPorId;
+
+  /// Medicamento del catálogo del administrador (opcional).
+  MedicamentoBuilder conCatalogo(String? catalogoId) {
+    _catalogoId = catalogoId;
+    return this;
+  }
+
+  MedicamentoBuilder conCreadoPor(String? usuarioId) {
+    _creadoPorId = usuarioId;
     return this;
   }
 
@@ -94,6 +126,9 @@ class MedicamentoBuilder {
         .contains(_horario!.intervaloHoras)) {
       errores.add('Elige un intervalo de toma disponible.');
     }
+    if (_existencias != null && _existencias! < 0) {
+      errores.add('Las existencias no pueden ser negativas.');
+    }
     if (_duracionDias != null && (_duracionDias! < 1 || _duracionDias! > 365)) {
       errores.add('La duración debe ser de 1 a 365 días.');
     }
@@ -117,6 +152,11 @@ class MedicamentoBuilder {
       indicacionAlimento: _indicacion,
       informacionAdicional: (info == null || info.isEmpty) ? null : info,
       fechaAlta: fechaAlta,
+      activo: _activo,
+      horariosAdicionales: _adicionales,
+      existencias: _existencias,
+      catalogoId: _catalogoId,
+      creadoPorId: _creadoPorId,
     );
   }
 }

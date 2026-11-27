@@ -18,6 +18,25 @@ class Dosis {
     'tres': 3.0,
   };
 
+  static final RegExp _soloCantidad = RegExp(
+    r'^(\d+\s*/\s*\d+|\d+(?:[.,]\d+)?|media|medio|una|un|dos|tres)$',
+  );
+
+  /// Lee solo la cantidad: "1", "2.5", "1/2", "media". Null si no es válida.
+  static double? tryParseCantidad(String texto) {
+    final t = texto.trim().toLowerCase();
+    if (!_soloCantidad.hasMatch(t)) return null;
+    return tryParse(t)?.cantidad;
+  }
+
+  /// Arma la dosis desde los dos campos del formulario (cantidad y unidad).
+  static Dosis? desdeCampos(String cantidad, String unidad) {
+    final c = tryParseCantidad(cantidad);
+    final u = unidad.trim().toLowerCase();
+    if (c == null || u.isEmpty) return null;
+    return Dosis(cantidad: c, unidad: u);
+  }
+
   static Dosis? tryParse(String texto) {
     final t = texto.trim().toLowerCase();
     if (t.isEmpty) return null;

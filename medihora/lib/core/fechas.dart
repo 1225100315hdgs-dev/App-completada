@@ -17,3 +17,20 @@ String formatoHora12(int hora, int minuto) {
   final sufijo = hora < 12 ? 'a.m.' : 'p.m.';
   return '${_dos(h12)}:${_dos(minuto)} $sufijo';
 }
+
+/// Edad en años cumplidos en la fecha [hoy].
+int edadEn(DateTime nacimiento, DateTime hoy) {
+  var edad = hoy.year - nacimiento.year;
+  final yaCumplio = hoy.month > nacimiento.month ||
+      (hoy.month == nacimiento.month && hoy.day >= nacimiento.day);
+  if (!yaCumplio) edad--;
+  return edad;
+}
+
+/// Zona horaria como desplazamiento: "UTC-06:00".
+String etiquetaZona(DateTime d) {
+  final o = d.timeZoneOffset;
+  final signo = o.isNegative ? '-' : '+';
+  final min = o.inMinutes.abs();
+  return 'UTC$signo${_dos(min ~/ 60)}:${_dos(min % 60)}';
+}

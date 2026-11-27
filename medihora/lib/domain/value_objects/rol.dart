@@ -1,5 +1,7 @@
-/// Los 3 tipos de usuario de MediHora; cada uno tiene su propio dashboard.
-enum RolUsuario { paciente, cuidador, admin }
+/// Los 4 tipos de usuario de MediHora; cada uno tiene su propio panel.
+/// El rol es global (de la cuenta). La relación concreta con un paciente
+/// (cuidador o profesional) se define con un vínculo autorizado por el paciente.
+enum RolUsuario { paciente, cuidador, profesional, admin }
 
 extension RolUsuarioX on RolUsuario {
   String get etiqueta {
@@ -7,7 +9,9 @@ extension RolUsuarioX on RolUsuario {
       case RolUsuario.paciente:
         return 'Paciente';
       case RolUsuario.cuidador:
-        return 'Cuidador';
+        return 'Familiar o cuidador';
+      case RolUsuario.profesional:
+        return 'Profesional de salud';
       case RolUsuario.admin:
         return 'Administrador';
     }
@@ -16,11 +20,21 @@ extension RolUsuarioX on RolUsuario {
   String get descripcion {
     switch (this) {
       case RolUsuario.paciente:
-        return 'Recibo recordatorios de mis medicinas';
+        return 'Recibo recordatorios y llevo mi tratamiento';
       case RolUsuario.cuidador:
         return 'Acompaño a un familiar y recibo sus alertas';
+      case RolUsuario.profesional:
+        return 'Doy seguimiento a pacientes que me autorizan';
       case RolUsuario.admin:
-        return 'Veo la operación y administro las cuentas';
+        return 'Administro cuentas, catálogos y la operación';
     }
   }
+
+  /// Roles que una persona puede elegir al registrarse.
+  /// El administrador solo se asigna desde el panel de administración.
+  static const List<RolUsuario> registrables = [
+    RolUsuario.paciente,
+    RolUsuario.cuidador,
+    RolUsuario.profesional,
+  ];
 }

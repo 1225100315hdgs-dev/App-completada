@@ -1,12 +1,15 @@
 import 'dart:math';
 
-int _contador = 0;
-final Random _azar = Random();
+final Random _azar = Random.secure();
 
-/// Identificador único simple (suficiente para una app local).
+/// Identificador único con formato UUID v4.
+/// Sirve igual en el modo local y en Supabase (columnas `uuid`).
 String generarId() {
-  _contador++;
-  final tiempo = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
-  final extra = _azar.nextInt(1 << 20).toRadixString(36);
-  return '$tiempo-${_contador.toRadixString(36)}-$extra';
+  final b = List<int>.generate(16, (_) => _azar.nextInt(256));
+  b[6] = (b[6] & 0x0f) | 0x40; // versión 4
+  b[8] = (b[8] & 0x3f) | 0x80; // variante RFC 4122
+  String hex(int i) => b[i].toRadixString(16).padLeft(2, '0');
+  final s = [for (var i = 0; i < 16; i++) hex(i)].join();
+  return '${s.substring(0, 8)}-${s.substring(8, 12)}-${s.substring(12, 16)}-'
+      '${s.substring(16, 20)}-${s.substring(20)}';
 }

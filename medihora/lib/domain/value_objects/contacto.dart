@@ -2,6 +2,10 @@ import 'correo.dart';
 
 enum TipoContacto { telefono, correo }
 
+extension TipoContactoX on TipoContacto {
+  String get etiqueta => this == TipoContacto.correo ? 'Correo' : 'Teléfono';
+}
+
 /// Cómo se avisa a un cuidador: teléfono (10 a 15 dígitos) o correo.
 class Contacto {
   const Contacto({required this.tipo, required this.valor});

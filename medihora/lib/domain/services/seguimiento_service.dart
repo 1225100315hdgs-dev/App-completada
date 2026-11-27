@@ -7,6 +7,7 @@ import '../entities/toma.dart';
 import '../entities/toma_detalle.dart';
 import '../entities/usuario.dart';
 import '../repositories/medihora_repository.dart';
+import '../value_objects/ajustes_avisos.dart';
 import '../value_objects/estados.dart';
 import '../value_objects/racha.dart';
 import '../value_objects/resumen_diario.dart';
@@ -45,15 +46,8 @@ class SeguimientoService {
     var creadas = 0;
     final existentes = repo.tomasDe(usuarioId);
     for (final med in repo.medicamentosDe(usuarioId)) {
-      final fin = med.duracionDias == null
-          ? null
-          : sumarDias(med.fechaInicio, med.duracionDias!);
-      for (final hora in med.horario.tomasDelDia(
-        ahora,
-        desde: med.fechaInicio,
-        inicio: med.fechaInicio,
-      )) {
-        if (fin != null && !hora.isBefore(fin)) continue;
+      if (!med.activo) continue; // un medicamento desactivado ya no genera tomas
+      for (final hora in med.tomasDelDia(ahora)) {
         final yaExiste = existentes.any(
           (t) =>
               t.medicamentoId == med.id &&
@@ -85,18 +79,12 @@ class SeguimientoService {
 
   /// Cuándo será la próxima toma de este medicamento.
   DateTime proximaToma(Medicamento med, DateTime ahora) {
-    var dia = DateTime(ahora.year, ahora.month, ahora.day);
-    final fin = med.duracionDias == null
-        ? null
-        : sumarDias(med.fechaInicio, med.duracionDias!);
+    var dia = soloFecha(ahora);
+    final fin = med.fechaFin;
     while (fin == null || dia.isBefore(fin)) {
-      final desde = ahora.isAfter(med.fechaInicio) ? ahora : med.fechaInicio;
-      final tomas =
-          med.horario.tomasDelDia(dia, desde: desde, inicio: med.fechaInicio);
-      for (final toma in tomas) {
-        if (fin == null || toma.isBefore(fin)) return toma;
-      }
-      dia = dia.add(const Duration(days: 1));
+      final tomas = med.tomasDelDia(dia, desde: ahora);
+      if (tomas.isNotEmpty) return tomas.first;
+      dia = sumarDias(dia, 1);
     }
     return fin;
   }
@@ -118,6 +106,8 @@ class SeguimientoService {
         origenConfirmacion: origen,
       ),
     );
+
+    await _descontarExistencias(toma.medicamentoId);
 
     for (final r in repo.recordatoriosDeToma(tomaId)) {
       if (r.estado == EstadoRecordatorio.programado) {
@@ -181,63 +171,190 @@ class SeguimientoService {
   }
 
   /// RN-13 / RN-17: omite las tomas vencidas y avisa a cada cuidador (una sola vez).
+  /// Si la persona lo configuró, también avisa cuando una toma lleva un rato sin confirmar.
   Future<ResultadoOmision> omitirVencidas(
       String usuarioId, DateTime ahora) async {
     final nuevas = <AlertaCuidador>[];
     var omitidas = 0;
-    final usuario = repo.usuarioPorId(usuarioId);
-    final cuidadores = repo.cuidadoresDe(usuarioId);
+    final ajustes = repo.ajustesAvisosDe(usuarioId);
 
     for (final toma in repo.tomasDe(usuarioId)) {
       if (toma.estado != EstadoToma.pendiente) continue;
-      if (toma.fechaHoraProgramada.add(tiempoLimite).isAfter(ahora)) continue;
 
-      await repo.guardarToma(toma.copyWith(estado: EstadoToma.omitida));
-      omitidas++;
-
-      for (final r in repo.recordatoriosDeToma(toma.id)) {
-        if (r.estado == EstadoRecordatorio.programado) {
-          await repo.guardarRecordatorio(
-              r.copyWith(estado: EstadoRecordatorio.cancelado));
+      if (toma.fechaHoraProgramada.add(tiempoLimite).isAfter(ahora)) {
+        // Todavía está dentro de la ventana para confirmar.
+        final sinConfirmar = toma.fechaHoraProgramada
+            .add(const Duration(minutes: AjustesAvisos.minutosSinConfirmar));
+        if (ajustes.avisarSiSinConfirmar && !sinConfirmar.isAfter(ahora)) {
+          nuevas.addAll(
+              await _avisarCuidadores(toma, ahora, TipoAlerta.sinConfirmar));
         }
+        continue;
       }
 
-      final med = repo.medicamento(toma.medicamentoId);
-      if (usuario == null || med == null) continue;
-
-      for (final cuidador in cuidadores) {
-        final yaAvisado =
-            repo.alertasDeToma(toma.id).any((a) => a.cuidadorId == cuidador.id);
-        if (yaAvisado) continue;
-
-        var enviada = false;
-        try {
-          enviada = await alertas.enviar(
-            cuidador: cuidador,
-            mensaje: mensajeAlerta(usuario, med, toma),
-          );
-        } catch (_) {
-          enviada = false;
-        }
-
-        final alerta = AlertaCuidador(
-          id: generarId(),
-          tomaId: toma.id,
-          cuidadorId: cuidador.id,
-          fechaHoraEnvio: ahora,
-          estado: enviada ? EstadoAlerta.enviada : EstadoAlerta.fallida,
-        );
-        await repo.guardarAlerta(alerta);
-        nuevas.add(alerta);
+      await _marcarOmitida(toma, ahora, manual: false);
+      omitidas++;
+      if (ajustes.avisarSiOmitida) {
+        nuevas.addAll(await _avisarCuidadores(toma, ahora, TipoAlerta.omitida));
       }
     }
     return ResultadoOmision(tomasOmitidas: omitidas, alertas: nuevas);
   }
 
-  static String mensajeAlerta(Usuario usuario, Medicamento med, Toma toma) {
-    return 'MediHora: ${usuario.nombre} no confirmó su toma de ${med.nombre} '
-        '(${med.dosis.texto}) de las '
-        '${formatoHora12(toma.fechaHoraProgramada.hour, toma.fechaHoraProgramada.minute)}.';
+  /// La persona marca a mano una toma como omitida. Registra fecha, hora y origen.
+  Future<bool> omitirToma(String tomaId, DateTime ahora) async {
+    final toma = repo.toma(tomaId);
+    if (toma == null || toma.estado != EstadoToma.pendiente) return false;
+    final med = repo.medicamento(toma.medicamentoId);
+    await _marcarOmitida(toma, ahora, manual: true);
+    if (med != null && repo.ajustesAvisosDe(med.usuarioId).avisarSiOmitida) {
+      await _avisarCuidadores(toma, ahora, TipoAlerta.omitida);
+    }
+    return true;
+  }
+
+  /// Cuánto tiempo después de la hora programada se puede corregir una toma omitida.
+  static const Duration ventanaCorreccion = Duration(hours: 24);
+
+  /// Corrección controlada: una toma omitida pasa a tomada (por ejemplo, se tomó
+  /// fuera de la ventana). Conserva el estado anterior y la fecha de la corrección.
+  /// Devuelve el mensaje de error, o null si se corrigió.
+  Future<String?> corregirToma(String tomaId, DateTime ahora) async {
+    final toma = repo.toma(tomaId);
+    if (toma == null) return 'No encontramos esa toma.';
+    if (toma.estado != EstadoToma.omitida) {
+      return 'Solo se puede corregir una toma omitida.';
+    }
+    if (toma.corregida) return 'Esta toma ya se corrigió una vez.';
+    if (ahora.difference(toma.fechaHoraProgramada) > ventanaCorreccion) {
+      return 'Ya pasaron más de 24 horas; esta toma ya no se puede corregir.';
+    }
+    await repo.guardarToma(
+      toma.copyWith(
+        estado: EstadoToma.tomada,
+        fechaHoraConfirmacion: ahora,
+        origenConfirmacion: OrigenConfirmacion.lista,
+        estadoAnterior: toma.estado,
+        fechaHoraCorreccion: ahora,
+      ),
+    );
+    await _descontarExistencias(toma.medicamentoId);
+    return null;
+  }
+
+  /// Si se lleva control de existencias, cada toma confirmada gasta una dosis.
+  Future<void> _descontarExistencias(String medicamentoId) async {
+    final med = repo.medicamento(medicamentoId);
+    final e = med?.existencias;
+    if (med == null || e == null) return;
+    final quedan = e - med.dosis.cantidad;
+    await repo.guardarMedicamento(
+        med.copiarCon(existencias: quedan < 0 ? 0 : quedan));
+  }
+
+  Future<void> _marcarOmitida(Toma toma, DateTime ahora,
+      {required bool manual}) async {
+    await repo.guardarToma(
+      manual
+          ? toma.copyWith(
+              estado: EstadoToma.omitida,
+              fechaHoraConfirmacion: ahora,
+              origenConfirmacion: OrigenConfirmacion.lista,
+            )
+          : toma.copyWith(estado: EstadoToma.omitida),
+    );
+    for (final r in repo.recordatoriosDeToma(toma.id)) {
+      if (r.estado == EstadoRecordatorio.programado) {
+        await repo.guardarRecordatorio(
+            r.copyWith(estado: EstadoRecordatorio.cancelado));
+      }
+    }
+  }
+
+  /// Avisa a los cuidadores con consentimiento y contacto verificado.
+  /// Una alerta de cada tipo por cuidador y por toma.
+  Future<List<AlertaCuidador>> _avisarCuidadores(
+      Toma toma, DateTime ahora, TipoAlerta tipo) async {
+    final nuevas = <AlertaCuidador>[];
+    final med = repo.medicamento(toma.medicamentoId);
+    final usuario = med == null ? null : repo.usuarioPorId(med.usuarioId);
+    if (usuario == null || med == null) return nuevas;
+
+    for (final cuidador in repo.cuidadoresDe(usuario.id)) {
+      if (!cuidador.puedeRecibirAvisos) continue;
+      final yaAvisado = repo
+          .alertasDeToma(toma.id)
+          .any((a) => a.cuidadorId == cuidador.id && a.tipo == tipo);
+      if (yaAvisado) continue;
+
+      // La alerta nace "pendiente" y pasa a "enviada" o "fallida" según el resultado.
+      final pendiente = AlertaCuidador(
+        id: generarId(),
+        tomaId: toma.id,
+        cuidadorId: cuidador.id,
+        fechaHoraEnvio: ahora,
+        estado: EstadoAlerta.pendiente,
+        tipo: tipo,
+      );
+      await repo.guardarAlerta(pendiente);
+
+      var enviada = false;
+      try {
+        enviada = await alertas.enviar(
+          cuidador: cuidador,
+          mensaje: mensajeAlerta(usuario, med, toma, tipo: tipo),
+        );
+      } catch (_) {
+        enviada = false;
+      }
+
+      final alerta = pendiente.copyWith(
+        estado: enviada ? EstadoAlerta.enviada : EstadoAlerta.fallida,
+      );
+      await repo.guardarAlerta(alerta);
+      nuevas.add(alerta);
+    }
+    return nuevas;
+  }
+
+  static String mensajeAlerta(Usuario usuario, Medicamento med, Toma toma,
+      {TipoAlerta tipo = TipoAlerta.omitida}) {
+    final hora = formatoHora12(
+        toma.fechaHoraProgramada.hour, toma.fechaHoraProgramada.minute);
+    final accion = tipo == TipoAlerta.sinConfirmar
+        ? 'todavía no confirma'
+        : 'no confirmó';
+    return 'MediHora: ${usuario.nombre} $accion su toma de ${med.nombre} '
+        '(${med.dosis.texto}) de las $hora.';
+  }
+
+  /// Al editar o desactivar un medicamento: quita sus tomas futuras sin confirmar.
+  /// Las tomas con historial (tomadas, omitidas o ya vencidas) se conservan.
+  Future<void> quitarTomasFuturas(String medicamentoId, DateTime ahora) async {
+    for (final t in repo.todasLasTomas()) {
+      if (t.medicamentoId != medicamentoId) continue;
+      if (t.estado != EstadoToma.pendiente) continue;
+      if (!t.fechaHoraProgramada.isAfter(ahora)) continue;
+      await repo.eliminarToma(t.id);
+    }
+  }
+
+  /// Las próximas [cantidad] tomas programadas de un medicamento activo.
+  List<DateTime> proximasTomas(Medicamento med, DateTime ahora,
+      {int cantidad = 3}) {
+    if (!med.activo) return const <DateTime>[];
+    final fin = med.fechaFin;
+    final lista = <DateTime>[];
+    var dia = soloFecha(ahora);
+    for (var i = 0; i < 400 && lista.length < cantidad; i++) {
+      if (fin != null && !dia.isBefore(fin)) break;
+      for (final t in med.tomasDelDia(dia, desde: ahora)) {
+        lista.add(t);
+        if (lista.length >= cantidad) break;
+      }
+      dia = sumarDias(dia, 1);
+    }
+    return lista;
   }
 
   // ---------------- Vistas calculadas: resumen diario y racha ----------------
@@ -248,6 +365,7 @@ class SeguimientoService {
         .where((t) => mismoDia(t.fechaHoraProgramada, dia))
         .toList();
     return ResumenDiario(
+      usuarioId: usuarioId,
       fecha: soloFecha(dia),
       programadas: tomas.length,
       tomadas: tomas.where((t) => t.estado == EstadoToma.tomada).length,
@@ -270,7 +388,7 @@ class SeguimientoService {
   Racha calcularRacha(String usuarioId, DateTime ahora) {
     final hoy = soloFecha(ahora);
     final resumenHoy = resumenDiario(usuarioId, hoy);
-    if (resumenHoy.tieneOmitidas) return Racha.vacia;
+    if (resumenHoy.tieneOmitidas) return Racha(dias: 0, usuarioId: usuarioId);
 
     var dias = 0;
     DateTime? ultimo;
@@ -287,6 +405,7 @@ class SeguimientoService {
       ultimo ??= cursor;
       cursor = sumarDias(cursor, -1);
     }
-    return Racha(dias: dias, fechaUltimoDiaCumplido: ultimo);
+    return Racha(
+        dias: dias, fechaUltimoDiaCumplido: ultimo, usuarioId: usuarioId);
   }
 }
