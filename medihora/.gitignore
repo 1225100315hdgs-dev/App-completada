@@ -46,3 +46,18 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Variables de entorno reales (nunca subirlas al repositorio)
+env.json
+.env
+
+# Credenciales de Firebase
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# Configuración del servidor y documentación interna (privadas)
+env.example.json
+supabase/
+CAMBIOS.md
+NOTIFICACIONES.md
+SUPABASE.md
