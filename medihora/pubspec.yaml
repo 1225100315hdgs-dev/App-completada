@@ -1,10 +1,11 @@
 name: medihora
-description: MediHora - recordatorios de medicamentos con aviso a cuidadores.
+description: MediHora 2.0 - seguimiento de medicamentos con roles, Supabase y recompensas.
 publish_to: "none"
-version: 1.0.0+1
+version: 2.4.0+6
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
@@ -14,6 +15,22 @@ dependencies:
   intl: any
   shared_preferences: ^2.2.0
   crypto: ^3.0.3
+  supabase_flutter: ^2.10.0
+  # Notificaciones: recordatorios locales programados y push (FCM / Web Push)
+  flutter_local_notifications: ^23.0.0
+  timezone: ^0.11.0
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.1.0
+  # Reporte exportable en PDF (crear, ver, imprimir y compartir)
+  pdf: ^3.11.0
+  printing: ^5.13.0
+  # Llamar / WhatsApp, compartir archivos y leer en voz alta (v2.3)
+  url_launcher: ^6.3.0
+  # Escanear receta: foto + lectura de texto en el teléfono (sin internet).
+  image_picker: ^1.1.2
+  google_mlkit_text_recognition: ">=0.15.0 <2.0.0"
+  share_plus: ">=11.0.0 <14.0.0"
+  flutter_tts: ^4.2.0
 
 dev_dependencies:
   flutter_test:
@@ -22,3 +39,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    # Fira Sans (licencia OFL) para que el PDF muestre acentos y ñ.
+    - assets/fonts/FiraSans-Regular.ttf
+    - assets/fonts/FiraSans-Bold.ttf
