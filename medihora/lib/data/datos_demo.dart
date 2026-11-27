@@ -4,8 +4,11 @@ import '../core/seguridad.dart';
 import '../domain/entities/alerta_cuidador.dart';
 import '../domain/entities/cuidador.dart';
 import '../domain/entities/medicamento.dart';
+import '../domain/entities/medicamento_catalogo.dart';
+import '../domain/entities/observacion.dart';
 import '../domain/entities/toma.dart';
 import '../domain/entities/usuario.dart';
+import '../domain/entities/vinculo_profesional.dart';
 import '../domain/repositories/medihora_repository.dart';
 import '../domain/value_objects/contacto.dart';
 import '../domain/value_objects/correo.dart';
@@ -21,10 +24,12 @@ const String contrasenaDemo = 'medihora123';
 const String correoPacienteDemo = 'rosa@medihora.app'; // Paciente
 const String correoCuidadorDemo = 'cuidador@medihora.app'; // Cuidador
 const String correoAdminDemo = 'admin@medihora.app'; // Administrador
+const String correoProfesionalDemo = 'doctora@medihora.app'; // Profesional de salud
 
 const String _idRosa = 'demo-rosa';
 const String _idMarta = 'demo-marta';
 const String _idAdmin = 'demo-admin';
+const String _idProfesional = 'demo-profesional';
 
 /// Crea los datos de ejemplo la primera vez (si no existe ya la paciente de ejemplo):
 ///  - Rosa (paciente) con 2 medicinas, 5 días de historial (con 2 tomas omitidas),
@@ -33,6 +38,11 @@ const String _idAdmin = 'demo-admin';
 ///  - Sofía (administradora).
 /// Los días del historial se calculan a partir de [ahora].
 Future<void> sembrarDatosDemo(MediHoraRepository repo, DateTime ahora) async {
+  await _sembrarBase(repo, ahora);
+  await _sembrarProfesionalYCatalogo(repo, ahora);
+}
+
+Future<void> _sembrarBase(MediHoraRepository repo, DateTime ahora) async {
   final correoRosa = Correo(correoPacienteDemo);
   if (repo.usuarioPorCorreo(correoRosa) != null) return;
 
@@ -151,5 +161,61 @@ Future<void> sembrarDatosDemo(MediHoraRepository repo, DateTime ahora) async {
         ),
       );
     }
+  }
+}
+
+/// Versión 2: profesional de salud vinculado a Rosa y catálogo de medicamentos.
+/// Se agrega también a instalaciones que ya tenían los datos de la versión anterior.
+Future<void> _sembrarProfesionalYCatalogo(MediHoraRepository repo, DateTime ahora) async {
+  final correo = Correo(correoProfesionalDemo);
+  if (repo.usuarioPorCorreo(correo) != null) return;
+  if (repo.usuarioPorId(_idRosa) == null) return;
+
+  await repo.guardarUsuario(
+    Usuario(
+      id: _idProfesional,
+      nombre: 'Dra. Elena Ruiz',
+      edad: 41,
+      correo: correo,
+      contrasenaHash: hashContrasena(contrasenaDemo),
+      rol: RolUsuario.profesional,
+    ),
+  );
+  await repo.guardarVinculoProfesional(
+    VinculoProfesional(
+      id: 'demo-vinculo-elena',
+      pacienteId: _idRosa,
+      correoProfesional: correo,
+      nombre: 'Dra. Elena Ruiz',
+      especialidad: 'Medicina familiar',
+      creadoEn: sumarDias(ahora, -6),
+    ),
+  );
+  await repo.guardarObservacion(
+    Observacion(
+      id: 'demo-observacion-1',
+      pacienteId: _idRosa,
+      profesionalId: _idProfesional,
+      texto: 'Revisé el registro de la semana: buena constancia. Seguimos con el mismo '
+          'esquema y lo revisamos en la próxima consulta.',
+      fecha: sumarDias(ahora, -1),
+    ),
+  );
+  const catalogo = [
+    ('Losartán', 'Tableta 50 mg'),
+    ('Metformina', 'Tableta 850 mg'),
+    ('Paracetamol', 'Tableta 500 mg'),
+    ('Omeprazol', 'Cápsula 20 mg'),
+    ('Atorvastatina', 'Tableta 20 mg'),
+    ('Levotiroxina', 'Tableta 100 mcg'),
+  ];
+  for (var i = 0; i < catalogo.length; i++) {
+    await repo.guardarMedicamentoCatalogo(
+      MedicamentoCatalogo(
+        id: 'demo-catalogo-$i',
+        nombre: catalogo[i].$1,
+        presentacion: catalogo[i].$2,
+      ),
+    );
   }
 }
