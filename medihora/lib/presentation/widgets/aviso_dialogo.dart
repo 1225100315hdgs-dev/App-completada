@@ -5,14 +5,33 @@ import '../../domain/entities/toma_detalle.dart';
 import '../../domain/value_objects/estados.dart';
 import '../../screens/rutas.dart';
 import '../app_scope.dart';
+import '../plataforma.dart';
 import '../tema.dart';
 import 'componentes.dart';
 
 /// Aviso "Es hora de tomar tu medicamento" con las dos acciones (RN-11 y RN-12).
-class AvisoDialogo extends StatelessWidget {
+class AvisoDialogo extends StatefulWidget {
   const AvisoDialogo({super.key, required this.aviso});
 
   final TomaDetalle aviso;
+
+  @override
+  State<AvisoDialogo> createState() => _AvisoDialogoState();
+}
+
+class _AvisoDialogoState extends State<AvisoDialogo> {
+  TomaDetalle get aviso => widget.aviso;
+
+  @override
+  void initState() {
+    super.initState();
+    // Modo de lectura en voz alta: se lee solo en pantalla (la app está abierta),
+    // nunca en la notificación de la pantalla bloqueada.
+    if (AppScope.leer(context).preferencias.leerEnVoz) {
+      final m = aviso.medicamento;
+      Plataforma.leer('Es hora de tu medicamento: ${m.nombre}, ${m.dosis.texto}.');
+    }
+  }
 
   Future<void> _yaLoTome(BuildContext context) async {
     final app = AppScope.leer(context);
@@ -38,6 +57,7 @@ class AvisoDialogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = aviso.medicamento;
+    final veces = AppScope.of(context).vecesPospuesta(aviso.toma.id);
     return AlertDialog(
       backgroundColor: context.c.tarjeta,
       title: const Text('Es hora de tomar tu medicamento'),
@@ -60,6 +80,16 @@ class AvisoDialogo extends StatelessWidget {
             '${m.horario.descripcionFrecuencia} · ${m.descripcionDuracion}',
             style: Tema.cuerpo(color: context.c.textoSuave, tamano: 14),
           ),
+          DetallesMedicina(medicamento: m, tamano: 15),
+          if (veces > 0) ...[
+            const SizedBox(height: 8),
+            Text(
+              veces == 1
+                  ? 'Aviso pospuesto · 1 vez'
+                  : 'Aviso pospuesto · $veces veces',
+              style: Tema.cuerpo(color: context.c.ambar, tamano: 15),
+            ),
+          ],
           const SizedBox(height: 20),
           BotonExito(texto: 'Ya lo tomé', onPressed: () => _yaLoTome(context)),
           const SizedBox(height: 10),

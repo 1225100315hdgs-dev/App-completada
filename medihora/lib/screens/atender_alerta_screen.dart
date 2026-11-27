@@ -4,6 +4,7 @@ import '../core/fechas.dart';
 import '../domain/entities/alerta_detalle.dart';
 import '../domain/value_objects/estados.dart';
 import '../presentation/app_scope.dart';
+import '../presentation/plataforma.dart';
 import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
 import '../presentation/widgets/medi_pagina.dart';
@@ -63,7 +64,7 @@ class _AtenderAlertaScreenState extends State<AtenderAlertaScreen> {
 
     return MediPagina(
       titulo: 'Atender alerta',
-      subtitulo: d == null ? null : d.paciente.nombre,
+      subtitulo: d?.paciente.nombre,
       accionSuperior: const BotonVolver(),
       child: d == null
           ? Center(
@@ -74,6 +75,41 @@ class _AtenderAlertaScreenState extends State<AtenderAlertaScreen> {
               padding: const EdgeInsets.only(top: 8, bottom: 24),
               children: [
                 _Resumen(d: d),
+                if (!d.alerta.atendida && d.paciente.telefono != null) ...[
+                  const SizedBox(height: 12),
+                  Row(children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                        onPressed: () {
+                          setState(() => _medio = MedioContacto.llamada);
+                          Plataforma.llamar(d.paciente.telefono!);
+                        },
+                        icon: const Icon(Icons.call_rounded),
+                        label: const Text('Llamar'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton.tonalIcon(
+                        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                        onPressed: () {
+                          setState(() => _medio = MedioContacto.mensaje);
+                          Plataforma.whatsapp(d.paciente.telefono!,
+                              mensaje: 'Hola ${d.paciente.nombre}, vi en MediHora que tienes una medicina '
+                                  'pendiente de registrar. ¿Todo bien?');
+                        },
+                        icon: const Icon(Icons.chat_rounded),
+                        label: const Text('WhatsApp'),
+                      ),
+                    ),
+                  ]),
+                ],
+                if (!d.alerta.atendida && d.paciente.telefono == null) ...[
+                  const SizedBox(height: 8),
+                  Text('${d.paciente.nombre} no ha registrado su teléfono en la app.',
+                      style: Tema.cuerpo(color: context.c.textoSuave, tamano: 13)),
+                ],
                 const SizedBox(height: 14),
                 if (d.alerta.atendida)
                   _YaAtendida(d: d)

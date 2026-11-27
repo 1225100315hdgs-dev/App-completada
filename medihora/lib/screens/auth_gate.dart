@@ -3,23 +3,28 @@ import 'package:flutter/material.dart';
 import '../domain/value_objects/rol.dart';
 import '../presentation/app_scope.dart';
 import 'login_screen.dart';
+import 'nueva_contrasena_screen.dart';
 import 'shells.dart';
 
-/// Decide qué pantalla mostrar: el Login si no hay sesión, o la barra de pestañas
-/// que le toca a cada tipo de usuario (paciente, cuidador o administrador).
+/// Decide qué mostrar: el acceso si no hay sesión, la pantalla de contraseña nueva
+/// si se abrió el enlace de recuperación, o la navegación de cada tipo de usuario.
 /// Se actualiza sola cuando alguien entra o cierra sesión (Observer).
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final usuario = AppScope.of(context).usuario;
+    final app = AppScope.of(context);
+    if (app.recuperandoContrasena) return const NuevaContrasenaScreen();
+    final usuario = app.usuario;
     if (usuario == null) return const LoginScreen();
     switch (usuario.rol) {
       case RolUsuario.paciente:
         return const PacienteShell();
       case RolUsuario.cuidador:
         return const CuidadorShell();
+      case RolUsuario.profesional:
+        return const ProfesionalShell();
       case RolUsuario.admin:
         return const AdminShell();
     }

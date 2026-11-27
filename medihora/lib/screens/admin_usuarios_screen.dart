@@ -35,12 +35,15 @@ class _AdminUsuariosScreenState extends State<AdminUsuariosScreen> {
           return n == 1 ? '1 medicina' : '$n medicinas';
         case RolUsuario.cuidador:
           return 'Recibe alertas';
+        case RolUsuario.profesional:
+          return 'Seguimiento clínico';
         case RolUsuario.admin:
           return 'Acceso total';
       }
     }
 
     return MediPagina(
+      ancho: 1000,
       titulo: 'Usuarios',
       subtitulo: todos.length == 1 ? '1 cuenta' : '${todos.length} cuentas',
       child: Column(

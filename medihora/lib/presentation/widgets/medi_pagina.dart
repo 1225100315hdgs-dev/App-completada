@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../tema.dart';
 
-/// Página base: fondo del modo actual, encabezado con título grande y,
-/// a la izquierda, la acción de la pantalla (flecha de volver). Debajo va el contenido.
-/// En el ancho de un teléfono ocupa todo; en pantallas grandes se centra con un ancho cómodo.
+/// Página base: fondo del modo actual, encabezado con título grande, acción a la
+/// izquierda (volver) y acciones a la derecha (notificaciones, filtros).
+/// En teléfonos ocupa todo el ancho; en tablets y computadoras se centra con un
+/// ancho cómodo ([ancho]).
 class MediPagina extends StatelessWidget {
   const MediPagina({
     super.key,
@@ -12,7 +13,10 @@ class MediPagina extends StatelessWidget {
     this.titulo,
     this.subtitulo,
     this.accionSuperior,
+    this.acciones = const <Widget>[],
     this.fab,
+    this.ancho = 760,
+    this.encabezado,
   });
 
   final Widget child;
@@ -21,50 +25,65 @@ class MediPagina extends StatelessWidget {
 
   /// Va arriba a la izquierda (volver).
   final Widget? accionSuperior;
+
+  /// Van arriba a la derecha.
+  final List<Widget> acciones;
   final Widget? fab;
+
+  /// Ancho máximo del contenido.
+  final double ancho;
+
+  /// Reemplaza el encabezado estándar (por ejemplo, un saludo con avatar).
+  final Widget? encabezado;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final hayEncabezado =
+        encabezado != null || titulo != null || accionSuperior != null || acciones.isNotEmpty;
+    final margen = context.ancho >= 600 ? 28.0 : 18.0;
     return Scaffold(
       backgroundColor: c.fondo,
       floatingActionButton: fab,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
+            constraints: BoxConstraints(maxWidth: ancho),
             child: Padding(
-              padding: EdgeInsets.fromLTRB(20, 12, 20, fab != null ? 8 : 16),
+              padding: EdgeInsets.fromLTRB(margen, 12, margen, fab != null ? 6 : 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (titulo != null || accionSuperior != null)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        if (accionSuperior != null) ...[
-                          accionSuperior!,
-                          const SizedBox(width: 10),
-                        ],
-                        if (titulo != null)
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(titulo!, style: Tema.titulo()),
-                                if (subtitulo != null)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 2),
-                                    child: Text(
-                                      subtitulo!,
-                                      style: Tema.cuerpo(color: c.textoSuave),
+                  if (hayEncabezado)
+                    encabezado ??
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            if (accionSuperior != null) ...[
+                              accionSuperior!,
+                              const SizedBox(width: 12),
+                            ],
+                            Expanded(
+                              child: titulo == null
+                                  ? const SizedBox.shrink()
+                                  : Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(titulo!, style: Tema.titulo(tamano: 26)),
+                                        if (subtitulo != null)
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 2),
+                                            child: Text(
+                                              subtitulo!,
+                                              style: Tema.cuerpo(color: c.textoSuave, tamano: 15),
+                                            ),
+                                          ),
+                                      ],
                                     ),
-                                  ),
-                              ],
                             ),
-                          ),
-                      ],
-                    ),
+                            ...acciones,
+                          ],
+                        ),
                   const SizedBox(height: 16),
                   Expanded(child: child),
                 ],

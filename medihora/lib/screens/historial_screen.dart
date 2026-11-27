@@ -1,14 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/fechas.dart';
+import '../domain/entities/toma.dart';
+import '../domain/value_objects/estados.dart';
 import '../domain/value_objects/resumen_diario.dart';
 import '../presentation/app_scope.dart';
+import '../presentation/app_state.dart';
 import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
 import '../presentation/widgets/dashboard.dart';
 import '../presentation/widgets/medi_pagina.dart';
+import '../presentation/widgets/tarjeta_logros.dart';
 
 const List<String> _letras = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+/// "Tomada a las 08:05 a.m. · Desde el aviso".
+String _textoConfirmacion(Toma t) {
+  final c = t.fechaHoraConfirmacion;
+  if (c == null) return 'Tomada';
+  final hora = formatoHora12(c.hour, c.minute);
+  final origen = t.origenConfirmacion?.etiqueta;
+  return origen == null ? 'Tomada a las $hora' : 'Tomada a las $hora · $origen';
+}
 
 /// "Historial": los últimos 7 días en una gráfica, la racha y las tomas del día elegido.
 class HistorialScreen extends StatefulWidget {
@@ -21,10 +35,51 @@ class HistorialScreen extends StatefulWidget {
 class _HistorialScreenState extends State<HistorialScreen> {
   late DateTime _dia;
 
+  /// Cuántos días muestra la gráfica: 7 (semanal) o 30 (mensual).
+  int _diasGrafica = 7;
+
+  /// Filtro por medicamento (null = todos).
+  String? _medicamentoId;
+
+  /// RESUMEN_DIARIO de un día; con filtro de medicamento se calcula solo con sus tomas.
+  ResumenDiario _resumenDe(AppState app, DateTime dia) {
+    final id = _medicamentoId;
+    if (id == null) return app.resumenDe(dia);
+    final t = app.tomasDe(dia).where((d) => d.medicamento.id == id).toList();
+    return ResumenDiario(
+      fecha: soloFecha(dia),
+      programadas: t.length,
+      tomadas: t.where((d) => d.toma.estado == EstadoToma.tomada).length,
+      omitidas: t.where((d) => d.toma.estado == EstadoToma.omitida).length,
+    );
+  }
+
+  Future<void> _elegirDia() async {
+    final hoy = soloFecha(AppScope.leer(context).ahora);
+    final elegido = await showDatePicker(
+      context: context,
+      initialDate: _dia,
+      firstDate: DateTime(2020),
+      lastDate: hoy,
+    );
+    if (elegido != null && mounted) setState(() => _dia = soloFecha(elegido));
+  }
+
   @override
   void initState() {
     super.initState();
     _dia = soloFecha(AppScope.leer(context).ahora);
+  }
+
+  Future<void> _copiarReporte() async {
+    final texto = AppScope.leer(context).reporteSemanal;
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(ClipboardData(text: texto));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(
+        content: Text('Reporte copiado. Pégalo en un mensaje para tu médico o cuidador.'),
+      ));
   }
 
   String _etiquetaDia(DateTime hoy) {
@@ -37,9 +92,14 @@ class _HistorialScreenState extends State<HistorialScreen> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final hoy = soloFecha(app.ahora);
-    final dias = app.ultimosDias(7);
-    final tomas = app.tomasDe(_dia);
-    final resumen = app.resumenDe(_dia);
+    final dias = [
+      for (var i = _diasGrafica - 1; i >= 0; i--) _resumenDe(app, sumarDias(hoy, -i)),
+    ];
+    final tomas = [
+      for (final d in app.tomasDe(_dia))
+        if (_medicamentoId == null || d.medicamento.id == _medicamentoId) d,
+    ];
+    final resumen = _resumenDe(app, _dia);
 
     return MediPagina(
       titulo: 'Historial',
@@ -57,11 +117,22 @@ class _HistorialScreenState extends State<HistorialScreen> {
                     color: context.c.verde, size: 36),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    app.racha.dias == 1
-                        ? 'Racha: 1 día seguido'
-                        : 'Racha: ${app.racha.dias} días seguidos',
-                    style: Tema.subtitulo(color: context.c.verde),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        app.racha.dias == 1
+                            ? 'Racha: 1 día seguido'
+                            : 'Racha: ${app.racha.dias} días seguidos',
+                        style: Tema.subtitulo(color: context.c.verde),
+                      ),
+                      if (app.racha.fechaUltimoDiaCumplido != null)
+                        Text(
+                          'Último día cumplido: ${formatoFecha(app.racha.fechaUltimoDiaCumplido!)}',
+                          style: Tema.cuerpo(
+                              color: context.c.textoSuave, tamano: 14),
+                        ),
+                    ],
                   ),
                 ),
               ],
@@ -72,7 +143,46 @@ class _HistorialScreenState extends State<HistorialScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Últimos 7 días', style: Tema.subtitulo()),
+                Text(_diasGrafica == 7 ? 'Últimos 7 días' : 'Últimos 30 días',
+                    style: Tema.subtitulo()),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Semana'),
+                      selected: _diasGrafica == 7,
+                      onSelected: (_) => setState(() => _diasGrafica = 7),
+                    ),
+                    ChoiceChip(
+                      label: const Text('Mes'),
+                      selected: _diasGrafica == 30,
+                      onSelected: (_) => setState(() => _diasGrafica = 30),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String?>(
+                  initialValue: _medicamentoId,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Medicamento',
+                    prefixIcon: Icon(Icons.medication_outlined),
+                    border: OutlineInputBorder(),
+                    contentPadding:
+                        EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  ),
+                  items: [
+                    const DropdownMenuItem<String?>(
+                        value: null, child: Text('Todos los medicamentos')),
+                    for (final m in app.medicamentos)
+                      DropdownMenuItem<String?>(
+                        value: m.id,
+                        child: Text(m.activo ? m.nombre : '${m.nombre} (inactivo)'),
+                      ),
+                  ],
+                  onChanged: (v) => setState(() => _medicamentoId = v),
+                ),
                 const SizedBox(height: 14),
                 _Grafica(
                   dias: dias,
@@ -81,6 +191,14 @@ class _HistorialScreenState extends State<HistorialScreen> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 14),
+          TarjetaLogros(logros: app.logros),
+          const SizedBox(height: 14),
+          BotonSecundario(
+            texto: 'Copiar reporte semanal',
+            icono: Icons.content_copy,
+            onPressed: _copiarReporte,
           ),
           const SizedBox(height: 14),
           Row(
@@ -93,11 +211,23 @@ class _HistorialScreenState extends State<HistorialScreen> {
               Expanded(
                 child: Column(
                   children: [
-                    Text(_etiquetaDia(hoy), style: Tema.titulo(tamano: 24)),
+                    InkWell(
+                      onTap: _elegirDia,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(_etiquetaDia(hoy), style: Tema.titulo(tamano: 24)),
+                          const SizedBox(width: 6),
+                          Icon(Icons.calendar_month_outlined,
+                              color: context.c.primario),
+                        ],
+                      ),
+                    ),
                     Text(
                       resumen.programadas == 0
                           ? 'Sin tomas'
-                          : '${resumen.tomadas} de ${resumen.programadas} tomadas',
+                          : '${resumen.tomadas} de ${resumen.programadas} tomadas · ${resumen.porcentaje.round()}%'
+                              '${resumen.omitidas > 0 ? ' · ${resumen.omitidas} omitidas' : ''}',
                       style: Tema.cuerpo(color: context.c.textoSuave),
                     ),
                   ],
@@ -153,12 +283,68 @@ class _HistorialScreenState extends State<HistorialScreen> {
                                   style:
                                       Tema.cuerpo(color: context.c.textoSuave),
                                 ),
+                                DetallesMedicina(
+                                    medicamento: d.medicamento, tamano: 14),
                               ],
                             ),
                           ),
                           EstadoChip(estado: d.toma.estado),
                         ],
                       ),
+                      if (d.toma.estado == EstadoToma.tomada)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Row(
+                            children: [
+                              Icon(Icons.check_circle_outline,
+                                  size: 20, color: context.c.verde),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(_textoConfirmacion(d.toma),
+                                    style: Tema.cuerpo(
+                                        color: context.c.verde, tamano: 15)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      if (app.vecesPospuesta(d.toma.id) > 0)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Row(
+                            children: [
+                              Icon(Icons.snooze,
+                                  size: 20, color: context.c.ambar),
+                              const SizedBox(width: 6),
+                              Text(
+                                app.vecesPospuesta(d.toma.id) == 1
+                                    ? 'Pospuesta 1 vez'
+                                    : 'Pospuesta ${app.vecesPospuesta(d.toma.id)} veces',
+                                style: Tema.cuerpo(
+                                    color: context.c.ambar, tamano: 15),
+                              ),
+                            ],
+                          ),
+                        ),
+                      for (final r in app.recordatoriosDe(d.toma.id))
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Row(
+                            children: [
+                              Icon(Icons.notifications_none,
+                                  size: 18, color: context.c.textoSuave),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  '${r.tipo.etiqueta} · '
+                                  '${formatoHora12(r.fechaHoraProgramada.hour, r.fechaHoraProgramada.minute)}'
+                                  ' · ${r.estado.etiqueta}',
+                                  style: Tema.cuerpo(
+                                      color: context.c.textoSuave, tamano: 14),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       for (final aviso in app.avisosDeToma(d.toma.id))
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
@@ -202,6 +388,7 @@ class _Grafica extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compacto = dias.length > 10;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -221,7 +408,7 @@ class _Grafica extends StatelessWidget {
                       Container(
                         height: 12 +
                             80 * (r.programadas == 0 ? 0 : r.porcentaje / 100),
-                        width: 26,
+                        width: compacto ? 6 : 26,
                         decoration: BoxDecoration(
                           color: _color(context, r),
                           borderRadius: BorderRadius.circular(8),
@@ -231,15 +418,20 @@ class _Grafica extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Text(
-                        _letras[r.fecha.weekday - 1],
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                        compacto
+                            ? (r.fecha.day % 5 == 0 ? '${r.fecha.day}' : ' ')
+                            : _letras[r.fecha.weekday - 1],
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: compacto ? 11 : 16,
                           fontWeight: mismoDia(r.fecha, seleccionado)
                               ? FontWeight.w800
                               : FontWeight.w500,
                           color: context.c.texto,
                         ),
+                      ),
                       ),
                     ],
                   ),

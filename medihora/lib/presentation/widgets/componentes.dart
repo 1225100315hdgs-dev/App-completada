@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../domain/entities/medicamento.dart';
 import '../../domain/value_objects/estados.dart';
 import '../tema.dart';
 
@@ -12,6 +13,9 @@ class MediTarjeta extends StatelessWidget {
     this.padding = const EdgeInsets.all(20),
     this.color,
     this.bordeColor,
+    this.degradado,
+    this.onTap,
+    this.radio = 22,
   });
 
   final Widget child;
@@ -20,23 +24,38 @@ class MediTarjeta extends StatelessWidget {
   /// Si es null usa el color de tarjeta del modo actual.
   final Color? color;
   final Color? bordeColor;
+  final Gradient? degradado;
+  final VoidCallback? onTap;
+  final double radio;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return Container(
+    final forma = BorderRadius.circular(radio);
+    final caja = AnimatedContainer(
+      duration: Tema.rapida,
+      curve: Tema.curva,
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? c.tarjeta,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: bordeColor ?? c.borde.withAlpha(context.esOscuro ? 255 : 150)),
+        color: degradado == null ? (color ?? c.tarjeta) : null,
+        gradient: degradado,
+        borderRadius: forma,
+        border: degradado != null
+            ? null
+            : Border.all(color: bordeColor ?? c.borde.withAlpha(context.esOscuro ? 255 : 170)),
         boxShadow: context.esOscuro
             ? const <BoxShadow>[]
-            : const [
-                BoxShadow(color: Color(0x0F0B2A3A), blurRadius: 18, offset: Offset(0, 6)),
+            : [
+                BoxShadow(color: c.sombra, blurRadius: 24, offset: const Offset(0, 8)),
               ],
       ),
       child: child,
+    );
+    if (onTap == null) return caja;
+    return Material(
+      color: Colors.transparent,
+      borderRadius: forma,
+      child: InkWell(borderRadius: forma, onTap: onTap, child: caja),
     );
   }
 }
@@ -74,7 +93,7 @@ class MediCampo extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     OutlineInputBorder borde(Color color, [double ancho = 1.3]) => OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: color, width: ancho),
         );
     return Padding(
@@ -82,7 +101,7 @@ class MediCampo extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(etiqueta, style: Tema.cuerpo(tamano: 15).copyWith(fontWeight: FontWeight.w700)),
+          Text(etiqueta, style: Tema.etiqueta(tamano: 14, color: c.textoSuave)),
           const SizedBox(height: 6),
           TextFormField(
             controller: controller,
@@ -92,15 +111,15 @@ class MediCampo extends StatelessWidget {
             readOnly: soloLectura,
             onTap: onTap,
             keyboardType: teclado,
-            style: Tema.cuerpo(tamano: 18),
+            style: Tema.cuerpo(tamano: 17),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: Tema.cuerpo(tamano: 16, color: c.textoSuave.withAlpha(180)),
-              prefixIcon: icono == null ? null : Icon(icono, size: 24, color: c.primario),
+              prefixIcon: icono == null ? null : Icon(icono, size: 22, color: c.textoSuave),
               suffixIcon: sufijo,
               filled: true,
               fillColor: c.campo,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               border: borde(c.borde),
               enabledBorder: borde(c.borde),
               focusedBorder: borde(c.primario, 2.4),
@@ -129,7 +148,7 @@ class MensajeError extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.rojoSuave,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: c.rojo.withAlpha(110)),
       ),
       child: Row(
@@ -190,9 +209,9 @@ class BotonExito extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: c.verde,
         foregroundColor: c.sobreVerde,
-        minimumSize: const Size.fromHeight(64),
+        minimumSize: const Size.fromHeight(56),
       ),
-      icon: Icon(icono ?? Icons.check_circle, size: 28),
+      icon: Icon(icono ?? Icons.check_circle_rounded, size: 26),
       label: Text(texto),
     );
   }
@@ -252,8 +271,8 @@ class MediFab extends StatelessWidget {
       backgroundColor: c.primario,
       foregroundColor: c.sobrePrimario,
       elevation: 3,
-      icon: const Icon(Icons.add, size: 28),
-      label: Text(texto, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+      icon: const Icon(Icons.add_rounded, size: 26),
+      label: Text(texto, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
     );
   }
 }
@@ -267,10 +286,11 @@ class BotonVolver extends StatelessWidget {
     final c = context.c;
     return IconButton(
       onPressed: () => Navigator.of(context).maybePop(),
-      icon: Icon(Icons.arrow_back, color: c.primarioOscuro, size: 28),
+      icon: Icon(Icons.arrow_back_rounded, color: c.primarioOscuro, size: 26),
       style: IconButton.styleFrom(
         backgroundColor: c.primarioSuave,
-        minimumSize: const Size(52, 52),
+        minimumSize: const Size(48, 48),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
       ),
       tooltip: 'Volver',
     );
@@ -280,9 +300,12 @@ class BotonVolver extends StatelessWidget {
 /// Etiqueta de estado de una toma: Pendiente / Tomado / Omitida.
 /// Lleva icono y color para que no dependa solo del color.
 class EstadoChip extends StatelessWidget {
-  const EstadoChip({super.key, required this.estado});
+  const EstadoChip({super.key, required this.estado, this.proxima = false});
 
   final EstadoToma estado;
+
+  /// Una toma pendiente que todavía no llega a su hora se muestra como "Próxima" (azul).
+  final bool proxima;
 
   @override
   Widget build(BuildContext context) {
@@ -293,12 +316,12 @@ class EstadoChip extends StatelessWidget {
     final Color fondo;
     switch (estado) {
       case EstadoToma.pendiente:
-        texto = 'Pendiente';
-        icono = Icons.schedule;
-        color = c.ambar;
-        fondo = c.ambarSuave;
+        texto = proxima ? 'Próxima' : 'Pendiente';
+        icono = proxima ? Icons.upcoming_outlined : Icons.schedule;
+        color = proxima ? c.azul : c.ambar;
+        fondo = proxima ? c.azulSuave : c.ambarSuave;
       case EstadoToma.tomada:
-        texto = 'Tomado';
+        texto = 'Tomada';
         icono = Icons.check_circle;
         color = c.verde;
         fondo = c.verdeSuave;
@@ -320,5 +343,46 @@ class EstadoChip extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Indicación con alimentos e información adicional de una medicina (solo lo que tenga).
+class DetallesMedicina extends StatelessWidget {
+  const DetallesMedicina({
+    super.key,
+    required this.medicamento,
+    this.color,
+    this.tamano = 14,
+  });
+
+  final Medicamento medicamento;
+  final Color? color;
+  final double tamano;
+
+  Widget _fila(IconData icono, String texto, Color col) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 3),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icono, size: tamano + 3, color: col),
+          const SizedBox(width: 6),
+          Expanded(child: Text(texto, style: Tema.cuerpo(color: col, tamano: tamano))),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final col = color ?? context.c.textoSuave;
+    final indicacion = medicamento.indicacionAlimento;
+    final info = medicamento.informacionAdicional?.trim();
+    final filas = <Widget>[
+      if (indicacion != null) _fila(Icons.restaurant_outlined, indicacion.etiqueta, col),
+      if (info != null && info.isNotEmpty) _fila(Icons.notes, info, col),
+    ];
+    if (filas.isEmpty) return const SizedBox.shrink();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: filas);
   }
 }

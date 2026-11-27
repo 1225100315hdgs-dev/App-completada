@@ -5,6 +5,7 @@ import '../domain/value_objects/rol.dart';
 import '../presentation/app_scope.dart';
 import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
+import '../presentation/widgets/dashboard.dart';
 import '../presentation/widgets/medi_pagina.dart';
 
 /// Formulario del ADMINISTRADOR: editar el nombre, el tipo de usuario y si la
@@ -108,7 +109,8 @@ class _EditarUsuarioScreenState extends State<EditarUsuarioScreen> {
                         children: [
                           for (final r in RolUsuario.values)
                             ChoiceChip(
-                              label: Text(r.etiqueta, style: const TextStyle(fontSize: 17)),
+                              avatar: Icon(iconoDeRol(r), size: 18),
+                              label: Text(r.etiqueta, style: const TextStyle(fontSize: 15.5)),
                               selected: _rol == r,
                               onSelected: (_) => setState(() => _rol = r),
                             ),

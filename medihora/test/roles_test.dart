@@ -63,7 +63,7 @@ void main() {
     test('el registro guarda el rol elegido y valida los datos', () async {
       final app = await _app();
       expect(
-        await app.registrar(nombre: 'Ana', edad: '200', correo: 'ana@x.com', contrasena: '1234'),
+        await app.registrar(nombre: 'Ana', edad: '200', correo: 'ana@x.com', contrasena: 'clave1234'),
         isNotNull,
       );
       expect(
@@ -71,7 +71,8 @@ void main() {
           nombre: 'Ana',
           edad: '41',
           correo: 'ana@x.com',
-          contrasena: '1234',
+          contrasena: 'clave1234',
+          consentimiento: true,
           rol: RolUsuario.cuidador,
         ),
         isNull,
@@ -79,7 +80,7 @@ void main() {
       expect(app.rol, RolUsuario.cuidador);
       await app.cerrarSesion();
       expect(
-        await app.registrar(nombre: 'Otra', edad: '30', correo: 'ANA@x.com', contrasena: '1234'),
+        await app.registrar(nombre: 'Otra', edad: '30', correo: 'ANA@x.com', contrasena: 'clave1234'),
         isNotNull,
       ); // el correo ya existe
     });
@@ -183,7 +184,8 @@ void main() {
           nombre: 'Tere',
           edad: '50',
           correo: 'tere@x.com',
-          contrasena: '1234',
+          contrasena: 'clave1234',
+          consentimiento: true,
           rol: RolUsuario.cuidador,
         ),
         isNull,
@@ -197,9 +199,10 @@ void main() {
     test('el resumen cuenta usuarios, medicinas, omitidas y alertas sin atender', () async {
       final admin = await _como(correoAdminDemo);
       final r = admin.resumenAdmin;
-      expect(r.usuarios, 3);
+      expect(r.usuarios, 4);
       expect(r.pacientes, 1);
       expect(r.cuidadores, 1);
+      expect(r.profesionales, 1);
       expect(r.administradores, 1);
       expect(r.medicinas, 2);
       expect(r.tomasOmitidas, 2);
@@ -207,9 +210,9 @@ void main() {
       expect(admin.medicinasDe('demo-rosa'), 2);
     });
 
-    test('las cuentas salen ordenadas: pacientes, cuidadores y administradores', () async {
+    test('las cuentas salen ordenadas: pacientes, cuidadores, profesionales y administradores', () async {
       final admin = await _como(correoAdminDemo);
-      expect(admin.usuarios.map((u) => u.nombre).toList(), ['Rosa', 'Marta', 'Sofía']);
+      expect(admin.usuarios.map((u) => u.nombre).toList(), ['Rosa', 'Marta', 'Dra. Elena Ruiz', 'Sofía']);
     });
 
     test('editar una cuenta cambia el nombre, el tipo y si está activa', () async {

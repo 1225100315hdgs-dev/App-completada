@@ -8,6 +8,9 @@ import 'presentation/tema.dart';
 /// Llave del navegador: permite abrir el aviso desde fuera de las pantallas.
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
+/// Permite mostrar mensajes (SnackBar) desde fuera de las pantallas.
+final GlobalKey<ScaffoldMessengerState> mensajero = GlobalKey<ScaffoldMessengerState>();
+
 class MediHoraApp extends StatelessWidget {
   const MediHoraApp({super.key, required this.appState, required this.home, this.routes = const {}});
 
@@ -27,6 +30,7 @@ class MediHoraApp extends StatelessWidget {
         title: 'MediHora',
         debugShowCheckedModeBanner: false,
         navigatorKey: navigatorKey,
+        scaffoldMessengerKey: mensajero,
         theme: construirTema(Brightness.light),
         darkTheme: construirTema(Brightness.dark),
         themeMode: ThemeMode.system, // sigue la configuración del teléfono
@@ -35,6 +39,18 @@ class MediHoraApp extends StatelessWidget {
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: home,
         routes: routes,
+        // Letra más grande (modo fácil / preferencia de tamaño). Respeta la
+        // escala del teléfono y nunca la reduce.
+        builder: (context, child) {
+          final escala = AppScope.of(context).preferencias.escalaEfectiva;
+          final mq = MediaQuery.of(context);
+          if (escala <= 1.0) return child ?? const SizedBox.shrink();
+          final base = mq.textScaler.scale(1.0);
+          return MediaQuery(
+            data: mq.copyWith(textScaler: TextScaler.linear((base * escala).clamp(1.0, 2.2))),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
       ),
     );
   }
