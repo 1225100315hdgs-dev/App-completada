@@ -45,6 +45,11 @@ import 'app_state.dart';
       if (paciente) return (ruta: rutaPropuestas, argumento: null);
       return ref == null ? null : (ruta: rutaSeguimientoPaciente, argumento: ref);
     case TipoNotificacion.sistema:
+      // "Nuevo paciente": lleva al profesional al seguimiento de ese paciente.
+      if (rol == RolUsuario.profesional && ref != null) {
+        return (ruta: rutaSeguimientoPaciente, argumento: ref);
+      }
+      return null;
     case TipoNotificacion.anuncio:
       return null;
   }

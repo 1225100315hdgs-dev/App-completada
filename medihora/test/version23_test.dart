@@ -9,6 +9,7 @@ import 'package:medihora/domain/entities/notificacion.dart';
 import 'package:medihora/domain/entities/propuesta_cambio.dart';
 import 'package:medihora/domain/entities/registro_salud.dart';
 import 'package:medihora/domain/entities/toma_detalle.dart';
+import 'package:medihora/domain/entities/usuario.dart';
 import 'package:medihora/domain/services/aviso_service.dart';
 import 'package:medihora/domain/services/exportador_csv.dart';
 import 'package:medihora/domain/value_objects/dosis.dart';
@@ -49,6 +50,30 @@ Future<void> _sembrar() async {
 }
 
 void main() {
+  group('Altas y vínculos', () {
+    test('el profesional recibe aviso cuando un paciente lo autoriza', () async {
+      await _sembrar();
+      final rosa = await _entrar(correoPacienteDemo);
+      final previo = rosa.misProfesionales.firstWhere((v) => v.correoProfesional.valor == correoProfesionalDemo);
+      await rosa.revocarProfesional(previo.id);
+      expect(await rosa.agregarProfesional(correo: correoProfesionalDemo), isNull);
+      await pumpEventQueue();
+      final doctora = await _entrar(correoProfesionalDemo);
+      final avisos = doctora.misNotificaciones.where((n) => n.titulo == 'Nuevo paciente').toList();
+      expect(avisos.length, 1);
+      expect(avisos.single.mensaje, contains(rosa.usuario!.nombre));
+      expect(avisos.single.referenciaId, rosa.usuario!.id);
+    });
+
+    test('el administrador distingue las cuentas nuevas', () async {
+      await _sembrar();
+      final admin = await _entrar(correoAdminDemo);
+      final u = admin.usuarios.first;
+      expect(admin.esCuentaNueva(u.copiarConConsentimiento(_ahora.subtract(const Duration(days: 2)))), isTrue);
+      expect(admin.esCuentaNueva(u.copiarConConsentimiento(_ahora.subtract(const Duration(days: 10)))), isFalse);
+    });
+  });
+
   group('Paciente', () {
     test('una medicina que empieza mañana aparece en "Próximamente"', () async {
       await _sembrar();
@@ -305,4 +330,16 @@ void main() {
       expect(lineas[2], "'=1+1,");
     });
   });
+}
+
+extension on Usuario {
+  Usuario copiarConConsentimiento(DateTime f) => Usuario(
+        id: id,
+        nombre: nombre,
+        edad: edad,
+        correo: correo,
+        contrasenaHash: contrasenaHash,
+        rol: rol,
+        consentimientoEn: f,
+      );
 }

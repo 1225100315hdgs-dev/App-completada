@@ -2050,6 +2050,13 @@ class AppState extends ChangeNotifier {
     );
     await repo.guardarVinculoProfesional(v);
     _evento('autorizar', 'profesional', v.id);
+    // Aviso al profesional (si ya tiene cuenta). Con servidor lo crea el trigger.
+    final prof = repo.usuarioPorCorreo(c);
+    if (prof != null && prof.rol == RolUsuario.profesional && prof.activo) {
+      _notificar(prof.id, TipoNotificacion.sistema, 'Nuevo paciente',
+          '${u.nombre} te autorizó para darle seguimiento en MediHora.', 'vinculo:${v.id}',
+          referenciaId: u.id);
+    }
     notifyListeners();
     return null;
   }
@@ -2065,6 +2072,12 @@ class AppState extends ChangeNotifier {
       notifyListeners();
       return;
     }
+  }
+
+  /// Cuenta registrada en los últimos 7 días (se toma la fecha de su consentimiento).
+  bool esCuentaNueva(Usuario u) {
+    final f = u.consentimientoEn;
+    return f != null && _reloj().difference(f) < const Duration(days: 7);
   }
 
   List<VinculoProfesional> get _vinculosComoProfesional {

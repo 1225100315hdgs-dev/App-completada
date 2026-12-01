@@ -7,6 +7,7 @@ import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
 import '../presentation/widgets/dashboard.dart';
 import '../presentation/widgets/medi_pagina.dart';
+import '../presentation/widgets/ui_kit.dart';
 import 'rutas.dart';
 
 /// Lista del ADMINISTRADOR: todas las cuentas, con filtro por tipo y estado vacío.
@@ -45,7 +46,16 @@ class _AdminUsuariosScreenState extends State<AdminUsuariosScreen> {
     return MediPagina(
       ancho: 1000,
       titulo: 'Usuarios',
-      subtitulo: todos.length == 1 ? '1 cuenta' : '${todos.length} cuentas',
+      subtitulo: () {
+        final cuentas = todos.length == 1 ? '1 cuenta' : '${todos.length} cuentas';
+        final nuevas = todos.where(app.esCuentaNueva).length;
+        final inactivas = todos.where((u) => !u.activo).length;
+        return [
+          cuentas,
+          if (nuevas > 0) nuevas == 1 ? '1 nueva esta semana' : '$nuevas nuevas esta semana',
+          if (inactivas > 0) inactivas == 1 ? '1 desactivada' : '$inactivas desactivadas',
+        ].join(' · ');
+      }(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -107,13 +117,35 @@ class _AdminUsuariosScreenState extends State<AdminUsuariosScreen> {
                                           u.correo.valor,
                                           style: Tema.cuerpo(color: context.c.textoSuave, tamano: 15),
                                         ),
-                                        Text(
-                                          u.activo ? resumen(u) : 'Cuenta desactivada',
-                                          style: Tema.cuerpo(
-                                            color: u.activo ? context.c.textoSuave : context.c.rojo,
-                                            tamano: 14,
-                                          ).copyWith(fontWeight: FontWeight.w700),
-                                        ),
+                                        if (u.activo)
+                                          Text(
+                                            resumen(u),
+                                            style: Tema.cuerpo(color: context.c.textoSuave, tamano: 14)
+                                                .copyWith(fontWeight: FontWeight.w700),
+                                          ),
+                                        const SizedBox(height: 6),
+                                        Wrap(spacing: 6, runSpacing: 4, children: [
+                                          u.activo
+                                              ? Pastilla(
+                                                  texto: 'Activa',
+                                                  icono: Icons.check_circle_rounded,
+                                                  color: context.c.verde,
+                                                  fondo: context.c.verdeSuave,
+                                                )
+                                              : Pastilla(
+                                                  texto: 'Desactivada',
+                                                  icono: Icons.block_rounded,
+                                                  color: context.c.rojo,
+                                                  fondo: context.c.rojo.withAlpha(30),
+                                                ),
+                                          if (app.esCuentaNueva(u))
+                                            Pastilla(
+                                              texto: 'Nueva',
+                                              icono: Icons.fiber_new_rounded,
+                                              color: context.c.azul,
+                                              fondo: context.c.azulSuave,
+                                            ),
+                                        ]),
                                       ],
                                     ),
                                   ),
