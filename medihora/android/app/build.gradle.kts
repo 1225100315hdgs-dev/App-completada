@@ -1,7 +1,18 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Firma de publicación: los datos están en android/key.properties, que NO se
+// sube al repositorio. Si no existe, se firma con la clave de depuración.
+val propiedadesFirma = Properties()
+val archivoFirma = rootProject.file("key.properties")
+if (archivoFirma.exists()) {
+    propiedadesFirma.load(FileInputStream(archivoFirma))
 }
 
 android {
@@ -18,8 +29,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.medihora"
+        // Identificador propio de MediHora (no cambiarlo después de distribuir).
+        applicationId = "mx.edu.utng.medihora"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -33,11 +44,24 @@ android {
         multiDexEnabled = true
     }
 
+    signingConfigs {
+        create("release") {
+            if (archivoFirma.exists()) {
+                keyAlias = propiedadesFirma["keyAlias"] as String
+                keyPassword = propiedadesFirma["keyPassword"] as String
+                storeFile = file(propiedadesFirma["storeFile"] as String)
+                storePassword = propiedadesFirma["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (archivoFirma.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             // Reglas extra para R8 (lector de recetas ML Kit).
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

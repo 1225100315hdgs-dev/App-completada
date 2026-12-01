@@ -61,3 +61,9 @@ supabase/
 CAMBIOS.md
 NOTIFICACIONES.md
 SUPABASE.md
+
+# Archivos locales de firma y secretos (nunca subirlos)
+key.properties
+android/key.properties
+*.jks
+*.keystore

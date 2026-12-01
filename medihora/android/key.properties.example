@@ -1,0 +1,6 @@
+# Copia este archivo como android/key.properties (NO se sube al repositorio)
+# y reemplaza los valores en tu computadora.
+storePassword=REEMPLAZAR_LOCALMENTE
+keyPassword=REEMPLAZAR_LOCALMENTE
+keyAlias=upload
+storeFile=C:/Users/TU_USUARIO/medihora-upload-keystore.jks
