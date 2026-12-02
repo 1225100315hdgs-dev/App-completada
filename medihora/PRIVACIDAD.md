@@ -46,7 +46,8 @@ leer lo que le corresponde. En el modo demostración, los datos se quedan solo e
 | Notificaciones | Recordatorios de tus medicinas y citas |
 | Alarmas exactas y reinicio del teléfono | Que los recordatorios suenen a la hora y sigan después de reiniciar |
 | Vibración | Avisos de recordatorio |
-| Internet | Guardar y sincronizar tu información |
+| Internet y estado de la red | Guardar y sincronizar tu información |
+| Mantener activo y recibir push (los agrega Firebase) | Entregar las notificaciones a tiempo |
 | Cámara o galería (solo si usas «Escanear receta») | Tomar o elegir la foto de la receta |
 
 ## Cómo borrar tus datos
