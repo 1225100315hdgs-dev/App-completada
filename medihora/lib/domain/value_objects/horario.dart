@@ -3,6 +3,18 @@ import '../../core/fechas.dart';
 enum FrecuenciaHorario { diaria }
 
 /// Hora de la primera toma y el intervalo entre tomas.
+///
+/// A partir de este valor la app calcula todas las tomas del día y la próxima
+/// toma pendiente; nunca cambia el horario por su cuenta.
+///
+/// Ejemplo: primera toma a las 8:00 y después cada 8 horas.
+/// ```dart
+/// const horario = Horario(hora: 8, minuto: 0, intervaloHoras: 8);
+/// horario.tomasDelDia(DateTime(2026, 12, 4));
+/// // [2026-12-04 08:00, 2026-12-04 16:00]
+/// horario.proximaDesde(DateTime(2026, 12, 4, 10, 30));
+/// // 2026-12-04 16:00
+/// ```
 class Horario {
   const Horario({
     required this.hora,

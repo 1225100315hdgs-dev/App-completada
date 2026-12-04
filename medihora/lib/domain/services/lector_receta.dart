@@ -70,11 +70,26 @@ class MedicamentoDetectado {
 ///   "Amoxicilina 500mg 1 cap c/8 hrs x 7 dias"
 ///   "Losartán 50 mg  una al día en la mañana, uso continuo"
 /// No necesita internet: todo se hace con el texto, en el teléfono.
+///
+/// Ejemplo:
+/// ```dart
+/// final meds = LectorReceta.leer(
+///   'Paracetamol 500 mg tabletas\nTomar 1 tableta cada 8 horas por 5 días',
+/// );
+/// final m = meds.first;
+/// print(m.nombre);    // Paracetamol 500 mg
+/// print(m.cadaHoras); // 8
+/// print(m.dias);      // 5
+/// ```
+/// La persona siempre revisa los datos detectados antes de guardarlos.
 class LectorReceta {
   const LectorReceta._();
 
   static const int _maxMedicamentos = 12;
 
+  /// Lee el [texto] completo de la receta y devuelve hasta 12 medicamentos.
+  ///
+  /// Si el nombre coincide con uno del [catalogo], se liga su id.
   static List<MedicamentoDetectado> leer(String texto, {List<MedicamentoCatalogo> catalogo = const []}) {
     final lineas = texto
         .split(RegExp(r'[\r\n]+'))
