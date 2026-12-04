@@ -196,7 +196,7 @@ class Correo { /* … */ }
 
 ## Autor
 
-**Daniel Godoy** · Matrícula 1225100315 · GTID243 · Universidad Tecnológica del Norte de Guanajuato ·
+**Daniel Hugo Godoy Solano** · Matrícula 1225100315 · GTID243 · Universidad Tecnológica del Norte de Guanajuato ·
 Desarrollo de Aplicaciones Móviles, Unidad IV.
 
 Reporta errores o sugerencias en la pestaña
