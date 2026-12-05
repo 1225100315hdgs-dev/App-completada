@@ -79,6 +79,7 @@ class _DialogoNumeroState extends State<_DialogoNumero> {
 
 /// "Agua": meta diaria, registro de lo que vas tomando y avance de la semana.
 class AguaScreen extends StatelessWidget {
+  /// Crea [AguaScreen] con los datos indicados.
   const AguaScreen({super.key, this.conVolver = false});
 
   /// true cuando se abre desde "Hoy" (con flecha para volver) y no como pestaña.

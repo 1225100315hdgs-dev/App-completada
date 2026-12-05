@@ -12,6 +12,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Configuración personal de notificaciones. Solo afecta a la cuenta en sesión.
 class PreferenciasNotificacionesScreen extends StatefulWidget {
+  /// Crea [PreferenciasNotificacionesScreen] con los datos indicados.
   const PreferenciasNotificacionesScreen({super.key});
 
   @override

@@ -15,6 +15,7 @@ import 'rutas.dart';
 /// "Perfil de usuario": consultar y editar nombre, edad y correo; cambiar la
 /// contraseña, exportar los datos, cerrar sesión y eliminar la cuenta.
 class ConfiguracionScreen extends StatefulWidget {
+  /// Crea [ConfiguracionScreen] con los datos indicados.
   const ConfiguracionScreen({super.key});
 
   @override

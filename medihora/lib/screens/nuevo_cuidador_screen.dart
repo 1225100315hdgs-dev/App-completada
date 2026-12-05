@@ -15,6 +15,7 @@ import '../presentation/widgets/medi_pagina.dart';
 /// Si el correo ya pertenece a una cuenta de Cuidador, se vincula solo:
 /// el nombre se completa y ya no hace falta escribirlo.
 class NuevoCuidadorScreen extends StatefulWidget {
+  /// Crea [NuevoCuidadorScreen] con los datos indicados.
   const NuevoCuidadorScreen({super.key});
 
   @override

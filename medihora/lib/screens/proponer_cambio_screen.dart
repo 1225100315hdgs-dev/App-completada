@@ -10,6 +10,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// El profesional propone un cambio. Argumento: (pacienteId, medicamentoId).
 class ProponerCambioScreen extends StatefulWidget {
+  /// Crea [ProponerCambioScreen] con los datos indicados.
   const ProponerCambioScreen({super.key});
 
   @override

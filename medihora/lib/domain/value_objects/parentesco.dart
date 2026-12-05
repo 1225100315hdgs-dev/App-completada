@@ -2,8 +2,10 @@
 class Parentesco {
   const Parentesco._(this.valor);
 
+  /// Valor que se muestra.
   final String valor;
 
+  /// Interpreta el texto; devuelve `null` si no es válido.
   static Parentesco? tryParse(String texto) {
     final t = texto.trim();
     if (t.length < 2) return null;

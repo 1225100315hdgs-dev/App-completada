@@ -11,8 +11,10 @@ import 'componentes.dart';
 
 /// Aviso "Es hora de tomar tu medicamento" con las dos acciones (RN-11 y RN-12).
 class AvisoDialogo extends StatefulWidget {
+  /// Crea [AvisoDialogo] con los datos indicados.
   const AvisoDialogo({super.key, required this.aviso});
 
+  /// Aviso de [AvisoDialogo].
   final TomaDetalle aviso;
 
   @override

@@ -26,6 +26,7 @@ String _textoConfirmacion(Toma t) {
 
 /// "Historial": los últimos 7 días en una gráfica, la racha y las tomas del día elegido.
 class HistorialScreen extends StatefulWidget {
+  /// Crea [HistorialScreen] con los datos indicados.
   const HistorialScreen({super.key});
 
   @override

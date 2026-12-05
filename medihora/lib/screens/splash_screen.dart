@@ -8,8 +8,10 @@ import 'auth_gate.dart';
 /// Pantalla de inicio: logotipo animado sobre el degradado de la marca.
 /// Después pasa al acceso o al panel que corresponde (AuthGate).
 class SplashScreen extends StatefulWidget {
+  /// Crea [SplashScreen] con los datos indicados.
   const SplashScreen({super.key, this.duracion = const Duration(milliseconds: 1900)});
 
+  /// Duración de [SplashScreen].
   final Duration duracion;
 
   @override

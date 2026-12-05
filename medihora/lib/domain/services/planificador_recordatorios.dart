@@ -6,10 +6,24 @@ import '../value_objects/estados.dart';
 import '../value_objects/preferencias_notificacion.dart';
 
 /// Momento de un recordatorio respecto a la toma.
-enum MomentoRecordatorio { antes, hora, pendiente, segundo, finTratamiento, revision }
+enum MomentoRecordatorio {
+  /// Momento recordatorio: antes.
+  antes,
+  /// Momento recordatorio: hora.
+  hora,
+  /// Momento recordatorio: pendiente.
+  pendiente,
+  /// Momento recordatorio: segundo.
+  segundo,
+  /// Momento recordatorio: fin tratamiento.
+  finTratamiento,
+  /// Momento recordatorio: revisión.
+  revision,
+}
 
 /// Una notificación que el dispositivo debe mostrar en una fecha (aunque la app esté cerrada).
 class RecordatorioProgramado {
+  /// Crea [RecordatorioProgramado] con los datos indicados.
   const RecordatorioProgramado({
     required this.clave,
     required this.fecha,
@@ -24,15 +38,22 @@ class RecordatorioProgramado {
 
   /// Identificador único del evento: la misma clave nunca se programa dos veces.
   final String clave;
+  /// Fecha del registro.
   final DateTime fecha;
+  /// Momento de [RecordatorioProgramado].
   final MomentoRecordatorio momento;
+  /// Título que se muestra.
   final String titulo;
+  /// Mensaje que se muestra al usuario.
   final String mensaje;
+  /// Tipo o categoría.
   final TipoNotificacion tipo;
 
   /// Llega sin sonido (horario de silencio).
   final bool silencioso;
+  /// Identificador de toma.
   final String? tomaId;
+  /// Identificador de medicamento.
   final String? medicamentoId;
 
   /// Id numérico estable para el sistema operativo (FNV-1a de 31 bits).
@@ -41,6 +62,7 @@ class RecordatorioProgramado {
   /// Contenido del aviso al tocarlo: "tipo|referencia".
   String get payload => '${tipo.name}|${tomaId ?? medicamentoId ?? ''}';
 
+  /// Devuelve id estable.
   static int idEstable(String texto) {
     var h = 0x811c9dc5;
     for (final c in texto.codeUnits) {
@@ -53,6 +75,7 @@ class RecordatorioProgramado {
 
 /// Una toma futura o pendiente (existente o proyectada desde el horario).
 class OcurrenciaToma {
+  /// Crea [OcurrenciaToma] con los datos indicados.
   const OcurrenciaToma({
     required this.medicamentoId,
     required this.fecha,
@@ -60,11 +83,16 @@ class OcurrenciaToma {
     this.estado = EstadoToma.pendiente,
   });
 
+  /// Identificador de medicamento.
   final String medicamentoId;
+  /// Fecha del registro.
   final DateTime fecha;
+  /// Identificador de toma.
   final String? tomaId;
+  /// Estado actual de [OcurrenciaToma].
   final EstadoToma estado;
 
+  /// Clave estable para guardar este valor.
   String get clave => tomaId ?? '$medicamentoId@${fecha.toIso8601String()}';
 }
 
@@ -78,14 +106,18 @@ class OcurrenciaToma {
 ///    de medicamentos no se omiten: llegan sin sonido si así lo eligió).
 ///  - Cada evento tiene una clave única; la lista no tiene repetidos.
 class PlanificadorRecordatorios {
+  /// Crea [PlanificadorRecordatorios] con los datos indicados.
   const PlanificadorRecordatorios();
 
   /// Máximo de avisos programados a la vez (iOS permite 64).
   static const int maximo = 60;
+  /// Horizonte de [PlanificadorRecordatorios].
   static const Duration horizonte = Duration(hours: 48);
 
+  /// Título que se muestra.
   static const String titulo = 'MediHora';
 
+  /// Devuelve mensaje que corresponde al valor indicado.
   static String mensajeDe(MomentoRecordatorio m, {int minutos = 0}) {
     switch (m) {
       case MomentoRecordatorio.antes:
@@ -132,6 +164,7 @@ class PlanificadorRecordatorios {
     return lista;
   }
 
+  /// Planifica (operación de [PlanificadorRecordatorios]).
   List<RecordatorioProgramado> planificar({
     required List<OcurrenciaToma> ocurrencias,
     required PreferenciasNotificacion preferencias,

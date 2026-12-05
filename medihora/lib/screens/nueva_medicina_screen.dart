@@ -16,6 +16,7 @@ import 'rutas.dart';
 /// "Nueva Medicina": nombre, dosis, horario e información adicional (opcional).
 /// Usa el patrón Builder para armar el medicamento.
 class NuevaMedicinaScreen extends StatefulWidget {
+  /// Crea [NuevaMedicinaScreen] con los datos indicados.
   const NuevaMedicinaScreen({super.key});
 
   @override

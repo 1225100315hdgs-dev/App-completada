@@ -24,6 +24,7 @@ import 'rutas.dart';
 /// Recibe como argumento el id del paciente. Si la cuenta no está autorizada,
 /// no se muestra nada (la misma regla la aplica RLS en el servidor).
 class SeguimientoPacienteScreen extends StatelessWidget {
+  /// Crea [SeguimientoPacienteScreen] con los datos indicados.
   const SeguimientoPacienteScreen({super.key});
 
   @override

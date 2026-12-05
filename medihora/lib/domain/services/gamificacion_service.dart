@@ -7,17 +7,26 @@ import '../value_objects/estados.dart';
 /// Reglas de puntos. Son las mismas que aplica el trigger de Supabase
 /// (`otorgar_puntos_por_toma`), así el cliente y el servidor coinciden.
 class ReglasPuntos {
+  /// Dosis indicada de [ReglasPuntos].
   static const int dosis = 10;
+  /// Bono atiempo de [ReglasPuntos].
   static const int bonoATiempo = 5;
+  /// Día completo de [ReglasPuntos].
   static const int diaCompleto = 20;
+  /// Número de reto semanal días.
   static const int retoSemanalDias = 50;
+  /// Reto semanal puntual.
   static const int retoSemanalPuntual = 30;
+  /// Días para reto semanal.
   static const int diasParaRetoSemanal = 5;
+  /// Dosis atiempo para reto.
   static const int dosisATiempoParaReto = 10;
+  /// Ventana atiempo de [ReglasPuntos].
   static const Duration ventanaATiempo = Duration(minutes: 30);
 
   /// Puntos mínimos de cada nivel.
   static const List<int> umbralesNivel = [0, 100, 250, 500, 900, 1500, 2500, 4000];
+  /// Nombres nivel de [ReglasPuntos].
   static const List<String> nombresNivel = [
     'Inicio',
     'Constante',
@@ -30,11 +39,22 @@ class ReglasPuntos {
   ];
 }
 
-enum TipoMovimiento { dosis, diaCompleto, retoSemanal, logro }
+/// Valores posibles de tipo movimiento.
+enum TipoMovimiento {
+  /// Tipo movimiento: dosis.
+  dosis,
+  /// Tipo movimiento: día completo.
+  diaCompleto,
+  /// Tipo movimiento: reto semanal.
+  retoSemanal,
+  /// Tipo movimiento: logro.
+  logro,
+}
 
 /// Una entrada del historial de puntos. [clave] es única: una misma dosis,
 /// día o logro nunca suma dos veces.
 class MovimientoPuntos {
+  /// Crea [MovimientoPuntos] con los datos indicados.
   const MovimientoPuntos({
     required this.clave,
     required this.fecha,
@@ -43,14 +63,21 @@ class MovimientoPuntos {
     required this.tipo,
   });
 
+  /// Clave interna (identificador estable).
   final String clave;
+  /// Fecha del registro.
   final DateTime fecha;
+  /// Puntos acumulados de [MovimientoPuntos].
   final int puntos;
+  /// Motivo de [MovimientoPuntos].
   final String motivo;
+  /// Tipo o categoría.
   final TipoMovimiento tipo;
 }
 
+/// Nivel de [MovimientoPuntos].
 class Nivel {
+  /// Crea [Nivel] con los datos indicados.
   const Nivel({
     required this.numero,
     required this.nombre,
@@ -58,8 +85,11 @@ class Nivel {
     this.siguiente,
   });
 
+  /// Número de [Nivel].
   final int numero;
+  /// Nombre que se muestra.
   final String nombre;
+  /// Mínimo de [Nivel].
   final int minimo;
 
   /// Puntos del siguiente nivel (null en el último).
@@ -72,6 +102,7 @@ class Nivel {
     return ((puntos - minimo) / (s - minimo)).clamp(0.0, 1.0);
   }
 
+  /// Devuelve de (operación de [Nivel]).
   static Nivel de(int puntos) {
     final u = ReglasPuntos.umbralesNivel;
     var i = 0;
@@ -87,36 +118,55 @@ class Nivel {
   }
 }
 
+/// Estado logro de [Nivel].
 class EstadoLogro {
+  /// Crea [EstadoLogro] con los datos indicados.
   const EstadoLogro({
     required this.definicion,
     required this.progreso,
     this.desbloqueadoEn,
   });
 
+  /// Definición de [EstadoLogro].
   final DefinicionLogro definicion;
 
   /// Valor actual del criterio (se limita a la meta al mostrarlo).
   final int progreso;
+  /// Fecha y hora: desbloqueado en.
   final DateTime? desbloqueadoEn;
 
+  /// Indica si está desbloqueado.
   bool get desbloqueado => desbloqueadoEn != null;
+  /// Avance de [EstadoLogro].
   double get avance =>
       definicion.meta <= 0 ? 1 : (progreso / definicion.meta).clamp(0.0, 1.0);
 }
 
+/// Estado recompensa de [EstadoLogro].
 class EstadoRecompensa {
+  /// Crea [EstadoRecompensa] con los datos indicados.
   const EstadoRecompensa({required this.recompensa, this.desbloqueadaEn});
 
+  /// Recompensa de [EstadoRecompensa].
   final Recompensa recompensa;
+  /// Fecha y hora: desbloqueada en.
   final DateTime? desbloqueadaEn;
 
+  /// Indica si está desbloqueada.
   bool get desbloqueada => desbloqueadaEn != null;
 }
 
-enum PeriodoReto { diario, semanal }
+/// Valores posibles de período reto.
+enum PeriodoReto {
+  /// Período reto: diario.
+  diario,
+  /// Período reto: semanal.
+  semanal,
+}
 
+/// Reto de [PeriodoReto].
 class Reto {
+  /// Crea [Reto] con los datos indicados.
   const Reto({
     required this.titulo,
     required this.descripcion,
@@ -126,20 +176,30 @@ class Reto {
     required this.puntos,
   });
 
+  /// Título que se muestra.
   final String titulo;
+  /// Descripción breve de [Reto].
   final String descripcion;
+  /// Período de [Reto].
   final PeriodoReto periodo;
+  /// Actual de [Reto].
   final int actual;
+  /// Meta u objetivo.
   final int meta;
+  /// Puntos acumulados de [Reto].
   final int puntos;
 
+  /// Indica si está completado.
   bool get completado => meta > 0 && actual >= meta;
+  /// Indica si está aplica.
   bool get aplica => meta > 0;
+  /// Avance de [Reto].
   double get avance => meta <= 0 ? 0 : (actual / meta).clamp(0.0, 1.0);
 }
 
 /// Cómo fue un día (para el calendario de logros).
 class DiaProgreso {
+  /// Crea [DiaProgreso] con los datos indicados.
   const DiaProgreso({
     required this.fecha,
     required this.programadas,
@@ -147,16 +207,22 @@ class DiaProgreso {
     required this.omitidas,
   });
 
+  /// Fecha del registro.
   final DateTime fecha;
+  /// Número de tomas programadas.
   final int programadas;
+  /// Número de tomas registradas como tomadas.
   final int tomadas;
+  /// Número de tomas omitidas.
   final int omitidas;
 
+  /// Indica si está completo.
   bool get completo => programadas > 0 && tomadas == programadas;
 }
 
 /// Resultado completo de la gamificación de un paciente.
 class ProgresoGamificacion {
+  /// Crea [ProgresoGamificacion] con los datos indicados.
   const ProgresoGamificacion({
     required this.puntos,
     required this.nivel,
@@ -172,23 +238,36 @@ class ProgresoGamificacion {
     required this.mensaje,
   });
 
+  /// Puntos acumulados de [ProgresoGamificacion].
   final int puntos;
+  /// Nivel de [ProgresoGamificacion].
   final Nivel nivel;
 
   /// Del más reciente al más antiguo.
   final List<MovimientoPuntos> movimientos;
+  /// Logros obtenidos de [ProgresoGamificacion].
   final List<EstadoLogro> logros;
+  /// Recompensas disponibles de [ProgresoGamificacion].
   final List<EstadoRecompensa> recompensas;
+  /// Retos de [ProgresoGamificacion].
   final List<Reto> retos;
+  /// Racha actual de [ProgresoGamificacion].
   final int rachaActual;
+  /// Mejor racha de [ProgresoGamificacion].
   final int mejorRacha;
+  /// Fecha y hora: días.
   final Map<DateTime, DiaProgreso> dias;
+  /// Número de dosis registradas.
   final int dosisRegistradas;
+  /// Dosis atiempo de [ProgresoGamificacion].
   final int dosisATiempo;
+  /// Mensaje que se muestra al usuario.
   final String mensaje;
 
+  /// Logros desbloqueados de [ProgresoGamificacion].
   int get logrosDesbloqueados => logros.where((l) => l.desbloqueado).length;
 
+  /// Vacío de [ProgresoGamificacion].
   static const ProgresoGamificacion vacio = ProgresoGamificacion(
     puntos: 0,
     nivel: Nivel(numero: 1, nombre: 'Inicio', minimo: 0, siguiente: 100),
@@ -214,8 +293,10 @@ class ProgresoGamificacion {
 ///  - Una toma omitida nunca resta puntos (no se penaliza el olvido).
 ///  - Los puntos no cambian el tratamiento: solo reconocen la constancia.
 class GamificacionService {
+  /// Crea [GamificacionService] con los datos indicados.
   const GamificacionService();
 
+  /// Devuelve toma válida.
   static bool tomaValida(Toma t) =>
       t.estado == EstadoToma.tomada && t.fechaHoraConfirmacion != null;
 
@@ -226,11 +307,13 @@ class GamificacionService {
     return c.difference(t.fechaHoraProgramada).abs() <= ReglasPuntos.ventanaATiempo;
   }
 
+  /// Devuelve inicio semana.
   static DateTime inicioSemana(DateTime d) {
     final f = soloFecha(d);
     return sumarDias(f, -(f.weekday - DateTime.monday));
   }
 
+  /// Calcula (operación de [GamificacionService]).
   ProgresoGamificacion calcular({
     required List<Toma> tomas,
     required DateTime ahora,

@@ -9,6 +9,7 @@ import '../../domain/services/planificador_recordatorios.dart';
 /// Se programan con hora absoluta (UTC), así no dependen de la zona horaria ni del
 /// horario de verano. En Android sobreviven al reinicio (ScheduledNotificationBootReceiver).
 class NotificadorLocal implements NotificadorDispositivo {
+  /// Crea [NotificadorLocal] con los datos indicados.
   NotificadorLocal({FlutterLocalNotificationsPlugin? plugin})
       : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 

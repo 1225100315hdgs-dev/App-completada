@@ -5,6 +5,7 @@ import 'app_state.dart';
 /// Pone el [AppState] al alcance de todas las pantallas.
 /// Con [of] la pantalla se vuelve a dibujar cuando el estado cambia (Observer).
 class AppScope extends InheritedNotifier<AppState> {
+  /// Crea [AppScope] con los datos indicados.
   const AppScope({super.key, required AppState notifier, required super.child})
       : super(notifier: notifier);
 

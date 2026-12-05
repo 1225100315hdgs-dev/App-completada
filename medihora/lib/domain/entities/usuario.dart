@@ -1,7 +1,9 @@
 import '../value_objects/correo.dart';
 import '../value_objects/rol.dart';
 
+/// Usuario.
 class Usuario {
+  /// Crea [Usuario] con los datos indicados.
   const Usuario({
     required this.id,
     required this.nombre,
@@ -16,11 +18,17 @@ class Usuario {
     this.telefono,
   });
 
+  /// Identificador único de [Usuario].
   final String id;
+  /// Nombre que se muestra.
   final String nombre;
+  /// Edad en años.
   final int edad;
+  /// Correo electrónico de [Usuario].
   final Correo correo;
+  /// Contraseña hash de [Usuario].
   final String contrasenaHash;
+  /// Rol del usuario en la app.
   final RolUsuario rol;
 
   /// Una cuenta desactivada por el administrador no puede iniciar sesión.
@@ -48,6 +56,7 @@ class Usuario {
     return e;
   }
 
+  /// Devuelve una copia con los campos indicados cambiados.
   Usuario copiarCon({
     String? nombre,
     int? edad,

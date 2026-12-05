@@ -1,6 +1,10 @@
 import '../../core/fechas.dart';
 
-enum FrecuenciaHorario { diaria }
+/// Valores posibles de frecuencia horario.
+enum FrecuenciaHorario {
+  /// Frecuencia horario: diaria.
+  diaria,
+}
 
 /// Hora de la primera toma y el intervalo entre tomas.
 ///
@@ -16,6 +20,7 @@ enum FrecuenciaHorario { diaria }
 /// // 2026-12-04 16:00
 /// ```
 class Horario {
+  /// Crea [Horario] con los datos indicados.
   const Horario({
     required this.hora,
     required this.minuto,
@@ -23,13 +28,19 @@ class Horario {
     this.frecuencia = FrecuenciaHorario.diaria,
   });
 
+  /// Número de intervalos disponibles.
   static const List<int> intervalosDisponibles = [4, 6, 8, 12, 24];
 
+  /// Hora de [Horario].
   final int hora;
+  /// Minuto de [Horario].
   final int minuto;
+  /// Número de intervalo horas.
   final int intervaloHoras;
+  /// Frecuencia de [Horario].
   final FrecuenciaHorario frecuencia;
 
+  /// Interpreta el texto; devuelve `null` si no es válido.
   static Horario? tryParse(String texto) {
     final m = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(texto.trim());
     if (m == null) return null;
@@ -52,6 +63,7 @@ class Horario {
         .first;
   }
 
+  /// Devuelve tomas del día.
   List<DateTime> tomasDelDia(DateTime dia,
           {DateTime? desde, DateTime? inicio}) =>
       _tomasDelDia(dia, desde: desde, inicio: inicio);
@@ -76,12 +88,15 @@ class Horario {
     return tomas;
   }
 
+  /// Descripción frecuencia de [Horario].
   String get descripcionFrecuencia =>
       intervaloHoras == 24 ? 'Una vez al día' : 'Cada $intervaloHoras horas';
 
+  /// Formato24 de [Horario].
   String get formato24 =>
       '${hora.toString().padLeft(2, '0')}:${minuto.toString().padLeft(2, '0')}';
 
+  /// Formato12 de [Horario].
   String get formato12 => formatoHora12(hora, minuto);
 
   @override

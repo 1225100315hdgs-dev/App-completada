@@ -8,6 +8,7 @@ import 'ui_kit.dart';
 
 /// Una sección de la navegación: su icono, su nombre y la pantalla que muestra.
 class DestinoShell {
+  /// Crea [DestinoShell] con los datos indicados.
   const DestinoShell({
     required this.icono,
     required this.iconoActivo,
@@ -16,9 +17,13 @@ class DestinoShell {
     this.contador,
   });
 
+  /// Ícono que se muestra.
   final IconData icono;
+  /// Ícono de ícono activo.
   final IconData iconoActivo;
+  /// Etiqueta visible de [DestinoShell].
   final String etiqueta;
+  /// Pantalla de [DestinoShell].
   final Widget pantalla;
 
   /// Número para la insignia (por ejemplo, notificaciones sin leer).
@@ -27,10 +32,13 @@ class DestinoShell {
 
 /// Permite a una sección cambiar a otra (por ejemplo, los accesos rápidos de "Hoy").
 class ShellScope extends InheritedWidget {
+  /// Crea [ShellScope] con los datos indicados.
   const ShellScope({super.key, required this.irA, required super.child});
 
+  /// Función para ir a.
   final void Function(int indice) irA;
 
+  /// Devuelve maybe of.
   static ShellScope? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ShellScope>();
 
@@ -43,8 +51,10 @@ class ShellScope extends InheritedWidget {
 ///  - Tablet / computadora (≥ 900 px): riel lateral con el logotipo.
 /// Las pantallas se mantienen vivas (IndexedStack) y no pierden su estado.
 class ShellNavegacion extends StatefulWidget {
+  /// Crea [ShellNavegacion] con los datos indicados.
   const ShellNavegacion({super.key, required this.destinos, this.celebrar = false});
 
+  /// Destinos de [ShellNavegacion].
   final List<DestinoShell> destinos;
 
   /// Muestra la animación de logros desbloqueados (paciente).

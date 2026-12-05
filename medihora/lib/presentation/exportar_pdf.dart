@@ -18,5 +18,6 @@ class ExportadorPdf {
     return _generador = GeneradorReportePdf(fuente: normal, fuenteNegrita: negrita);
   }
 
+  /// Crea (operación de [ExportadorPdf]).
   static Future<Uint8List> crear(ReporteSalud reporte) async => (await _cargar()).generar(reporte);
 }

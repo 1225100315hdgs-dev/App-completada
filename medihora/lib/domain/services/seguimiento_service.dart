@@ -13,16 +13,21 @@ import '../value_objects/racha.dart';
 import '../value_objects/resumen_diario.dart';
 import 'alerta_service.dart';
 
+/// Resultado omisión.
 class ResultadoOmision {
+  /// Crea [ResultadoOmision] con los datos indicados.
   const ResultadoOmision({required this.tomasOmitidas, required this.alertas});
 
+  /// Número de tomas omitidas.
   final int tomasOmitidas;
+  /// Alertas de [ResultadoOmision].
   final List<AlertaCuidador> alertas;
 }
 
 /// Lógica de negocio del contexto "Seguimiento de adherencia":
 /// programar tomas, confirmar, posponer, omitir, avisar a cuidadores y calcular la racha.
 class SeguimientoService {
+  /// Crea [SeguimientoService] con los datos indicados.
   SeguimientoService({
     required this.repo,
     required this.alertas,
@@ -30,7 +35,9 @@ class SeguimientoService {
     this.duracionPosponer = const Duration(minutes: 10),
   });
 
+  /// Repositorio de datos que se usa.
   final MediHoraRepository repo;
+  /// Alertas de [SeguimientoService].
   final AlertaService alertas;
 
   /// RN-13 / RN-14: tiempo máximo (desde la hora programada) para confirmar.
@@ -317,6 +324,7 @@ class SeguimientoService {
     return nuevas;
   }
 
+  /// Devuelve mensaje alerta.
   static String mensajeAlerta(Usuario usuario, Medicamento med, Toma toma,
       {TipoAlerta tipo = TipoAlerta.omitida}) {
     final hora = formatoHora12(
@@ -359,6 +367,7 @@ class SeguimientoService {
 
   // ---------------- Vistas calculadas: resumen diario y racha ----------------
 
+  /// Devuelve resumen diario.
   ResumenDiario resumenDiario(String usuarioId, DateTime dia) {
     final tomas = repo
         .tomasDe(usuarioId)

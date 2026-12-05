@@ -12,6 +12,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// El paciente revisa los cambios que propone su profesional y decide.
 class PropuestasScreen extends StatelessWidget {
+  /// Crea [PropuestasScreen] con los datos indicados.
   const PropuestasScreen({super.key});
 
   Future<void> _responder(BuildContext context, PropuestaCambio p, bool acepta) async {

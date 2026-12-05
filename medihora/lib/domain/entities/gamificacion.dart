@@ -3,15 +3,23 @@
 
 /// Qué se mide para desbloquear un logro.
 enum CriterioLogro {
+  /// Criterio logro: dosis registradas.
   dosisRegistradas,
+  /// Criterio logro: días completos.
   diasCompletos,
+  /// Criterio logro: racha días.
   rachaDias,
+  /// Criterio logro: tomas atiempo.
   tomasATiempo,
+  /// Criterio logro: días meta agua.
   diasMetaAgua,
+  /// Criterio logro: vasos con medicina.
   vasosConMedicina,
 }
 
+/// Funciones auxiliares de [CriterioLogro].
 extension CriterioLogroX on CriterioLogro {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case CriterioLogro.dosisRegistradas:
@@ -32,6 +40,7 @@ extension CriterioLogroX on CriterioLogro {
 
 /// Un logro (insignia) del catálogo. Corresponde a la tabla `achievements`.
 class DefinicionLogro {
+  /// Crea [DefinicionLogro] con los datos indicados.
   const DefinicionLogro({
     required this.codigo,
     required this.titulo,
@@ -45,18 +54,24 @@ class DefinicionLogro {
 
   /// Identificador estable (también es la clave en la base de datos).
   final String codigo;
+  /// Título que se muestra.
   final String titulo;
+  /// Descripción breve de [DefinicionLogro].
   final String descripcion;
 
   /// Nombre del icono (ver `iconoDeNombre` en la capa de presentación).
   final String icono;
+  /// Criterio de [DefinicionLogro].
   final CriterioLogro criterio;
+  /// Meta u objetivo.
   final int meta;
 
   /// Puntos de bono al desbloquearlo.
   final int puntos;
+  /// Indica si está activo.
   final bool activo;
 
+  /// Devuelve una copia con los campos indicados cambiados.
   DefinicionLogro copiarCon({int? puntos, bool? activo, String? titulo, String? descripcion}) =>
       DefinicionLogro(
         codigo: codigo,
@@ -72,6 +87,7 @@ class DefinicionLogro {
 
 /// Recompensa simbólica que se desbloquea al juntar puntos. Tabla `rewards`.
 class Recompensa {
+  /// Crea [Recompensa] con los datos indicados.
   const Recompensa({
     required this.codigo,
     required this.titulo,
@@ -81,13 +97,20 @@ class Recompensa {
     this.activo = true,
   });
 
+  /// Código de [Recompensa].
   final String codigo;
+  /// Título que se muestra.
   final String titulo;
+  /// Descripción breve de [Recompensa].
   final String descripcion;
+  /// Ícono que se muestra.
   final String icono;
+  /// Número de puntos requeridos.
   final int puntosRequeridos;
+  /// Indica si está activo.
   final bool activo;
 
+  /// Devuelve una copia con los campos indicados cambiados.
   Recompensa copiarCon({int? puntosRequeridos, bool? activo}) => Recompensa(
         codigo: codigo,
         titulo: titulo,
@@ -183,6 +206,7 @@ const List<DefinicionLogro> logrosPredeterminados = [
   ),
 ];
 
+/// Recompensas predeterminadas de [Recompensa].
 const List<Recompensa> recompensasPredeterminadas = [
   Recompensa(
     codigo: 'insignia_bronce',

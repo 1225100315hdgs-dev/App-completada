@@ -14,9 +14,12 @@ import 'componentes.dart';
 /// Hace aparecer a su hijo con un desvanecido y un pequeño desplazamiento.
 /// [orden] escalona la entrada de elementos de una lista.
 class Aparecer extends StatelessWidget {
+  /// Crea [Aparecer] con los datos indicados.
   const Aparecer({super.key, required this.child, this.orden = 0});
 
+  /// Contenido que se muestra dentro.
   final Widget child;
+  /// Orden de [Aparecer].
   final int orden;
 
   @override
@@ -37,6 +40,7 @@ class Aparecer extends StatelessWidget {
 
 /// Número que cuenta hasta su valor cuando cambia.
 class NumeroAnimado extends StatelessWidget {
+  /// Crea [NumeroAnimado] con los datos indicados.
   const NumeroAnimado({
     super.key,
     required this.valor,
@@ -45,9 +49,13 @@ class NumeroAnimado extends StatelessWidget {
     this.decimales = 0,
   });
 
+  /// Valor que se muestra.
   final num valor;
+  /// Estilo de [NumeroAnimado].
   final TextStyle? estilo;
+  /// Texto que se muestra al final.
   final String sufijo;
+  /// Número de decimales.
   final int decimales;
 
   @override
@@ -65,6 +73,7 @@ class NumeroAnimado extends StatelessWidget {
 
 /// Anillo de progreso animado con contenido al centro.
 class AnilloProgreso extends StatelessWidget {
+  /// Crea [AnilloProgreso] con los datos indicados.
   const AnilloProgreso({
     super.key,
     required this.valor,
@@ -77,10 +86,15 @@ class AnilloProgreso extends StatelessWidget {
 
   /// De 0 a 1.
   final double valor;
+  /// Tamaño en píxeles.
   final double tamano;
+  /// Grosor de [AnilloProgreso].
   final double grosor;
+  /// Color principal de [AnilloProgreso].
   final Color? color;
+  /// Color de fondo.
   final Color? fondo;
+  /// Contenido que se muestra dentro.
   final Widget? child;
 
   @override
@@ -147,6 +161,7 @@ class _PintorAnillo extends CustomPainter {
 
 /// Barra de progreso redondeada y animada.
 class BarraProgreso extends StatelessWidget {
+  /// Crea [BarraProgreso] con los datos indicados.
   const BarraProgreso({
     super.key,
     required this.valor,
@@ -156,10 +171,15 @@ class BarraProgreso extends StatelessWidget {
     this.degradado,
   });
 
+  /// Valor que se muestra.
   final double valor;
+  /// Color principal de [BarraProgreso].
   final Color? color;
+  /// Color de fondo.
   final Color? fondo;
+  /// Altura en píxeles.
   final double alto;
+  /// Degradado de colores de fondo.
   final Gradient? degradado;
 
   @override
@@ -195,9 +215,12 @@ class BarraProgreso extends StatelessWidget {
 
 /// Gráfica de barras del cumplimiento diario (una barra por día).
 class GraficaCumplimiento extends StatelessWidget {
+  /// Crea [GraficaCumplimiento] con los datos indicados.
   const GraficaCumplimiento({super.key, required this.dias, this.alto = 150});
 
+  /// Días de [GraficaCumplimiento].
   final List<ResumenDiario> dias;
+  /// Altura en píxeles.
   final double alto;
 
   static const List<String> _letras = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
@@ -265,8 +288,10 @@ class GraficaCumplimiento extends StatelessWidget {
 
 /// Barras horizontales con etiqueta y valor (ej. usuarios por rol).
 class BarrasHorizontales extends StatelessWidget {
+  /// Crea [BarrasHorizontales] con los datos indicados.
   const BarrasHorizontales({super.key, required this.datos});
 
+  /// Color de datos.
   final List<({String etiqueta, int valor, Color color})> datos;
 
   @override
@@ -304,11 +329,16 @@ class BarrasHorizontales extends StatelessWidget {
 
 /// Título de sección con acción opcional a la derecha ("Ver todo").
 class SeccionTitulo extends StatelessWidget {
+  /// Crea [SeccionTitulo] con los datos indicados.
   const SeccionTitulo(this.titulo, {super.key, this.accion, this.alPresionar, this.icono});
 
+  /// Título que se muestra.
   final String titulo;
+  /// Acción de [SeccionTitulo].
   final String? accion;
+  /// Acción que se ejecuta al presionar.
   final VoidCallback? alPresionar;
+  /// Ícono que se muestra.
   final IconData? icono;
 
   @override
@@ -333,6 +363,7 @@ class SeccionTitulo extends StatelessWidget {
 
 /// Cuadrícula que ajusta el número de columnas al ancho disponible.
 class Cuadricula extends StatelessWidget {
+  /// Crea [Cuadricula] con los datos indicados.
   const Cuadricula({
     super.key,
     required this.children,
@@ -341,9 +372,13 @@ class Cuadricula extends StatelessWidget {
     this.maxColumnas = 4,
   });
 
+  /// Children de [Cuadricula].
   final List<Widget> children;
+  /// Ancho mínimo de [Cuadricula].
   final double anchoMinimo;
+  /// Espacio de [Cuadricula].
   final double espacio;
+  /// Número de max columnas.
   final int maxColumnas;
 
   @override
@@ -362,6 +397,7 @@ class Cuadricula extends StatelessWidget {
 
 /// Dos columnas en pantallas anchas; una sola columna en teléfonos.
 class DosColumnas extends StatelessWidget {
+  /// Crea [DosColumnas] con los datos indicados.
   const DosColumnas({
     super.key,
     required this.izquierda,
@@ -370,9 +406,13 @@ class DosColumnas extends StatelessWidget {
     this.proporcion = 3,
   });
 
+  /// Izquierda de [DosColumnas].
   final List<Widget> izquierda;
+  /// Derecha de [DosColumnas].
   final List<Widget> derecha;
+  /// Ancho corte de [DosColumnas].
   final double anchoCorte;
+  /// Proporcion de [DosColumnas].
   final int proporcion;
 
   @override
@@ -404,10 +444,14 @@ class DosColumnas extends StatelessWidget {
 
 /// Tarjeta con degradado para el encabezado de un panel.
 class TarjetaHero extends StatelessWidget {
+  /// Crea [TarjetaHero] con los datos indicados.
   const TarjetaHero({super.key, required this.child, this.degradado, this.padding});
 
+  /// Contenido que se muestra dentro.
   final Widget child;
+  /// Degradado de colores de fondo.
   final Gradient? degradado;
+  /// Padding de [TarjetaHero].
   final EdgeInsets? padding;
 
   @override
@@ -460,6 +504,7 @@ class _Circulo extends StatelessWidget {
 
 /// Pastilla pequeña con icono y texto (sobre fondos de color).
 class Pastilla extends StatelessWidget {
+  /// Crea [Pastilla] con los datos indicados.
   const Pastilla({
     super.key,
     required this.texto,
@@ -468,9 +513,13 @@ class Pastilla extends StatelessWidget {
     this.fondo,
   });
 
+  /// Texto que se muestra.
   final String texto;
+  /// Ícono que se muestra.
   final IconData? icono;
+  /// Color principal de [Pastilla].
   final Color? color;
+  /// Color de fondo.
   final Color? fondo;
 
   @override
@@ -504,12 +553,17 @@ class Pastilla extends StatelessWidget {
 
 /// Círculo con las iniciales de una persona.
 class AvatarIniciales extends StatelessWidget {
+  /// Crea [AvatarIniciales] con los datos indicados.
   const AvatarIniciales({super.key, required this.nombre, this.tamano = 44, this.color});
 
+  /// Nombre que se muestra.
   final String nombre;
+  /// Tamaño en píxeles.
   final double tamano;
+  /// Color principal de [AvatarIniciales].
   final Color? color;
 
+  /// Devuelve iniciales (operación de [AvatarIniciales]).
   static String iniciales(String nombre) {
     final partes = nombre.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
     if (partes.isEmpty) return '?';
@@ -541,6 +595,7 @@ class AvatarIniciales extends StatelessWidget {
 
 /// Leyenda de colores de las dosis.
 class LeyendaDosis extends StatelessWidget {
+  /// Crea [LeyendaDosis] con los datos indicados.
   const LeyendaDosis({super.key});
 
   @override
@@ -592,10 +647,14 @@ class LeyendaDosis extends StatelessWidget {
 
 /// Aviso de error de conexión con botón para reintentar.
 class BannerConexion extends StatelessWidget {
+  /// Crea [BannerConexion] con los datos indicados.
   const BannerConexion({super.key, required this.mensaje, required this.alReintentar, this.alCerrar});
 
+  /// Mensaje que se muestra al usuario.
   final String mensaje;
+  /// Acción que se ejecuta al reintentar.
   final VoidCallback alReintentar;
+  /// Acción que se ejecuta al cerrar.
   final VoidCallback? alCerrar;
 
   @override

@@ -22,6 +22,7 @@ class PushFirebase implements ServicioPush {
   bool _disponible = false;
   String? _token;
 
+  /// Opciones de [PushFirebase].
   static FirebaseOptions? get opciones {
     if (ConfigFirebase.projectId.isEmpty || ConfigFirebase.senderId.isEmpty) return null;
     if (kIsWeb) {
@@ -58,6 +59,7 @@ class PushFirebase implements ServicioPush {
     }
   }
 
+  /// Inicializa firebase (operación de [PushFirebase]).
   static Future<bool> inicializarFirebase() async {
     final o = opciones;
     if (o == null) return false;

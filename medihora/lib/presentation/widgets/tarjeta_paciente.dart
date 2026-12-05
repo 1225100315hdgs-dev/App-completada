@@ -13,8 +13,10 @@ import 'ui_kit.dart';
 /// Tarjeta de un paciente vinculado (para cuidadores y profesionales):
 /// cumplimiento de 7 días, avance de hoy, racha y acceso al seguimiento.
 class TarjetaPacienteVinculado extends StatelessWidget {
+  /// Crea [TarjetaPacienteVinculado] con los datos indicados.
   const TarjetaPacienteVinculado({super.key, required this.paciente});
 
+  /// Paciente relacionado de [TarjetaPacienteVinculado].
   final Usuario paciente;
 
   @override

@@ -10,8 +10,10 @@ import '../presentation/widgets/medi_pagina.dart';
 /// Catálogo de medicamentos (administrador): alta, edición y activación.
 /// Los pacientes eligen de aquí el nombre al registrar una medicina.
 class AdminCatalogoScreen extends StatefulWidget {
+  /// Crea [AdminCatalogoScreen] con los datos indicados.
   const AdminCatalogoScreen({super.key, this.enPestana = false});
 
+  /// Indica si está en pestaña.
   final bool enPestana;
 
   @override
@@ -117,8 +119,11 @@ class _AdminCatalogoScreenState extends State<AdminCatalogoScreen> {
   }
 }
 
+/// Medi catálogo args.
 class MediCatalogoArgs {
+  /// Crea [MediCatalogoArgs] con los datos indicados.
   const MediCatalogoArgs(this.medicamento);
+  /// Medicamento relacionado de [MediCatalogoArgs].
   final MedicamentoCatalogo medicamento;
 }
 

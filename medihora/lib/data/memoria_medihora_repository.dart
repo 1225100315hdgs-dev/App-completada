@@ -520,7 +520,7 @@ class MemoriaMediHoraRepository implements MediHoraRepository {
     await persistir();
   }
 
-  // ---------------- JSON ----------------
+  /// ---------------- JSON ----------------
   Map<String, dynamic> aJson() => {
         'usuarios': _usuarios.values.map(usuarioAMapa).toList(),
         'sesion': _sesionUsuarioId,
@@ -561,6 +561,7 @@ class MemoriaMediHoraRepository implements MediHoraRepository {
       .map((e) => Map<String, dynamic>.from(e as Map))
       .toList();
 
+  /// Carga desde json.
   void cargarDesdeJson(Map<String, dynamic> json) {
     _usuarios.clear();
     for (final m in _lista(json['usuarios'])) {

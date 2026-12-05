@@ -6,8 +6,10 @@ import 'componentes.dart';
 
 /// Lista de logros: los desbloqueados en verde y los que faltan en gris.
 class TarjetaLogros extends StatelessWidget {
+  /// Crea [TarjetaLogros] con los datos indicados.
   const TarjetaLogros({super.key, required this.logros});
 
+  /// Logros obtenidos de [TarjetaLogros].
   final List<Logro> logros;
 
   @override

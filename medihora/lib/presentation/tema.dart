@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 /// Se leen con `context.c`, así cambian solos con el modo claro u oscuro.
 @immutable
 class TemaColores extends ThemeExtension<TemaColores> {
+  /// Crea [TemaColores] con los datos indicados.
   const TemaColores({
     required this.primario,
     required this.primarioOscuro,
@@ -40,31 +41,54 @@ class TemaColores extends ThemeExtension<TemaColores> {
     required this.sombra,
   });
 
+  /// Color de primario.
   final Color primario;
 
   /// Para texto e iconos sobre [primarioSuave].
   final Color primarioOscuro;
+  /// Color de primario suave.
   final Color primarioSuave;
+  /// Color de sobre primario.
   final Color sobrePrimario;
+  /// Color de fondo.
   final Color fondo;
+  /// Color de tarjeta.
   final Color tarjeta;
+  /// Color de campo.
   final Color campo;
+  /// Texto que se muestra.
   final Color texto;
+  /// Color de texto suave.
   final Color textoSuave;
+  /// Color de borde.
   final Color borde;
+  /// Color de verde.
   final Color verde;
+  /// Color de verde suave.
   final Color verdeSuave;
+  /// Color de sobre verde.
   final Color sobreVerde;
+  /// Color de ambar.
   final Color ambar;
+  /// Color de ambar suave.
   final Color ambarSuave;
+  /// Color de rojo.
   final Color rojo;
+  /// Color de rojo suave.
   final Color rojoSuave;
+  /// Color de azul.
   final Color azul;
+  /// Color de azul suave.
   final Color azulSuave;
+  /// Color de violeta.
   final Color violeta;
+  /// Color de violeta suave.
   final Color violetaSuave;
+  /// Color de oro.
   final Color oro;
+  /// Color de oro suave.
   final Color oroSuave;
+  /// Color de sombra.
   final Color sombra;
 
   /// Degradado de la marca (encabezados y tarjeta principal).
@@ -81,6 +105,7 @@ class TemaColores extends ThemeExtension<TemaColores> {
         end: Alignment.bottomRight,
       );
 
+  /// Color claro de la paleta de la app.
   static const TemaColores claro = TemaColores(
     primario: Color(0xFF0E8A8F),
     primarioOscuro: Color(0xFF075E62),
@@ -108,6 +133,7 @@ class TemaColores extends ThemeExtension<TemaColores> {
     sombra: Color(0x140F2A3A),
   );
 
+  /// Color oscuro de la paleta de la app.
   static const TemaColores oscuro = TemaColores(
     primario: Color(0xFF3CC6C9),
     primarioOscuro: Color(0xFFA7ECEC),
@@ -173,10 +199,13 @@ class TemaColores extends ThemeExtension<TemaColores> {
 
 /// `context.c.primario`, `context.c.texto`... los colores del modo actual.
 extension TemaContexto on BuildContext {
+  /// C de [TemaContexto].
   TemaColores get c => Theme.of(this).extension<TemaColores>() ?? TemaColores.claro;
 
+  /// Indica si es oscuro.
   bool get esOscuro => Theme.of(this).brightness == Brightness.dark;
 
+  /// Ancho de [TemaContexto].
   double get ancho => MediaQuery.sizeOf(this).width;
 
   /// Tablet o computadora (se usa riel lateral y cuadrículas de varias columnas).
@@ -185,13 +214,19 @@ extension TemaContexto on BuildContext {
 
 /// Estilos de texto. Si no se manda color, toman el del modo actual.
 class Tema {
+  /// Color marca de la paleta de la app.
   static const Color marca = Color(0xFF0E8A8F);
+  /// Color marca azul de la paleta de la app.
   static const Color marcaAzul = Color(0xFF2563EB);
 
+  /// Rapida de [Tema].
   static const Duration rapida = Duration(milliseconds: 220);
+  /// Media de [Tema].
   static const Duration media = Duration(milliseconds: 420);
+  /// Curva de [Tema].
   static const Curve curva = Curves.easeOutCubic;
 
+  /// Devuelve título (operación de [Tema]).
   static TextStyle titulo({Color? color, double tamano = 28}) => TextStyle(
         fontSize: tamano,
         fontWeight: FontWeight.w800,
@@ -200,6 +235,7 @@ class Tema {
         letterSpacing: -0.4,
       );
 
+  /// Devuelve subtitulo (operación de [Tema]).
   static TextStyle subtitulo({Color? color, double tamano = 19}) => TextStyle(
         fontSize: tamano,
         fontWeight: FontWeight.w700,
@@ -208,12 +244,14 @@ class Tema {
         letterSpacing: -0.1,
       );
 
+  /// Devuelve cuerpo (operación de [Tema]).
   static TextStyle cuerpo({Color? color, double tamano = 16}) => TextStyle(
         fontSize: tamano,
         color: color,
         height: 1.4,
       );
 
+  /// Devuelve etiqueta (operación de [Tema]).
   static TextStyle etiqueta({Color? color, double tamano = 13}) => TextStyle(
         fontSize: tamano,
         color: color,

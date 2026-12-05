@@ -19,6 +19,7 @@ String _fechaHora(DateTime d) =>
 /// "Detalle de medicamento": sus datos, las próximas tomas y el historial relacionado
 /// (solo lectura). Recibe como argumento el id del medicamento.
 class DetalleMedicamentoScreen extends StatelessWidget {
+  /// Crea [DetalleMedicamentoScreen] con los datos indicados.
   const DetalleMedicamentoScreen({super.key});
 
   @override

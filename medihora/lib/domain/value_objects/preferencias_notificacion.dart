@@ -3,6 +3,7 @@ import '../entities/notificacion.dart';
 /// Lo que cada persona decide recibir. Son personales: no afectan a otras cuentas.
 /// Corresponde a la tabla `notification_preferences`.
 class PreferenciasNotificacion {
+  /// Crea [PreferenciasNotificacion] con los datos indicados.
   const PreferenciasNotificacion({
     this.activas = true,
     this.push = true,
@@ -30,10 +31,15 @@ class PreferenciasNotificacion {
     this.leerEnVoz = false,
   });
 
+  /// Opciones anticipacion de [PreferenciasNotificacion].
   static const List<int> opcionesAnticipacion = [0, 5, 10, 15, 30, 60];
+  /// Opciones pendiente de [PreferenciasNotificacion].
   static const List<int> opcionesPendiente = [10, 15, 20, 30, 45, 60];
+  /// Opciones segundo de [PreferenciasNotificacion].
   static const List<int> opcionesSegundo = [20, 30, 45, 60, 90];
+  /// Número de opciones días existencias.
   static const List<int> opcionesDiasExistencias = [3, 5, 7, 10];
+  /// Opciones escala de [PreferenciasNotificacion].
   static const List<double> opcionesEscala = [1.0, 1.15, 1.3, 1.5];
 
   /// Interruptor general.
@@ -53,10 +59,12 @@ class PreferenciasNotificacion {
 
   /// Aviso si la dosis sigue sin registrarse.
   final bool pendientes;
+  /// Minutos pendiente de [PreferenciasNotificacion].
   final int minutosPendiente;
 
   /// Segunda notificación si sigue sin registrarse.
   final bool segundoRecordatorio;
+  /// Minutos segundo de [PreferenciasNotificacion].
   final int minutosSegundo;
 
   /// Tratamiento por terminar o por revisar.
@@ -70,13 +78,16 @@ class PreferenciasNotificacion {
 
   /// Horario de silencio (minutos desde la medianoche).
   final bool silencio;
+  /// Silencio inicio de [PreferenciasNotificacion].
   final int silencioInicio;
+  /// Silencio fin de [PreferenciasNotificacion].
   final int silencioFin;
 
   /// Si es true, durante el silencio los recordatorios de medicamentos llegan sin sonido
   /// (nunca se omiten para no perder una dosis).
   final bool silenciarMedicamentos;
 
+  /// Tipos desactivados de [PreferenciasNotificacion].
   final Set<TipoNotificacion> tiposDesactivados;
 
   /// La app programa los recordatorios en este dispositivo (el servidor no los duplica por push).
@@ -87,6 +98,7 @@ class PreferenciasNotificacion {
 
   /// Aviso cuando un medicamento está por acabarse.
   final bool existencias;
+  /// Número de días aviso existencias.
   final int diasAvisoExistencias;
 
   /// Modo fácil: letra y botones grandes, pantalla principal simplificada.
@@ -147,6 +159,7 @@ class PreferenciasNotificacion {
     return fin.isAfter(d) ? fin : fin.add(const Duration(days: 1));
   }
 
+  /// Devuelve una copia con los campos indicados cambiados.
   PreferenciasNotificacion copiarCon({
     bool? activas,
     bool? push,

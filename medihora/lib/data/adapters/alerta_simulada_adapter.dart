@@ -7,6 +7,7 @@ import '../../domain/services/alerta_service.dart';
 /// Para enviar de verdad se crea otro adaptador que implemente [AlertaService]
 /// (SMS, correo, WhatsApp) llamando a un servidor.
 class AlertaSimuladaAdapter implements AlertaService {
+  /// Mensajes enviados (para pruebas).
   final List<String> enviados = <String>[];
 
   @override

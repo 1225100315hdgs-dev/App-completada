@@ -55,6 +55,7 @@ import 'app_state.dart';
   }
 }
 
+/// Devuelve tipo de nombre.
 TipoNotificacion? tipoDeNombre(String? nombre) {
   for (final t in TipoNotificacion.values) {
     if (t.name == nombre) return t;

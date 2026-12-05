@@ -11,10 +11,13 @@ const List<String> _meses = [
   'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
 ];
 
+/// Devuelve fecha larga.
 String fechaLarga(DateTime d) => '${_dias[d.weekday - 1]} ${d.day} de ${_meses[d.month - 1]}';
 
+/// Devuelve nombre mes.
 String nombreMes(int mes) => _meses[mes - 1];
 
+/// Devuelve saludo segun hora.
 String saludoSegunHora(DateTime d) {
   if (d.hour < 12) return 'Buenos días';
   if (d.hour < 19) return 'Buenas tardes';
@@ -23,6 +26,7 @@ String saludoSegunHora(DateTime d) {
 
 /// Campana con el número de notificaciones sin leer.
 class CampanaNotificaciones extends StatelessWidget {
+  /// Crea [CampanaNotificaciones] con los datos indicados.
   const CampanaNotificaciones({super.key});
 
   @override
@@ -50,9 +54,12 @@ class CampanaNotificaciones extends StatelessWidget {
 
 /// Encabezado de los paneles: avatar, saludo, fecha y campana.
 class EncabezadoSaludo extends StatelessWidget {
+  /// Crea [EncabezadoSaludo] con los datos indicados.
   const EncabezadoSaludo({super.key, this.subtitulo, this.acciones = const <Widget>[]});
 
+  /// Texto secundario de [EncabezadoSaludo].
   final String? subtitulo;
+  /// Acciones de [EncabezadoSaludo].
   final List<Widget> acciones;
 
   @override

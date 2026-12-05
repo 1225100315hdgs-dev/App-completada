@@ -11,6 +11,7 @@ import '../presentation/widgets/medi_pagina.dart';
 /// Formulario del ADMINISTRADOR: editar el nombre, el tipo de usuario y si la
 /// cuenta está activa. Recibe como argumento de la ruta el id del usuario.
 class EditarUsuarioScreen extends StatefulWidget {
+  /// Crea [EditarUsuarioScreen] con los datos indicados.
   const EditarUsuarioScreen({super.key});
 
   @override

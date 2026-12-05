@@ -11,9 +11,12 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 /// Permite mostrar mensajes (SnackBar) desde fuera de las pantallas.
 final GlobalKey<ScaffoldMessengerState> mensajero = GlobalKey<ScaffoldMessengerState>();
 
+/// Widget que muestra medi hora app.
 class MediHoraApp extends StatelessWidget {
+  /// Crea [MediHoraApp] con los datos indicados.
   const MediHoraApp({super.key, required this.appState, required this.home, this.routes = const {}});
 
+  /// Estado global de la app.
   final AppState appState;
 
   /// Pantalla inicial; se define desde main.dart.

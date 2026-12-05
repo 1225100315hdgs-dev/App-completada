@@ -4,9 +4,11 @@ import '../value_objects/rol.dart';
 
 /// Resultado de entrar o registrarse.
 class ResultadoAuth {
+  /// Crea [ResultadoAuth] ok.
   const ResultadoAuth.ok(this.usuario)
       : error = null,
         mensaje = null;
+  /// Crea [ResultadoAuth] error.
   const ResultadoAuth.error(this.error)
       : usuario = null,
         mensaje = null;
@@ -16,13 +18,17 @@ class ResultadoAuth {
       : usuario = null,
         error = null;
 
+  /// Usuario de [ResultadoAuth].
   final Usuario? usuario;
+  /// Error de [ResultadoAuth].
   final String? error;
+  /// Mensaje que se muestra al usuario.
   final String? mensaje;
 }
 
 /// Datos del formulario de registro (sin la contraseña).
 class DatosRegistro {
+  /// Crea [DatosRegistro] con los datos indicados.
   const DatosRegistro({
     required this.nombre,
     required this.edad,
@@ -33,32 +39,52 @@ class DatosRegistro {
     this.fechaNacimiento,
   });
 
+  /// Nombre que se muestra.
   final String nombre;
+  /// Edad en años.
   final int edad;
+  /// Correo electrónico de [DatosRegistro].
   final Correo correo;
+  /// Rol del usuario en la app.
   final RolUsuario rol;
+  /// Fecha y hora: consentimiento en.
   final DateTime consentimientoEn;
+  /// Zona horaria de [DatosRegistro].
   final String zonaHoraria;
+  /// Fecha nacimiento de [DatosRegistro].
   final DateTime? fechaNacimiento;
 }
 
-enum EventoAuth { sesionIniciada, sesionCerrada, recuperarContrasena }
+/// Valores posibles de evento auth.
+enum EventoAuth {
+  /// Evento auth: sesión iniciada.
+  sesionIniciada,
+  /// Evento auth: sesión cerrada.
+  sesionCerrada,
+  /// Evento auth: recuperar contraseña.
+  recuperarContrasena,
+}
 
 /// Puerta de la autenticación. Tiene dos implementaciones:
 ///  - AuthLocal: cuentas guardadas en el dispositivo (modo demostración / sin conexión).
 ///  - AuthSupabase: Supabase Authentication (registro, sesión, recuperación por correo).
 abstract class AuthService {
+  /// Indica si está remoto.
   bool get remoto;
 
+  /// Eventos de [AuthService].
   Stream<EventoAuth> get eventos;
 
   /// La cuenta con sesión abierta al iniciar la app (null si no hay).
   Future<Usuario?> sesionGuardada();
 
+  /// Inicia sesión (operación de [AuthService]).
   Future<ResultadoAuth> iniciarSesion(Correo correo, String contrasena);
 
+  /// Registra (operación de [AuthService]).
   Future<ResultadoAuth> registrar(DatosRegistro datos, String contrasena);
 
+  /// Cierra la sesión actual.
   Future<void> cerrarSesion();
 
   /// Envía el correo para recuperar la contraseña (solo Supabase).
@@ -68,14 +94,17 @@ abstract class AuthService {
   /// En local se identifica la cuenta por [correo].
   Future<String?> establecerContrasena(String nueva, {Correo? correo});
 
+  /// Cambia contraseña (operación de [AuthService]).
   Future<String?> cambiarContrasena(Usuario usuario, String actual, String nueva);
 
   /// Cambia el correo de acceso (en Supabase envía un correo de confirmación).
   Future<String?> cambiarCorreo(Usuario usuario, Correo nuevo);
 
+  /// Elimina cuenta (operación de [AuthService]).
   Future<String?> eliminarCuenta(Usuario usuario, String contrasena);
 }
 
+/// Largo mínimo contraseña.
 const int largoMinimoContrasena = 8;
 
 /// Validación común de contraseñas nuevas.

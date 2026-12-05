@@ -15,6 +15,7 @@ import 'rutas.dart';
 /// "Cuidador": la lista de personas de confianza a quienes se avisa
 /// si no se confirma una toma. Con estado vacío.
 class CuidadoresScreen extends StatelessWidget {
+  /// Crea [CuidadoresScreen] con los datos indicados.
   const CuidadoresScreen({super.key, this.conVolver = false});
 
   /// Se abre encima de otra pantalla (con flecha de volver).

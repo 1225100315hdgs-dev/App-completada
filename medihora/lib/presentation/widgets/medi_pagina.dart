@@ -7,6 +7,7 @@ import '../tema.dart';
 /// En teléfonos ocupa todo el ancho; en tablets y computadoras se centra con un
 /// ancho cómodo ([ancho]).
 class MediPagina extends StatelessWidget {
+  /// Crea [MediPagina] con los datos indicados.
   const MediPagina({
     super.key,
     required this.child,
@@ -19,8 +20,11 @@ class MediPagina extends StatelessWidget {
     this.encabezado,
   });
 
+  /// Contenido que se muestra dentro.
   final Widget child;
+  /// Título que se muestra.
   final String? titulo;
+  /// Texto secundario de [MediPagina].
   final String? subtitulo;
 
   /// Va arriba a la izquierda (volver).
@@ -28,6 +32,7 @@ class MediPagina extends StatelessWidget {
 
   /// Van arriba a la derecha.
   final List<Widget> acciones;
+  /// Fab de [MediPagina].
   final Widget? fab;
 
   /// Ancho máximo del contenido.

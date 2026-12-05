@@ -1,23 +1,71 @@
-enum EstadoToma { pendiente, tomada, omitida }
+/// Valores posibles de estado toma.
+enum EstadoToma {
+  /// Estado toma: pendiente.
+  pendiente,
+  /// Estado toma: tomada.
+  tomada,
+  /// Estado toma: omitida.
+  omitida,
+}
 
 /// Quién o desde dónde se registró la dosis.
-enum OrigenConfirmacion { notificacion, lista, cuidador }
+enum OrigenConfirmacion {
+  /// Origen confirmación: notificación.
+  notificacion,
+  /// Origen confirmación: lista.
+  lista,
+  /// Origen confirmación: cuidador.
+  cuidador,
+}
 
-enum TipoRecordatorio { inicial, pospuesto }
+/// Valores posibles de tipo recordatorio.
+enum TipoRecordatorio {
+  /// Tipo recordatorio: inicial.
+  inicial,
+  /// Tipo recordatorio: pospuesto.
+  pospuesto,
+}
 
-enum EstadoRecordatorio { programado, enviado, atendido, cancelado }
+/// Valores posibles de estado recordatorio.
+enum EstadoRecordatorio {
+  /// Estado recordatorio: programado.
+  programado,
+  /// Estado recordatorio: enviado.
+  enviado,
+  /// Estado recordatorio: atendido.
+  atendido,
+  /// Estado recordatorio: cancelado.
+  cancelado,
+}
 
-enum EstadoAlerta { pendiente, enviada, fallida }
+/// Valores posibles de estado alerta.
+enum EstadoAlerta {
+  /// Estado alerta: pendiente.
+  pendiente,
+  /// Estado alerta: enviada.
+  enviada,
+  /// Estado alerta: fallida.
+  fallida,
+}
 
 /// Causa de una alerta a cuidadores.
-enum TipoAlerta { sinConfirmar, omitida }
+enum TipoAlerta {
+  /// Tipo alerta: sin confirmar.
+  sinConfirmar,
+  /// Tipo alerta: omitida.
+  omitida,
+}
 
+/// Funciones auxiliares de [TipoAlerta].
 extension TipoAlertaX on TipoAlerta {
+  /// Texto que se muestra para este valor.
   String get etiqueta =>
       this == TipoAlerta.omitida ? 'Toma omitida' : 'Toma sin confirmar';
 }
 
+/// Funciones auxiliares de [EstadoAlerta].
 extension EstadoAlertaX on EstadoAlerta {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case EstadoAlerta.pendiente:
@@ -31,9 +79,20 @@ extension EstadoAlertaX on EstadoAlerta {
 }
 
 /// Momento del día de una comida. Las tres primeras son las comidas principales.
-enum TipoComida { desayuno, comida, cena, colacion }
+enum TipoComida {
+  /// Tipo comida: desayuno.
+  desayuno,
+  /// Tipo comida: comida.
+  comida,
+  /// Tipo comida: cena.
+  cena,
+  /// Tipo comida: colacion.
+  colacion,
+}
 
+/// Funciones auxiliares de [TipoComida].
 extension TipoComidaX on TipoComida {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case TipoComida.desayuno:
@@ -47,6 +106,7 @@ extension TipoComidaX on TipoComida {
     }
   }
 
+  /// Indica si es principal.
   bool get esPrincipal => this != TipoComida.colacion;
 
   /// Tipo que se sugiere según la hora del día.
@@ -59,12 +119,29 @@ extension TipoComidaX on TipoComida {
   }
 }
 
-enum IndicacionAlimento { antesDeComer, despuesDeComer, indistinto }
+/// Valores posibles de indicación alimento.
+enum IndicacionAlimento {
+  /// Indicación alimento: antes de comer.
+  antesDeComer,
+  /// Indicación alimento: despues de comer.
+  despuesDeComer,
+  /// Indicación alimento: indistinto.
+  indistinto,
+}
 
 /// Cómo se comunicó el cuidador con la persona después de una alerta.
-enum MedioContacto { llamada, mensaje, visita }
+enum MedioContacto {
+  /// Medio contacto: llamada.
+  llamada,
+  /// Medio contacto: mensaje.
+  mensaje,
+  /// Medio contacto: visita.
+  visita,
+}
 
+/// Funciones auxiliares de [MedioContacto].
 extension MedioContactoX on MedioContacto {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case MedioContacto.llamada:
@@ -77,7 +154,9 @@ extension MedioContactoX on MedioContacto {
   }
 }
 
+/// Funciones auxiliares de [IndicacionAlimento].
 extension IndicacionAlimentoX on IndicacionAlimento {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case IndicacionAlimento.antesDeComer:
@@ -90,7 +169,9 @@ extension IndicacionAlimentoX on IndicacionAlimento {
   }
 }
 
+/// Funciones auxiliares de [OrigenConfirmacion].
 extension OrigenConfirmacionX on OrigenConfirmacion {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case OrigenConfirmacion.notificacion:
@@ -103,12 +184,16 @@ extension OrigenConfirmacionX on OrigenConfirmacion {
   }
 }
 
+/// Funciones auxiliares de [TipoRecordatorio].
 extension TipoRecordatorioX on TipoRecordatorio {
+  /// Texto que se muestra para este valor.
   String get etiqueta =>
       this == TipoRecordatorio.inicial ? 'Aviso' : 'Aviso pospuesto';
 }
 
+/// Funciones auxiliares de [EstadoRecordatorio].
 extension EstadoRecordatorioX on EstadoRecordatorio {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case EstadoRecordatorio.programado:

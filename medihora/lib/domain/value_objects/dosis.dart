@@ -1,8 +1,11 @@
 /// Cuánto se toma: "1 tableta", "media pastilla", "5 ml", "una cucharada".
 class Dosis {
+  /// Crea [Dosis] con los datos indicados.
   const Dosis({required this.cantidad, required this.unidad});
 
+  /// Cantidad de [Dosis].
   final double cantidad;
+  /// Unidad de medida.
   final String unidad;
 
   static final RegExp _patron = RegExp(
@@ -37,6 +40,7 @@ class Dosis {
     return Dosis(cantidad: c, unidad: u);
   }
 
+  /// Interpreta el texto; devuelve `null` si no es válido.
   static Dosis? tryParse(String texto) {
     final t = texto.trim().toLowerCase();
     if (t.isEmpty) return null;
@@ -62,6 +66,7 @@ class Dosis {
     return Dosis(cantidad: cantidad, unidad: resto.isEmpty ? 'dosis' : resto);
   }
 
+  /// Texto de [Dosis].
   String get texto => '${_cantidadTexto()} $unidad';
 
   String _cantidadTexto() {

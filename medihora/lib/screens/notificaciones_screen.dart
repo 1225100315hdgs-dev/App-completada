@@ -14,6 +14,7 @@ import 'rutas.dart';
 /// NOTIFICACIONES: recientes, sin leer y leídas; filtros por categoría; agrupadas por día;
 /// marcar una o todas como leídas y abrir la pantalla relacionada.
 class NotificacionesScreen extends StatefulWidget {
+  /// Crea [NotificacionesScreen] con los datos indicados.
   const NotificacionesScreen({super.key, this.enPestana = false});
 
   /// Se muestra como pestaña (sin flecha de volver).

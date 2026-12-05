@@ -1,5 +1,7 @@
+/// Devuelve la misma fecha a las 00:00 (sin hora).
 DateTime soloFecha(DateTime d) => DateTime(d.year, d.month, d.day);
 
+/// Indica si [a] y [b] caen en el mismo día del calendario.
 bool mismoDia(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -9,6 +11,7 @@ DateTime sumarDias(DateTime d, int n) =>
 
 String _dos(int n) => n.toString().padLeft(2, '0');
 
+/// Da formato `dd/mm/aaaa` a la fecha, por ejemplo `04/12/2026`.
 String formatoFecha(DateTime d) => '${_dos(d.day)}/${_dos(d.month)}/${d.year}';
 
 /// 8:05 -> "08:05 a.m."   20:30 -> "08:30 p.m."

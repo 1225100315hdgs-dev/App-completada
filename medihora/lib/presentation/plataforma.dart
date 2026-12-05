@@ -15,6 +15,7 @@ class Plataforma {
     return d.length == 10 ? '52$d' : d;
   }
 
+  /// Llama (operación de [Plataforma]).
   static Future<bool> llamar(String telefono) async {
     try {
       return await launchUrl(Uri(scheme: 'tel', path: telefono.replaceAll(RegExp(r'[^0-9+]'), '')));
@@ -24,6 +25,7 @@ class Plataforma {
     }
   }
 
+  /// Devuelve whatsapp (operación de [Plataforma]).
   static Future<bool> whatsapp(String telefono, {String mensaje = ''}) async {
     final uri = Uri.https('wa.me', '/${_internacional(telefono)}', mensaje.isEmpty ? null : {'text': mensaje});
     try {
@@ -34,6 +36,7 @@ class Plataforma {
     }
   }
 
+  /// Comparte texto (operación de [Plataforma]).
   static Future<bool> compartirTexto(String texto, {String? asunto}) async {
     try {
       await SharePlus.instance.share(ShareParams(text: texto, subject: asunto));
@@ -44,6 +47,7 @@ class Plataforma {
     }
   }
 
+  /// Comparte archivo (operación de [Plataforma]).
   static Future<bool> compartirArchivo(Uint8List bytes, String nombre, {String mime = 'text/csv'}) async {
     try {
       await SharePlus.instance.share(ShareParams(

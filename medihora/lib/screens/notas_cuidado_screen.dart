@@ -9,6 +9,7 @@ import '../presentation/widgets/medi_pagina.dart';
 
 /// Notas compartidas entre el paciente y sus cuidadores. Argumento: id del paciente.
 class NotasCuidadoScreen extends StatefulWidget {
+  /// Crea [NotasCuidadoScreen] con los datos indicados.
   const NotasCuidadoScreen({super.key});
 
   @override

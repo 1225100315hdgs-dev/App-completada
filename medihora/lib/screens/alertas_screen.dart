@@ -13,6 +13,7 @@ import 'rutas.dart';
 /// "Alertas a cuidadores": solo consulta. Muestra la toma, el cuidador,
 /// cuándo se envió y el estado. Las alertas enviadas no se editan ni se borran.
 class AlertasScreen extends StatelessWidget {
+  /// Crea [AlertasScreen] con los datos indicados.
   const AlertasScreen({super.key});
 
   @override

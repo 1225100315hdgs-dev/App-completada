@@ -12,6 +12,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Panel de estadísticas del administrador con exportación a Excel (CSV).
 class AdminEstadisticasScreen extends StatefulWidget {
+  /// Crea [AdminEstadisticasScreen] con los datos indicados.
   const AdminEstadisticasScreen({super.key});
 
   @override

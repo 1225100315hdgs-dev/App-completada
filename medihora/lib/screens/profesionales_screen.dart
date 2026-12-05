@@ -18,6 +18,7 @@ import '../presentation/widgets/ui_kit.dart';
 /// El PACIENTE decide qué profesionales de salud pueden consultar su tratamiento
 /// y ve las observaciones que le dejaron. Puede revocar el acceso en cualquier momento.
 class ProfesionalesScreen extends StatelessWidget {
+  /// Crea [ProfesionalesScreen] con los datos indicados.
   const ProfesionalesScreen({super.key});
 
   Future<void> _agregar(BuildContext context) async {

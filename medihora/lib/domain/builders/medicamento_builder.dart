@@ -4,9 +4,12 @@ import '../value_objects/dosis.dart';
 import '../value_objects/estados.dart';
 import '../value_objects/horario.dart';
 
+/// Error: datos inválidos.
 class DatosInvalidosException implements Exception {
+  /// Crea [DatosInvalidosException] con los datos indicados.
   DatosInvalidosException(this.errores);
 
+  /// Errores de [DatosInvalidosException].
   final List<String> errores;
 
   @override
@@ -30,26 +33,31 @@ class MedicamentoBuilder {
   List<Horario> _adicionales = const <Horario>[];
   double? _existencias;
 
+  /// Asigna horarios adicionales y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conHorariosAdicionales(List<Horario> horarios) {
     _adicionales = horarios;
     return this;
   }
 
+  /// Asigna existencias y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conExistencias(double? existencias) {
     _existencias = existencias;
     return this;
   }
 
+  /// Asigna activo y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conActivo(bool activo) {
     _activo = activo;
     return this;
   }
 
+  /// Asigna id y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conId(String id) {
     _id = id;
     return this;
   }
 
+  /// Asigna usuario y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conUsuario(String usuarioId) {
     _usuarioId = usuarioId;
     return this;
@@ -64,51 +72,61 @@ class MedicamentoBuilder {
     return this;
   }
 
+  /// Asigna creado por y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conCreadoPor(String? usuarioId) {
     _creadoPorId = usuarioId;
     return this;
   }
 
+  /// Asigna nombre y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conNombre(String nombre) {
     _nombre = nombre;
     return this;
   }
 
+  /// Asigna dosis y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conDosis(Dosis? dosis) {
     _dosis = dosis;
     return this;
   }
 
+  /// Asigna horario y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conHorario(Horario? horario) {
     _horario = horario;
     return this;
   }
 
+  /// Asigna indicación alimento y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conIndicacionAlimento(IndicacionAlimento? indicacion) {
     _indicacion = indicacion;
     return this;
   }
 
+  /// Asigna información adicional y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conInformacionAdicional(String? informacion) {
     _informacion = informacion;
     return this;
   }
 
+  /// Asigna fecha alta y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conFechaAlta(DateTime fechaAlta) {
     _fechaAlta = fechaAlta;
     return this;
   }
 
+  /// Asigna fecha inicio y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conFechaInicio(DateTime fechaInicio) {
     _fechaInicio = fechaInicio;
     return this;
   }
 
+  /// Asigna duración días y devuelve el mismo builder para seguir encadenando.
   MedicamentoBuilder conDuracionDias(int? duracionDias) {
     _duracionDias = duracionDias;
     return this;
   }
 
+  /// Valida los datos y devuelve el mensaje de error, o `null` si son correctos.
   List<String> validar() {
     final errores = <String>[];
     if (_usuarioId == null || _usuarioId!.isEmpty) {
@@ -135,6 +153,7 @@ class MedicamentoBuilder {
     return errores;
   }
 
+  /// Construye (operación de [MedicamentoBuilder]).
   Medicamento construir() {
     final errores = validar();
     if (errores.isNotEmpty) throw DatosInvalidosException(errores);

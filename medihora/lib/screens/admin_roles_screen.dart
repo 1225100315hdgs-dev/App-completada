@@ -11,6 +11,7 @@ import '../presentation/widgets/medi_pagina.dart';
 /// (AppState) y en la base de datos (políticas RLS); cambiar el rol de una cuenta
 /// se hace desde Usuarios.
 class AdminRolesScreen extends StatelessWidget {
+  /// Crea [AdminRolesScreen] con los datos indicados.
   const AdminRolesScreen({super.key});
 
   @override

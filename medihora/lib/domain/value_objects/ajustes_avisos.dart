@@ -1,5 +1,6 @@
 /// Cuándo se avisa a los cuidadores. Es una regla por persona.
 class AjustesAvisos {
+  /// Crea [AjustesAvisos] con los datos indicados.
   const AjustesAvisos({
     this.avisarSiOmitida = true,
     this.avisarSiSinConfirmar = false,
@@ -15,6 +16,7 @@ class AjustesAvisos {
   /// Avisar cuando la toma lleva [minutosSinConfirmar] minutos sin confirmar.
   final bool avisarSiSinConfirmar;
 
+  /// Devuelve una copia con los campos indicados cambiados.
   AjustesAvisos copiarCon({bool? avisarSiOmitida, bool? avisarSiSinConfirmar}) {
     return AjustesAvisos(
       avisarSiOmitida: avisarSiOmitida ?? this.avisarSiOmitida,

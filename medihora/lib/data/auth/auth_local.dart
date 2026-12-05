@@ -11,8 +11,10 @@ import '../../domain/value_objects/rol.dart';
 /// Cuentas guardadas en el dispositivo (contraseña con hash, nunca en claro).
 /// Es el modo de demostración y el respaldo cuando no hay Supabase configurado.
 class AuthLocal implements AuthService {
+  /// Crea [AuthLocal] con los datos indicados.
   AuthLocal(this.repo);
 
+  /// Repositorio de datos que se usa.
   final MediHoraRepository repo;
   final StreamController<EventoAuth> _eventos = StreamController<EventoAuth>.broadcast();
 

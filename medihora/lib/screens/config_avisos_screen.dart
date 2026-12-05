@@ -10,6 +10,7 @@ import 'rutas.dart';
 /// "Configuración de avisos": cuándo se avisa a un cuidador.
 /// La alerta se genera sola según estas reglas.
 class ConfigAvisosScreen extends StatelessWidget {
+  /// Crea [ConfigAvisosScreen] con los datos indicados.
   const ConfigAvisosScreen({super.key});
 
   @override

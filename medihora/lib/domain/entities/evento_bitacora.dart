@@ -1,5 +1,6 @@
 /// Registro de actividad (solo se agrega; nunca se edita ni se borra).
 class EventoBitacora {
+  /// Crea [EventoBitacora] con los datos indicados.
   const EventoBitacora({
     required this.id,
     required this.fecha,
@@ -10,7 +11,9 @@ class EventoBitacora {
     this.detalle,
   });
 
+  /// Identificador único de [EventoBitacora].
   final String id;
+  /// Fecha del registro.
   final DateTime fecha;
 
   /// Quién hizo la acción (null si fue el sistema).
@@ -21,6 +24,8 @@ class EventoBitacora {
 
   /// Tipo del objeto afectado: "medicamento", "toma", "usuario"...
   final String entidad;
+  /// Identificador de entidad.
   final String? entidadId;
+  /// Detalle adicional de [EventoBitacora].
   final String? detalle;
 }

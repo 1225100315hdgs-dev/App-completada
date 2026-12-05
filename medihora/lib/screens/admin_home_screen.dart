@@ -15,6 +15,7 @@ import 'rutas.dart';
 /// Panel del ADMINISTRADOR: estadísticas generales, cumplimiento global,
 /// herramientas de administración y actividad reciente.
 class AdminHomeScreen extends StatelessWidget {
+  /// Crea [AdminHomeScreen] con los datos indicados.
   const AdminHomeScreen({super.key});
 
   @override

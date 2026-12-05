@@ -75,6 +75,7 @@ class _DialogoComidaState extends State<_DialogoComida> {
 
 /// "Comidas": control de alimentación del día, con las indicaciones de las medicinas.
 class ComidasScreen extends StatelessWidget {
+  /// Crea [ComidasScreen] con los datos indicados.
   const ComidasScreen({super.key, this.conVolver = false});
 
   /// true cuando se abre desde "Hoy" (con flecha para volver) y no como pestaña.

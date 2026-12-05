@@ -1,6 +1,7 @@
 /// Cita con el médico u otro profesional. El paciente la registra y recibe un
 /// recordatorio el día anterior y unas horas antes.
 class CitaMedica {
+  /// Crea [CitaMedica] con los datos indicados.
   const CitaMedica({
     required this.id,
     required this.pacienteId,
@@ -12,8 +13,11 @@ class CitaMedica {
     this.creadoPorId,
   });
 
+  /// Identificador único de [CitaMedica].
   final String id;
+  /// Identificador de paciente.
   final String pacienteId;
+  /// Fecha del registro.
   final DateTime fecha;
 
   /// Por ejemplo "Control de presión" o "Laboratorio".
@@ -21,10 +25,14 @@ class CitaMedica {
 
   /// Nombre del médico o especialidad (texto libre).
   final String? profesional;
+  /// Lugar de [CitaMedica].
   final String? lugar;
+  /// Notas opcionales de [CitaMedica].
   final String? notas;
+  /// Identificador de creado por.
   final String? creadoPorId;
 
+  /// Indica si es futura.
   bool esFutura(DateTime ahora) => fecha.isAfter(ahora);
 
   /// Valida los campos. Devuelve el mensaje de error o null.
@@ -38,6 +46,7 @@ class CitaMedica {
     return null;
   }
 
+  /// Devuelve una copia con los campos indicados cambiados.
   CitaMedica copiarCon({DateTime? fecha, String? motivo, String? profesional, String? lugar, String? notas}) =>
       CitaMedica(
         id: id,

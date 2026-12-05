@@ -13,6 +13,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Registro: tipo de usuario, datos básicos, contraseña segura y consentimiento.
 class RegistroScreen extends StatefulWidget {
+  /// Crea [RegistroScreen] con los datos indicados.
   const RegistroScreen({super.key});
 
   @override

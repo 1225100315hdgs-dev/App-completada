@@ -13,6 +13,7 @@ import 'rutas.dart';
 /// Lista del ADMINISTRADOR: todas las cuentas, con filtro por tipo y estado vacío.
 /// Al tocar una se abre el formulario para editarla.
 class AdminUsuariosScreen extends StatefulWidget {
+  /// Crea [AdminUsuariosScreen] con los datos indicados.
   const AdminUsuariosScreen({super.key});
 
   @override

@@ -11,6 +11,7 @@ import '../../domain/value_objects/reporte_salud.dart';
 /// en las pruebas automáticas. Las fuentes llegan como bytes TTF para que los
 /// acentos y la ñ se vean bien (Fira Sans, licencia OFL, en assets/fonts).
 class GeneradorReportePdf {
+  /// Crea [GeneradorReportePdf] con los datos indicados.
   GeneradorReportePdf({required ByteData fuente, required ByteData fuenteNegrita})
       : _normal = pw.Font.ttf(fuente),
         _negrita = pw.Font.ttf(fuenteNegrita);
@@ -79,6 +80,7 @@ class GeneradorReportePdf {
         lineSpacing: alto,
       );
 
+  /// Genera el documento.
   Future<Uint8List> generar(ReporteSalud r) async {
     final doc = pw.Document(
       title: 'Reporte de salud - ${r.paciente.nombre}',

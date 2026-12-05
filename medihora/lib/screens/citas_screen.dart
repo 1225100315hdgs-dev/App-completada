@@ -12,6 +12,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Citas médicas del paciente con recordatorio el día anterior y 2 horas antes.
 class CitasScreen extends StatelessWidget {
+  /// Crea [CitasScreen] con los datos indicados.
   const CitasScreen({super.key});
 
   Future<void> _editar(BuildContext context, [CitaMedica? cita]) async {

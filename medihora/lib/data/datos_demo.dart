@@ -21,9 +21,13 @@ import '../domain/value_objects/rol.dart';
 /// Cuentas de ejemplo, una por tipo de usuario, para probar sin registrarte.
 /// Todas usan la misma contraseña.
 const String contrasenaDemo = 'medihora123';
+/// Correo paciente demo (Paciente).
 const String correoPacienteDemo = 'rosa@medihora.app'; // Paciente
+/// Correo cuidador demo (Cuidador).
 const String correoCuidadorDemo = 'cuidador@medihora.app'; // Cuidador
+/// Correo admin demo (Administrador).
 const String correoAdminDemo = 'admin@medihora.app'; // Administrador
+/// Correo profesional demo (Profesional de salud).
 const String correoProfesionalDemo = 'doctora@medihora.app'; // Profesional de salud
 
 const String _idRosa = 'demo-rosa';

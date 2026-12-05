@@ -15,6 +15,7 @@ import '../presentation/widgets/ui_kit.dart';
 /// Diario de salud: síntomas, efectos secundarios y mediciones con gráfica.
 /// Argumento opcional: id del paciente (cuando lo abre su profesional, solo lectura).
 class DiarioSaludScreen extends StatefulWidget {
+  /// Crea [DiarioSaludScreen] con los datos indicados.
   const DiarioSaludScreen({super.key});
 
   @override

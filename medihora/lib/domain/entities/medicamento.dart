@@ -3,7 +3,9 @@ import '../value_objects/dosis.dart';
 import '../value_objects/estados.dart';
 import '../value_objects/horario.dart';
 
+/// Medicamento.
 class Medicamento {
+  /// Crea [Medicamento] con los datos indicados.
   Medicamento({
     required this.id,
     required this.usuarioId,
@@ -22,9 +24,13 @@ class Medicamento {
     this.creadoPorId,
   }) : fechaInicio = fechaInicio ?? horario.proximaDesde(fechaAlta);
 
+  /// Identificador único de [Medicamento].
   final String id;
+  /// Identificador de usuario.
   final String usuarioId;
+  /// Nombre que se muestra.
   final String nombre;
+  /// Dosis indicada de [Medicamento].
   final Dosis dosis;
 
   /// Horario principal (hora de la primera toma e intervalo).
@@ -42,7 +48,9 @@ class Medicamento {
 
   /// Nulo significa tratamiento continuo, sin fecha de fin configurada.
   final int? duracionDias;
+  /// Indicación alimento de [Medicamento].
   final IndicacionAlimento? indicacionAlimento;
+  /// Información adicional de [Medicamento].
   final String? informacionAdicional;
 
   /// Un medicamento no se borra: se desactiva para conservar el historial de tomas.
@@ -61,6 +69,7 @@ class Medicamento {
   DateTime? get fechaFin =>
       duracionDias == null ? null : sumarDias(fechaInicio, duracionDias!);
 
+  /// Horarios de [Medicamento].
   List<Horario> get horarios => [horario, ...horariosAdicionales];
 
   /// Cuántas tomas se hacen al día en promedio.
@@ -101,6 +110,7 @@ class Medicamento {
     return lista;
   }
 
+  /// Devuelve una copia con los campos indicados cambiados.
   Medicamento copiarCon({bool? activo, double? existencias, Dosis? dosis, Horario? horario}) {
     return Medicamento(
       id: id,
@@ -121,6 +131,7 @@ class Medicamento {
     );
   }
 
+  /// Descripción duración de [Medicamento].
   String get descripcionDuracion =>
       duracionDias == null ? 'Tratamiento continuo' : '$duracionDias días';
 }

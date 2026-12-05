@@ -13,6 +13,7 @@ import '../presentation/widgets/medi_pagina.dart';
 /// se comunicó con la persona (llamada, mensaje o visita) y una nota.
 /// Recibe como argumento de la ruta el id de la alerta.
 class AtenderAlertaScreen extends StatefulWidget {
+  /// Crea [AtenderAlertaScreen] con los datos indicados.
   const AtenderAlertaScreen({super.key});
 
   @override

@@ -15,6 +15,7 @@ import 'rutas.dart';
 /// Panel del FAMILIAR O CUIDADOR: alertas por dosis pendientes, estadísticas de
 /// seguimiento y las personas que lo autorizaron.
 class CuidadorHomeScreen extends StatelessWidget {
+  /// Crea [CuidadorHomeScreen] con los datos indicados.
   const CuidadorHomeScreen({super.key});
 
   @override

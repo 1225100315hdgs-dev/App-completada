@@ -68,8 +68,10 @@ IconData _icono(String entidad) {
 
 /// Una línea de la bitácora (también se usa en el panel del administrador).
 class FilaEvento extends StatelessWidget {
+  /// Crea [FilaEvento] con los datos indicados.
   const FilaEvento({super.key, required this.evento});
 
+  /// Evento de [FilaEvento].
   final EventoBitacora evento;
 
   @override
@@ -105,8 +107,10 @@ class FilaEvento extends StatelessWidget {
 
 /// Bitácora de actividad (solo consulta). No se puede editar ni borrar.
 class AdminBitacoraScreen extends StatefulWidget {
+  /// Crea [AdminBitacoraScreen] con los datos indicados.
   const AdminBitacoraScreen({super.key, this.conVolver = false});
 
+  /// Indica si con volver.
   final bool conVolver;
 
   @override

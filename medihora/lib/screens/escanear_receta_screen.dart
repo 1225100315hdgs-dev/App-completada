@@ -15,6 +15,7 @@ import 'rutas.dart';
 /// los medicamentos. Cada uno abre "Nueva medicina" ya llenado para revisarlo.
 /// Nada se guarda sin que la persona lo confirme.
 class EscanearRecetaScreen extends StatefulWidget {
+  /// Crea [EscanearRecetaScreen] con los datos indicados.
   const EscanearRecetaScreen({super.key});
 
   @override

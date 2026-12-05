@@ -8,6 +8,7 @@ import 'componentes.dart';
 /// Resumen del agua de hoy en la pantalla "Hoy", con un botón para sumar un vaso.
 /// Si además ya se tomaron todas las medicinas, celebra el "Día completo".
 class TarjetaAgua extends StatelessWidget {
+  /// Crea [TarjetaAgua] con los datos indicados.
   const TarjetaAgua({super.key});
 
   @override

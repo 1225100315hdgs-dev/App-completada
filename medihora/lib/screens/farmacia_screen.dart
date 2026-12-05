@@ -12,6 +12,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Lista para la farmacia: qué medicamentos se están acabando y cuánto queda.
 class FarmaciaScreen extends StatelessWidget {
+  /// Crea [FarmaciaScreen] con los datos indicados.
   const FarmaciaScreen({super.key});
 
   Future<void> _surtir(BuildContext context, String id, String nombre, String unidad) async {

@@ -69,6 +69,7 @@ import '../domain/value_objects/rol.dart';
 /// También recibe sus dependencias por el constructor (inyección de dependencias),
 /// por eso se puede probar con un repositorio en memoria.
 class AppState extends ChangeNotifier {
+  /// Crea [AppState] con los datos indicados.
   AppState({
     required this.repo,
     required AvisoService avisos,
@@ -91,7 +92,9 @@ class AppState extends ChangeNotifier {
           tiempoLimite: tiempoLimite,
         );
 
+  /// Repositorio de datos que se usa.
   final MediHoraRepository repo;
+  /// Auth de [AppState].
   final AuthService auth;
 
   /// Recordatorios programados en el teléfono (funcionan con la app cerrada).
@@ -109,7 +112,9 @@ class AppState extends ChangeNotifier {
 
   /// Último plan programado en el dispositivo (para mostrarlo y para pruebas).
   List<RecordatorioProgramado> _planActual = const [];
+  /// Recordatorios programados de [AppState].
   List<RecordatorioProgramado> get recordatoriosProgramados => _planActual;
+  /// Seguimiento de [AppState].
   final SeguimientoService seguimiento;
   final GamificacionService _gamificacion = const GamificacionService();
   final AvisoService _avisos;
@@ -126,14 +131,17 @@ class AppState extends ChangeNotifier {
 
   /// Mensaje de conexión visible en la app (null si todo va bien).
   String? _errorConexion;
+  /// Error conexión de [AppState].
   String? get errorConexion => _errorConexion;
 
   /// Supabase pidió poner una contraseña nueva (llegó del enlace del correo).
   bool _recuperandoContrasena = false;
+  /// Indica si está recuperando contraseña.
   bool get recuperandoContrasena => _recuperandoContrasena;
 
   /// El último registro quedó esperando la confirmación del correo.
   String? _avisoRegistro;
+  /// Aviso registro de [AppState].
   String? get avisoRegistro => _avisoRegistro;
 
   /// Logros recién desbloqueados que la interfaz celebra con una animación.
@@ -152,12 +160,18 @@ class AppState extends ChangeNotifier {
     _programarPronto();
   }
 
+  /// Indica si está modo remoto.
   bool get modoRemoto => repo.remoto;
+  /// Indica si puede.
   bool puede(Permiso permiso) => tienePermiso(_usuario?.rol, permiso);
 
+  /// Ahora de [AppState].
   DateTime get ahora => _reloj();
+  /// Usuario de [AppState].
   Usuario? get usuario => _usuario;
+  /// Indica si hay sesión.
   bool get haySesion => _usuario != null;
+  /// Rol de [AppState].
   RolUsuario? get rol => _usuario?.rol;
 
   // ---------------- Arranque y sesión ----------------
@@ -213,6 +227,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Descarta error (operación de [AppState]).
   void descartarError() {
     if (_errorConexion == null) return;
     _errorConexion = null;
@@ -301,6 +316,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Cierra la sesión actual.
   Future<void> cerrarSesion() async {
     final u = _usuario;
     if (u != null) _evento('cerrar_sesion', 'usuario', u.id);
@@ -331,6 +347,7 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Medicamentos ----------------
 
+  /// Medicamentos de [AppState].
   List<Medicamento> get medicamentos {
     final u = _usuario;
     return u == null ? const <Medicamento>[] : repo.medicamentosDe(u.id);
@@ -349,6 +366,7 @@ class AppState extends ChangeNotifier {
     return seguimiento.proximaToma(medicamento, ahora);
   }
 
+  /// Elimina medicamento (operación de [AppState]).
   Future<void> eliminarMedicamento(String id) async {
     if (medicamentoPorId(id) == null) return;
     await repo.eliminarMedicamento(id);
@@ -356,6 +374,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Devuelve medicamento por id.
   Medicamento? medicamentoPorId(String id) {
     final u = _usuario;
     final m = repo.medicamento(id);
@@ -391,6 +410,7 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  /// Reactiva medicamento (operación de [AppState]).
   Future<bool> reactivarMedicamento(String id) async {
     final m = medicamentoPorId(id);
     if (m == null) return false;
@@ -447,11 +467,13 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Cuidadores ----------------
 
+  /// Cuidadores de [AppState].
   List<Cuidador> get cuidadores {
     final u = _usuario;
     return u == null ? const <Cuidador>[] : repo.cuidadoresDe(u.id);
   }
 
+  /// Guarda cuidador (operación de [AppState]).
   Future<void> guardarCuidador(Cuidador cuidador) async {
     final u = _usuario;
     if (u == null || cuidador.usuarioId != u.id) return;
@@ -460,6 +482,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Elimina cuidador (operación de [AppState]).
   Future<void> eliminarCuidador(String id) async {
     final u = _usuario;
     final c = repo.cuidador(id);
@@ -615,11 +638,13 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Ajustes avisos de [AppState].
   AjustesAvisos get ajustesAvisos {
     final u = _usuario;
     return u == null ? const AjustesAvisos() : repo.ajustesAvisosDe(u.id);
   }
 
+  /// Guarda ajustes avisos.
   Future<void> guardarAjustesAvisos(AjustesAvisos ajustes) async {
     final u = _usuario;
     if (u == null) return;
@@ -732,6 +757,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Devuelve existe correo.
   bool existeCorreo(String correo) {
     final c = Correo.tryParse(correo);
     return c != null && repo.usuarioPorCorreo(c) != null;
@@ -761,6 +787,7 @@ class AppState extends ChangeNotifier {
     return error;
   }
 
+  /// Cancela recuperación (operación de [AppState]).
   void cancelarRecuperacion() {
     _recuperandoContrasena = false;
     notifyListeners();
@@ -1174,6 +1201,7 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Devuelve resumen comidas que corresponde al valor indicado.
   ResumenComidas resumenComidasDe(DateTime dia) => ResumenComidas(
         fecha: soloFecha(dia),
         tipos: [for (final c in comidasDe(dia)) c.tipo],
@@ -1210,6 +1238,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Elimina comida (operación de [AppState]).
   Future<void> eliminarComida(String id) async {
     await repo.eliminarComida(id);
     notifyListeners();
@@ -1217,6 +1246,7 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Agua ----------------
 
+  /// Meta agua ml.
   int get metaAguaMl {
     final u = _usuario;
     return u == null ? metaAguaPorDefectoMl : repo.metaAguaDe(u.id);
@@ -1234,6 +1264,7 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Devuelve resumen agua que corresponde al valor indicado.
   ResumenAgua resumenAguaDe(DateTime dia) {
     final total =
         consumosAguaDe(dia).fold<int>(0, (suma, c) => suma + c.mililitros);
@@ -1296,6 +1327,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Deshace agua (operación de [AppState]).
   Future<void> deshacerAgua(String id) async {
     await repo.eliminarConsumoAgua(id);
     notifyListeners();
@@ -1342,12 +1374,14 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Vistas calculadas ----------------
 
+  /// Racha de [AppState].
   Racha get racha {
     final u = _usuario;
     if (u == null) return Racha.vacia;
     return seguimiento.calcularRacha(u.id, _reloj());
   }
 
+  /// Devuelve resumen que corresponde al valor indicado.
   ResumenDiario resumenDe(DateTime dia) {
     final u = _usuario;
     if (u == null) {
@@ -1356,6 +1390,7 @@ class AppState extends ChangeNotifier {
     return seguimiento.resumenDiario(u.id, dia);
   }
 
+  /// Devuelve últimos días.
   List<ResumenDiario> ultimosDias(int cantidad) {
     final u = _usuario;
     if (u == null) return const <ResumenDiario>[];
@@ -1498,6 +1533,7 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Devuelve usuario por id.
   Usuario? usuarioPorId(String id) => repo.usuarioPorId(id);
 
   /// Cuántas medicinas tiene registradas una cuenta (solo lo ve el administrador).
@@ -1506,6 +1542,7 @@ class AppState extends ChangeNotifier {
     return repo.medicamentosDe(usuarioId).length;
   }
 
+  /// Resumen admin de [AppState].
   ResumenAdmin get resumenAdmin {
     if (_usuario?.rol != RolUsuario.admin) return ResumenAdmin.vacio;
     final todos = repo.usuarios();
@@ -1583,6 +1620,7 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Notificaciones ----------------
 
+  /// Configuración de [AppState].
   ConfiguracionSistema get configuracion => repo.configuracionSistema();
 
   /// Crea una notificación si el tipo está activo y no existe ya (misma clave).
@@ -1620,8 +1658,10 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Notificaciones sin leer.
   int get notificacionesSinLeer => misNotificaciones.where((n) => !n.leida).length;
 
+  /// Marca notificaciones leidas.
   Future<void> marcarNotificacionesLeidas([Iterable<String>? ids]) async {
     final u = _usuario;
     if (u == null) return;
@@ -1787,6 +1827,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Devuelve solicitudes que corresponde al valor indicado.
   List<SolicitudSeguimiento> solicitudesDe(String pacienteId) {
     if (!puedeVerPaciente(pacienteId)) return const <SolicitudSeguimiento>[];
     final l = repo.solicitudesDe(pacienteId);
@@ -1796,11 +1837,13 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Preferencias y notificaciones del dispositivo ----------------
 
+  /// Preferencias de [AppState].
   PreferenciasNotificacion get preferencias {
     final u = _usuario;
     return u == null ? const PreferenciasNotificacion() : repo.preferenciasDe(u.id);
   }
 
+  /// Guarda preferencias (operación de [AppState]).
   Future<String?> guardarPreferencias(PreferenciasNotificacion nuevas) async {
     final u = _usuario;
     if (u == null) return 'Inicia sesión primero.';
@@ -1865,7 +1908,9 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Indica si está push disponible.
   bool get pushDisponible => push.disponible;
+  /// Indica si está avisos en dispositivo.
   bool get avisosEnDispositivo => dispositivo.puedeProgramar;
 
   void _programarPronto() {
@@ -1910,6 +1955,7 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Mi progreso y recompensas ----------------
 
+  /// Indica si está gamificacion activa.
   bool get gamificacionActiva => configuracion.gamificacionActiva;
 
   ProgresoGamificacion _calcularProgreso(String pacienteId) {
@@ -2130,6 +2176,7 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Devuelve medicamentos de paciente.
   List<Medicamento> medicamentosDePaciente(String pacienteId) {
     if (!puedeVerPaciente(pacienteId)) return const <Medicamento>[];
     final lista = repo.medicamentosDe(pacienteId);
@@ -2156,6 +2203,7 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Devuelve últimos días de paciente.
   List<ResumenDiario> ultimosDiasDePaciente(String pacienteId, int cantidad) {
     if (!puedeVerPaciente(pacienteId)) return const <ResumenDiario>[];
     return seguimiento.ultimosDias(pacienteId, _reloj(), cantidad);
@@ -2175,10 +2223,12 @@ class AppState extends ChangeNotifier {
     return prog == 0 ? 0 : tom * 100 / prog;
   }
 
+  /// Devuelve paciente por id.
   Usuario? pacientePorId(String id) => puedeVerPaciente(id) ? repo.usuarioPorId(id) : null;
 
   // ---------------- Observaciones del profesional ----------------
 
+  /// Devuelve observaciones que corresponde al valor indicado.
   List<Observacion> observacionesDe(String pacienteId) {
     if (!puedeVerPaciente(pacienteId)) return const <Observacion>[];
     final lista = repo.observacionesDe(pacienteId);
@@ -2186,14 +2236,17 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Mis observaciones de [AppState].
   List<Observacion> get misObservaciones {
     final u = _usuario;
     return u == null ? const <Observacion>[] : observacionesDe(u.id);
   }
 
+  /// Indica si puede observar.
   bool puedeObservar(String pacienteId) => _vinculosComoProfesional
       .any((v) => v.pacienteId == pacienteId && v.permiteObservaciones);
 
+  /// Registra observación (operación de [AppState]).
   Future<String?> registrarObservacion(String pacienteId, String texto, {String? medicamentoId}) async {
     final u = _usuario;
     if (u == null || !puede(Permiso.registrarObservaciones)) {
@@ -2220,19 +2273,23 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Devuelve nombre de usuario.
   String nombreDeUsuario(String id) => repo.usuarioPorId(id)?.nombre ?? 'Profesional';
 
   // ---------------- Administrador: catálogos, gamificación y configuración ----------------
 
+  /// Catálogo medicamentos de [AppState].
   List<MedicamentoCatalogo> get catalogoMedicamentos {
     final lista = repo.catalogoMedicamentos();
     lista.sort((a, b) => a.nombre.toLowerCase().compareTo(b.nombre.toLowerCase()));
     return lista;
   }
 
+  /// Catálogo activo de [AppState].
   List<MedicamentoCatalogo> get catalogoActivo =>
       catalogoMedicamentos.where((m) => m.activo).toList();
 
+  /// Guarda medicamento catálogo.
   Future<String?> guardarMedicamentoCatalogo({
     String? id,
     required String nombre,
@@ -2261,13 +2318,16 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Catálogo logros de [AppState].
   List<DefinicionLogro> get catalogoLogros => repo.catalogoLogros();
+  /// Catálogo recompensas de [AppState].
   List<Recompensa> get catalogoRecompensas {
     final l = repo.catalogoRecompensas();
     l.sort((a, b) => a.puntosRequeridos.compareTo(b.puntosRequeridos));
     return l;
   }
 
+  /// Edita logro (operación de [AppState]).
   Future<String?> editarLogro(String codigo, {required int puntos, required bool activo}) async {
     if (!puede(Permiso.gestionarRecompensas)) return 'Solo el administrador puede editar logros.';
     if (puntos < 0 || puntos > 1000) return 'Los puntos deben ser de 0 a 1000.';
@@ -2279,6 +2339,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Edita recompensa (operación de [AppState]).
   Future<String?> editarRecompensa(String codigo, {required int puntos, required bool activo}) async {
     if (!puede(Permiso.gestionarRecompensas)) return 'Solo el administrador puede editar recompensas.';
     if (puntos < 1 || puntos > 100000) return 'Escribe un número de puntos válido.';
@@ -2290,6 +2351,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Guarda configuración (operación de [AppState]).
   Future<String?> guardarConfiguracion(ConfiguracionSistema nueva) async {
     if (!puede(Permiso.configurarNotificaciones)) return 'Solo el administrador puede cambiar esto.';
     await repo.guardarConfiguracionSistema(nueva);
@@ -2486,11 +2548,13 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Paciente: citas médicas ----------------
 
+  /// Mis citas de [AppState].
   List<CitaMedica> get misCitas {
     final u = _usuario;
     return u == null ? const <CitaMedica>[] : repo.citasDe(u.id);
   }
 
+  /// Próximas citas de [AppState].
   List<CitaMedica> get proximasCitas => [for (final c in misCitas) if (c.esFutura(_reloj())) c];
 
   /// Devuelve el error o null si se guardó.
@@ -2525,6 +2589,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Elimina cita (operación de [AppState]).
   Future<void> eliminarCita(String id) async {
     if (misCitas.every((c) => c.id != id)) return;
     await repo.eliminarCita(id);
@@ -2588,6 +2653,7 @@ class AppState extends ChangeNotifier {
     return u.rol == RolUsuario.profesional && puedeVerPaciente(pacienteId);
   }
 
+  /// Devuelve registros salud.
   List<RegistroSalud> registrosSalud([String? pacienteId]) {
     final id = pacienteId ?? _usuario?.id;
     if (id == null || !puedeVerDiario(id)) return const <RegistroSalud>[];
@@ -2635,6 +2701,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Elimina registro salud.
   Future<void> eliminarRegistroSalud(String id) async {
     final u = _usuario;
     if (u == null || repo.registrosSaludDe(u.id).every((r) => r.id != id)) return;
@@ -2754,9 +2821,11 @@ class AppState extends ChangeNotifier {
     return u.rol == RolUsuario.cuidador && pacientesACargo.any((p) => p.id == pacienteId);
   }
 
+  /// Devuelve notas cuidado.
   List<NotaCuidado> notasCuidado(String pacienteId) =>
       puedeVerNotas(pacienteId) ? repo.notasCuidadoDe(pacienteId) : const <NotaCuidado>[];
 
+  /// Agrega nota cuidado.
   Future<String?> agregarNotaCuidado(String pacienteId, String texto) async {
     final u = _usuario;
     if (u == null || !puedeVerNotas(pacienteId)) return 'No puedes escribir notas para esta persona.';
@@ -2801,6 +2870,7 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Devuelve propuestas que corresponde al valor indicado.
   List<PropuestaCambio> propuestasDe(String pacienteId) {
     final u = _usuario;
     if (u == null || !puedeVerPaciente(pacienteId)) return const <PropuestaCambio>[];
@@ -2809,12 +2879,14 @@ class AppState extends ChangeNotifier {
     return u.rol == RolUsuario.profesional ? todas.where((p) => p.profesionalId == u.id).toList() : todas;
   }
 
+  /// Mis propuestas pendientes.
   List<PropuestaCambio> get misPropuestasPendientes {
     final u = _usuario;
     if (u == null || u.rol != RolUsuario.paciente) return const <PropuestaCambio>[];
     return [for (final p in repo.propuestasDe(u.id)) if (p.pendiente && repo.medicamento(p.medicamentoId) != null) p];
   }
 
+  /// Mis propuestas de [AppState].
   List<PropuestaCambio> get misPropuestas {
     final u = _usuario;
     return u == null || u.rol != RolUsuario.paciente ? const <PropuestaCambio>[] : repo.propuestasDe(u.id);
@@ -2904,8 +2976,10 @@ class AppState extends ChangeNotifier {
     return u == null || u.rol != RolUsuario.profesional ? null : repo.verificacionDe(u.id);
   }
 
+  /// Devuelve verificación que corresponde al valor indicado.
   VerificacionProfesional verificacionDe(String profesionalId) => repo.verificacionDe(profesionalId);
 
+  /// Guarda datos profesional.
   Future<String?> guardarDatosProfesional({required String cedula, String? especialidad}) async {
     final v = miVerificacion;
     if (v == null) return 'Solo un profesional de salud puede hacer esto.';
@@ -2929,6 +3003,7 @@ class AppState extends ChangeNotifier {
 
   // ---------------- Administrador ----------------
 
+  /// Profesionales registrados de [AppState].
   List<({Usuario usuario, VerificacionProfesional verificacion})> get profesionalesRegistrados {
     if (_usuario?.rol != RolUsuario.admin) return const [];
     final lista = [
@@ -2944,6 +3019,7 @@ class AppState extends ChangeNotifier {
     return lista;
   }
 
+  /// Verifica profesional (operación de [AppState]).
   Future<String?> verificarProfesional(String profesionalId, {bool verificar = true}) async {
     final u = _usuario;
     if (u == null || u.rol != RolUsuario.admin) return 'Solo el administrador verifica profesionales.';
@@ -2961,6 +3037,7 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Anuncios de [AppState].
   List<Anuncio> get anuncios => _usuario?.rol == RolUsuario.admin ? repo.anuncios() : const <Anuncio>[];
 
   /// Publica un anuncio para los roles elegidos. Devuelve (error, destinatarios).
@@ -2992,6 +3069,7 @@ class AppState extends ChangeNotifier {
     return m;
   }
 
+  /// Devuelve estadísticas notificaciones.
   Future<Map<String, int>> estadisticasNotificaciones() async {
     if (_usuario?.rol != RolUsuario.admin) return const {};
     return repo.estadisticasNotificaciones();

@@ -7,8 +7,10 @@ import 'ui_kit.dart';
 
 /// Etiqueta con el tipo de usuario.
 class RolChip extends StatelessWidget {
+  /// Crea [RolChip] con los datos indicados.
   const RolChip({super.key, required this.rol});
 
+  /// Rol del usuario en la app.
   final RolUsuario rol;
 
   @override
@@ -37,6 +39,7 @@ class RolChip extends StatelessWidget {
 
 /// Número grande con su etiqueta (tarjetas KPI de los paneles).
 class MediStat extends StatelessWidget {
+  /// Crea [MediStat] con los datos indicados.
   const MediStat({
     super.key,
     required this.icono,
@@ -49,15 +52,22 @@ class MediStat extends StatelessWidget {
     this.onTap,
   });
 
+  /// Ícono que se muestra.
   final IconData icono;
+  /// Valor que se muestra.
   final num valor;
+  /// Etiqueta visible de [MediStat].
   final String etiqueta;
 
   /// Si son null, color de la marca.
   final Color? color;
+  /// Color de fondo.
   final Color? fondo;
+  /// Texto que se muestra al final.
   final String sufijo;
+  /// Detalle adicional de [MediStat].
   final String? detalle;
+  /// Acción al tocar.
   final VoidCallback? onTap;
 
   @override
@@ -104,6 +114,7 @@ class MediStat extends StatelessWidget {
 
 /// Acceso grande a una lista o pantalla (con flecha a la derecha).
 class MediAcceso extends StatelessWidget {
+  /// Crea [MediAcceso] con los datos indicados.
   const MediAcceso({
     super.key,
     required this.icono,
@@ -112,9 +123,13 @@ class MediAcceso extends StatelessWidget {
     required this.onTap,
   });
 
+  /// Ícono que se muestra.
   final IconData icono;
+  /// Título que se muestra.
   final String titulo;
+  /// Texto secundario de [MediAcceso].
   final String subtitulo;
+  /// Acción al tocar.
   final VoidCallback onTap;
 
   @override
@@ -151,6 +166,7 @@ class MediAcceso extends StatelessWidget {
 
 /// Estado vacío: un icono, un título y una explicación de qué hacer.
 class EstadoVacio extends StatelessWidget {
+  /// Crea [EstadoVacio] con los datos indicados.
   const EstadoVacio({
     super.key,
     required this.icono,
@@ -158,8 +174,11 @@ class EstadoVacio extends StatelessWidget {
     this.mensaje,
   });
 
+  /// Ícono que se muestra.
   final IconData icono;
+  /// Título que se muestra.
   final String titulo;
+  /// Mensaje que se muestra al usuario.
   final String? mensaje;
 
   @override
@@ -201,6 +220,7 @@ class EstadoVacio extends StatelessWidget {
   }
 }
 
+/// Devuelve ícono de rol.
 IconData iconoDeRol(RolUsuario rol) {
   switch (rol) {
     case RolUsuario.paciente:
@@ -214,6 +234,7 @@ IconData iconoDeRol(RolUsuario rol) {
   }
 }
 
+/// Devuelve color de rol.
 Color colorDeRol(BuildContext context, RolUsuario rol) {
   final c = context.c;
   switch (rol) {

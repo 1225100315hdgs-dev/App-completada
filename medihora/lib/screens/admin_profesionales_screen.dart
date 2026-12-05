@@ -11,6 +11,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// El administrador revisa la cédula de los profesionales y decide si exige verificación.
 class AdminProfesionalesScreen extends StatelessWidget {
+  /// Crea [AdminProfesionalesScreen] con los datos indicados.
   const AdminProfesionalesScreen({super.key});
 
   @override

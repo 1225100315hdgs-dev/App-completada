@@ -18,6 +18,7 @@ import 'progreso_screen.dart';
 /// PACIENTE: Hoy, Medicamentos, Progreso (juegos y recompensas), Historial y Perfil.
 /// Cuidadores, profesionales, agenda, recordatorios, agua y comidas se abren desde "Hoy" y "Perfil".
 class PacienteShell extends StatelessWidget {
+  /// Crea [PacienteShell] con los datos indicados.
   const PacienteShell({super.key});
 
   @override
@@ -62,6 +63,7 @@ class PacienteShell extends StatelessWidget {
 
 /// FAMILIAR O CUIDADOR: Inicio, Alertas, Avisos y Perfil.
 class CuidadorShell extends StatelessWidget {
+  /// Crea [CuidadorShell] con los datos indicados.
   const CuidadorShell({super.key});
 
   @override
@@ -101,6 +103,7 @@ class CuidadorShell extends StatelessWidget {
 
 /// PROFESIONAL DE SALUD: Pacientes, Avisos y Perfil.
 class ProfesionalShell extends StatelessWidget {
+  /// Crea [ProfesionalShell] con los datos indicados.
   const ProfesionalShell({super.key});
 
   @override
@@ -133,6 +136,7 @@ class ProfesionalShell extends StatelessWidget {
 
 /// ADMINISTRADOR: Resumen, Usuarios, Catálogos, Actividad y Perfil.
 class AdminShell extends StatelessWidget {
+  /// Crea [AdminShell] con los datos indicados.
   const AdminShell({super.key});
 
   @override

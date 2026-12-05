@@ -7,6 +7,7 @@ import '../value_objects/horario.dart';
 /// Es solo una SUGERENCIA para llenar el formulario: la persona siempre revisa
 /// y confirma antes de guardar. La app nunca inventa dosis ni horarios.
 class MedicamentoDetectado {
+  /// Crea [MedicamentoDetectado] con los datos indicados.
   const MedicamentoDetectado({
     required this.nombre,
     required this.textoOriginal,
@@ -48,6 +49,7 @@ class MedicamentoDetectado {
   /// La receta dice uso continuo / permanente.
   final bool continuo;
 
+  /// Indicación de [MedicamentoDetectado].
   final IndicacionAlimento? indicacion;
 
   /// Hora del día que sugiere la receta ("en la noche" → 21), en horas.
@@ -60,6 +62,7 @@ class MedicamentoDetectado {
         if (dias == null && !continuo) 'duración',
       ];
 
+  /// Indica si está completo.
   bool get completo => faltantes.isEmpty;
 }
 

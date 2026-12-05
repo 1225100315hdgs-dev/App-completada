@@ -3,23 +3,39 @@ import 'rol.dart';
 /// Acciones del sistema. Cada rol tiene un conjunto fijo de permisos.
 /// Se revisan en AppState (cliente) y se repiten como políticas RLS en Supabase.
 enum Permiso {
+  /// Permiso: gestionar mis medicamentos.
   gestionarMisMedicamentos,
+  /// Permiso: registrar mis tomas.
   registrarMisTomas,
+  /// Permiso: ver mi progreso.
   verMiProgreso,
+  /// Permiso: vincular cuidadores yprofesionales.
   vincularCuidadoresYProfesionales,
+  /// Permiso: ver pacientes vinculados.
   verPacientesVinculados,
+  /// Permiso: atender alertas.
   atenderAlertas,
+  /// Permiso: ver tratamientos autorizados.
   verTratamientosAutorizados,
+  /// Permiso: registrar observaciones.
   registrarObservaciones,
+  /// Permiso: gestionar usuarios.
   gestionarUsuarios,
+  /// Permiso: gestionar catalogos.
   gestionarCatalogos,
+  /// Permiso: gestionar recompensas.
   gestionarRecompensas,
+  /// Permiso: configurar notificaciones.
   configurarNotificaciones,
+  /// Permiso: ver bitácora.
   verBitacora,
+  /// Permiso: ver estadísticas globales.
   verEstadisticasGlobales,
 }
 
+/// Funciones auxiliares de [Permiso].
 extension PermisoX on Permiso {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case Permiso.gestionarMisMedicamentos:
@@ -54,6 +70,7 @@ extension PermisoX on Permiso {
   }
 }
 
+/// Permisos por rol.
 const Map<RolUsuario, Set<Permiso>> permisosPorRol = {
   RolUsuario.paciente: {
     Permiso.gestionarMisMedicamentos,
@@ -81,5 +98,6 @@ const Map<RolUsuario, Set<Permiso>> permisosPorRol = {
   },
 };
 
+/// Indica si tiene permiso.
 bool tienePermiso(RolUsuario? rol, Permiso permiso) =>
     rol != null && (permisosPorRol[rol]?.contains(permiso) ?? false);

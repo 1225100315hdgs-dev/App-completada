@@ -8,6 +8,7 @@ import '../presentation/widgets/medi_pagina.dart';
 
 /// Configuración global de notificaciones (administrador).
 class AdminNotificacionesScreen extends StatelessWidget {
+  /// Crea [AdminNotificacionesScreen] con los datos indicados.
   const AdminNotificacionesScreen({super.key});
 
   static const Map<TipoNotificacion, String> _descripciones = {

@@ -1,16 +1,25 @@
 /// Lo que la persona anota en su diario de salud. Solo lo ven ella y sus
 /// profesionales vinculados. MediHora no interpreta los valores ni da consejos médicos.
 enum TipoRegistroSalud {
+  /// Tipo registro salud: síntoma.
   sintoma,
+  /// Tipo registro salud: efecto secundario.
   efectoSecundario,
+  /// Tipo registro salud: presión.
   presion,
+  /// Tipo registro salud: glucosa.
   glucosa,
+  /// Tipo registro salud: peso.
   peso,
+  /// Tipo registro salud: temperatura.
   temperatura,
+  /// Tipo registro salud: frecuencia cardiaca.
   frecuenciaCardiaca,
 }
 
+/// Funciones auxiliares de [TipoRegistroSalud].
 extension TipoRegistroSaludX on TipoRegistroSalud {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case TipoRegistroSalud.sintoma:
@@ -33,6 +42,7 @@ extension TipoRegistroSaludX on TipoRegistroSalud {
   /// true para las que llevan un número (y aparecen en la gráfica).
   bool get esMedicion => this != TipoRegistroSalud.sintoma && this != TipoRegistroSalud.efectoSecundario;
 
+  /// Unidad de [TipoRegistroSaludX].
   String get unidad {
     switch (this) {
       case TipoRegistroSalud.presion:
@@ -71,6 +81,7 @@ extension TipoRegistroSaludX on TipoRegistroSalud {
     }
   }
 
+  /// Obtiene el valor a partir de su clave guardada; usa el predeterminado si no existe.
   static TipoRegistroSalud deClave(String? clave) {
     for (final t in TipoRegistroSalud.values) {
       if (t.clave == clave || t.name == clave) return t;
@@ -98,7 +109,9 @@ extension TipoRegistroSaludX on TipoRegistroSalud {
   }
 }
 
+/// Registro salud de [TipoRegistroSaludX].
 class RegistroSalud {
+  /// Crea [RegistroSalud] con los datos indicados.
   const RegistroSalud({
     required this.id,
     required this.pacienteId,
@@ -111,9 +124,13 @@ class RegistroSalud {
     this.medicamentoId,
   });
 
+  /// Identificador único de [RegistroSalud].
   final String id;
+  /// Identificador de paciente.
   final String pacienteId;
+  /// Fecha del registro.
   final DateTime fecha;
+  /// Tipo o categoría.
   final TipoRegistroSalud tipo;
 
   /// Medición principal (en presión: la sistólica).
@@ -131,6 +148,7 @@ class RegistroSalud {
   /// Medicamento al que la persona relaciona el efecto (opcional).
   final String? medicamentoId;
 
+  /// Valor texto de [RegistroSalud].
   String get valorTexto {
     String n(double v) => v % 1 == 0 ? v.toInt().toString() : v.toStringAsFixed(1);
     if (!tipo.esMedicion) return descripcion ?? '';

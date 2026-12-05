@@ -15,6 +15,7 @@ import '../presentation/widgets/ui_kit.dart';
 /// "Exportar mis datos": el paciente elige periodo y secciones y obtiene un PDF
 /// para ver, guardar, imprimir o compartir con su médico.
 class ExportarDatosScreen extends StatefulWidget {
+  /// Crea [ExportarDatosScreen] con los datos indicados.
   const ExportarDatosScreen({super.key});
 
   @override

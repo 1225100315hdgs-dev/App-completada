@@ -8,6 +8,7 @@ import '../presentation/widgets/medi_pagina.dart';
 
 /// Se abre al tocar el enlace de "recuperar contraseña" del correo (Supabase).
 class NuevaContrasenaScreen extends StatefulWidget {
+  /// Crea [NuevaContrasenaScreen] con los datos indicados.
   const NuevaContrasenaScreen({super.key});
 
   @override

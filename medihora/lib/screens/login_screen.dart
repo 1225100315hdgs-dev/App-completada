@@ -11,6 +11,7 @@ import 'rutas.dart';
 
 /// Acceso. En pantallas anchas muestra un panel de bienvenida a la izquierda.
 class LoginScreen extends StatefulWidget {
+  /// Crea [LoginScreen] con los datos indicados.
   const LoginScreen({super.key});
 
   @override

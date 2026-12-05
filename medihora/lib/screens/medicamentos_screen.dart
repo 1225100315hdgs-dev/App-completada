@@ -15,6 +15,7 @@ enum _Filtro { activos, inactivos, todos }
 /// Acciones: consultar (detalle), crear, editar y desactivar (no se borra:
 /// así se conserva el historial de tomas).
 class MedicamentosScreen extends StatefulWidget {
+  /// Crea [MedicamentosScreen] con los datos indicados.
   const MedicamentosScreen({super.key});
 
   @override

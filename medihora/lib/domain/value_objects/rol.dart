@@ -1,9 +1,20 @@
 /// Los 4 tipos de usuario de MediHora; cada uno tiene su propio panel.
 /// El rol es global (de la cuenta). La relación concreta con un paciente
 /// (cuidador o profesional) se define con un vínculo autorizado por el paciente.
-enum RolUsuario { paciente, cuidador, profesional, admin }
+enum RolUsuario {
+  /// Rol usuario: paciente.
+  paciente,
+  /// Rol usuario: cuidador.
+  cuidador,
+  /// Rol usuario: profesional.
+  profesional,
+  /// Rol usuario: admin.
+  admin,
+}
 
+/// Funciones auxiliares de [RolUsuario].
 extension RolUsuarioX on RolUsuario {
+  /// Texto que se muestra para este valor.
   String get etiqueta {
     switch (this) {
       case RolUsuario.paciente:
@@ -17,6 +28,7 @@ extension RolUsuarioX on RolUsuario {
     }
   }
 
+  /// Descripción de este valor para mostrar al usuario.
   String get descripcion {
     switch (this) {
       case RolUsuario.paciente:

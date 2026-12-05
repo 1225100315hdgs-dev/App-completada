@@ -24,6 +24,7 @@ import 'rutas.dart';
 /// Panel del PACIENTE ("Hoy"): avance del día, puntos, la siguiente toma bien
 /// visible, la agenda del día con colores por estado y accesos rápidos.
 class PrincipalScreen extends StatefulWidget {
+  /// Crea [PrincipalScreen] con los datos indicados.
   const PrincipalScreen({super.key});
 
   @override

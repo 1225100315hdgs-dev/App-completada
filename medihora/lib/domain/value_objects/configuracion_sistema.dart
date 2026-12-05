@@ -2,6 +2,7 @@ import '../entities/notificacion.dart';
 
 /// Configuración global que define el administrador.
 class ConfiguracionSistema {
+  /// Crea [ConfiguracionSistema] con los datos indicados.
   const ConfiguracionSistema({
     this.tiposInactivos = const <TipoNotificacion>{},
     this.gamificacionActiva = true,
@@ -22,8 +23,10 @@ class ConfiguracionSistema {
   /// verificó su cédula.
   final bool exigirVerificacion;
 
+  /// Devuelve activa (operación de [ConfiguracionSistema]).
   bool activa(TipoNotificacion tipo) => !tiposInactivos.contains(tipo);
 
+  /// Devuelve una copia con los campos indicados cambiados.
   ConfiguracionSistema copiarCon({
     Set<TipoNotificacion>? tiposActivos,
     bool? gamificacionActiva,

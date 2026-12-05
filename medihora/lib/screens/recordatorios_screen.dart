@@ -12,6 +12,7 @@ import '../presentation/widgets/medi_pagina.dart';
 /// Se pueden activar o desactivar. Los recordatorios los genera la app a partir
 /// de las tomas (y de "Posponer"); aquí solo se gestionan.
 class RecordatoriosScreen extends StatefulWidget {
+  /// Crea [RecordatoriosScreen] con los datos indicados.
   const RecordatoriosScreen({super.key});
 
   @override

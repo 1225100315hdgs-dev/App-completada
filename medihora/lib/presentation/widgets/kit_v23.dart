@@ -8,17 +8,21 @@ import 'componentes.dart';
 const _meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const _dias = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
 
+/// Devuelve hora texto.
 String horaTexto(DateTime d) {
   final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
   return '$h:${d.minute.toString().padLeft(2, '0')} ${d.hour < 12 ? 'a.m.' : 'p.m.'}';
 }
 
+/// Devuelve fecha texto.
 String fechaTexto(DateTime d) => '${_dias[d.weekday - 1]} ${d.day} ${_meses[d.month - 1]}';
 
+/// Devuelve fecha hora texto.
 String fechaHoraTexto(DateTime d) => '${fechaTexto(d)} · ${horaTexto(d)}';
 
 /// Tarjeta con título e ícono, como las de ajustes.
 class TarjetaConTitulo extends StatelessWidget {
+  /// Crea [TarjetaConTitulo] con los datos indicados.
   const TarjetaConTitulo({
     super.key,
     required this.titulo,
@@ -28,10 +32,15 @@ class TarjetaConTitulo extends StatelessWidget {
     this.accion,
   });
 
+  /// Título que se muestra.
   final String titulo;
+  /// Ícono que se muestra.
   final IconData icono;
+  /// Children de [TarjetaConTitulo].
   final List<Widget> children;
+  /// Color principal de [TarjetaConTitulo].
   final Color? color;
+  /// Acción de [TarjetaConTitulo].
   final Widget? accion;
 
   @override

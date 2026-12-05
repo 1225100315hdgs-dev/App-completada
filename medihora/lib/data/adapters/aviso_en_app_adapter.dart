@@ -9,9 +9,12 @@ import '../../domain/services/aviso_service.dart';
 /// implemente [AvisoService] (por ejemplo con flutter_local_notifications) y se
 /// cambia solo en main.dart.
 class AvisoEnAppAdapter implements AvisoService {
+  /// Crea [AvisoEnAppAdapter] con los datos indicados.
   AvisoEnAppAdapter({required this.navigatorKey, required this.construirPantalla});
 
+  /// Llave del navegador para abrir pantallas.
   final GlobalKey<NavigatorState> navigatorKey;
+  /// Función para construir pantalla.
   final Widget Function(TomaDetalle detalle) construirPantalla;
 
   @override

@@ -13,6 +13,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Panel del PROFESIONAL DE SALUD: pacientes que lo autorizaron y su cumplimiento.
 class ProfesionalHomeScreen extends StatefulWidget {
+  /// Crea [ProfesionalHomeScreen] con los datos indicados.
   const ProfesionalHomeScreen({super.key});
 
   @override

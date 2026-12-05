@@ -9,6 +9,7 @@ import '../presentation/widgets/medi_pagina.dart';
 /// "Confirmación": se muestra después de confirmar una toma desde el aviso.
 /// Ofrece sumar un vaso de agua, porque casi todas las medicinas se toman con agua.
 class ConfirmacionScreen extends StatefulWidget {
+  /// Crea [ConfirmacionScreen] con los datos indicados.
   const ConfirmacionScreen({super.key});
 
   @override

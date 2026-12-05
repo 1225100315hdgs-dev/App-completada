@@ -10,6 +10,7 @@ import 'shells.dart';
 /// si se abrió el enlace de recuperación, o la navegación de cada tipo de usuario.
 /// Se actualiza sola cuando alguien entra o cierra sesión (Observer).
 class AuthGate extends StatelessWidget {
+  /// Crea [AuthGate] con los datos indicados.
   const AuthGate({super.key});
 
   @override

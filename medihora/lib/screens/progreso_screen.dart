@@ -16,8 +16,10 @@ import '../presentation/widgets/ui_kit.dart';
 /// Todo se calcula a partir de los registros válidos de tomas (GamificacionService):
 /// no hay puntos dobles por la misma dosis y los olvidos nunca restan.
 class ProgresoScreen extends StatefulWidget {
+  /// Crea [ProgresoScreen] con los datos indicados.
   const ProgresoScreen({super.key, this.conVolver = false});
 
+  /// Indica si con volver.
   final bool conVolver;
 
   @override

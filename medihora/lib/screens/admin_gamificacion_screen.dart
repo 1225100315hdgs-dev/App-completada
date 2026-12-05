@@ -10,6 +10,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Administración de logros (insignias) y recompensas: puntos y activación.
 class AdminGamificacionScreen extends StatelessWidget {
+  /// Crea [AdminGamificacionScreen] con los datos indicados.
   const AdminGamificacionScreen({super.key});
 
   Future<void> _editarPuntos(

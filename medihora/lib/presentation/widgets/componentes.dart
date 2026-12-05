@@ -7,6 +7,7 @@ import '../tema.dart';
 /// Tarjeta redondeada donde van las listas y los formularios.
 /// En modo claro lleva una sombra suave; en modo oscuro, solo el borde.
 class MediTarjeta extends StatelessWidget {
+  /// Crea [MediTarjeta] con los datos indicados.
   const MediTarjeta({
     super.key,
     required this.child,
@@ -18,14 +19,20 @@ class MediTarjeta extends StatelessWidget {
     this.radio = 22,
   });
 
+  /// Contenido que se muestra dentro.
   final Widget child;
+  /// Padding de [MediTarjeta].
   final EdgeInsets padding;
 
   /// Si es null usa el color de tarjeta del modo actual.
   final Color? color;
+  /// Borde color de [MediTarjeta].
   final Color? bordeColor;
+  /// Degradado de colores de fondo.
   final Gradient? degradado;
+  /// Acción al tocar.
   final VoidCallback? onTap;
+  /// Radio de [MediTarjeta].
   final double radio;
 
   @override
@@ -62,6 +69,7 @@ class MediTarjeta extends StatelessWidget {
 
 /// Campo de texto con su etiqueta arriba (siempre visible, no solo el hint).
 class MediCampo extends StatelessWidget {
+  /// Crea [MediCampo] con los datos indicados.
   const MediCampo({
     super.key,
     required this.etiqueta,
@@ -77,16 +85,27 @@ class MediCampo extends StatelessWidget {
     this.sufijo,
   });
 
+  /// Etiqueta visible de [MediCampo].
   final String etiqueta;
+  /// Controller de [MediCampo].
   final TextEditingController controller;
+  /// Hint de [MediCampo].
   final String? hint;
+  /// Ícono que se muestra.
   final IconData? icono;
+  /// Indica si está obscuro.
   final bool obscuro;
+  /// Número de max lineas.
   final int maxLineas;
+  /// Función para validator.
   final String? Function(String?)? validator;
+  /// Indica si está solo lectura.
   final bool soloLectura;
+  /// Acción al tocar.
   final VoidCallback? onTap;
+  /// Teclado de [MediCampo].
   final TextInputType? teclado;
+  /// Texto que se muestra al final.
   final Widget? sufijo;
 
   @override
@@ -136,8 +155,10 @@ class MediCampo extends StatelessWidget {
 
 /// Mensaje de error visible (rojo suave con icono) para formularios.
 class MensajeError extends StatelessWidget {
+  /// Crea [MensajeError] con los datos indicados.
   const MensajeError(this.texto, {super.key});
 
+  /// Texto que se muestra.
   final String texto;
 
   @override
@@ -169,10 +190,14 @@ class MensajeError extends StatelessWidget {
 
 /// Botón principal azul de ancho completo (Iniciar sesión, Guardar).
 class BotonPrimario extends StatelessWidget {
+  /// Crea [BotonPrimario] con los datos indicados.
   const BotonPrimario({super.key, required this.texto, required this.onPressed, this.icono});
 
+  /// Texto que se muestra.
   final String texto;
+  /// Acción al presionar.
   final VoidCallback? onPressed;
+  /// Ícono que se muestra.
   final IconData? icono;
 
   @override
@@ -195,10 +220,14 @@ class BotonPrimario extends StatelessWidget {
 
 /// Botón verde: confirmar una toma ("Ya lo tomé").
 class BotonExito extends StatelessWidget {
+  /// Crea [BotonExito] con los datos indicados.
   const BotonExito({super.key, required this.texto, required this.onPressed, this.icono});
 
+  /// Texto que se muestra.
   final String texto;
+  /// Acción al presionar.
   final VoidCallback? onPressed;
+  /// Ícono que se muestra.
   final IconData? icono;
 
   @override
@@ -220,6 +249,7 @@ class BotonExito extends StatelessWidget {
 /// Botón con borde (acciones secundarias: Posponer, Probar aviso).
 /// Con `peligro: true` se pinta en rojo (Cerrar sesión, Eliminar).
 class BotonSecundario extends StatelessWidget {
+  /// Crea [BotonSecundario] con los datos indicados.
   const BotonSecundario({
     super.key,
     required this.texto,
@@ -229,9 +259,13 @@ class BotonSecundario extends StatelessWidget {
     this.sobreOscuro = false,
   });
 
+  /// Texto que se muestra.
   final String texto;
+  /// Acción al presionar.
   final VoidCallback? onPressed;
+  /// Ícono que se muestra.
   final IconData? icono;
+  /// Indica si está peligro.
   final bool peligro;
 
   /// Para usarlo sobre fondos de color (pantalla de aviso).
@@ -258,9 +292,12 @@ class BotonSecundario extends StatelessWidget {
 
 /// Botón flotante con texto: "Agregar medicina" se entiende sin adivinar el "+".
 class MediFab extends StatelessWidget {
+  /// Crea [MediFab] con los datos indicados.
   const MediFab({super.key, required this.onPressed, required this.texto});
 
+  /// Acción al presionar.
   final VoidCallback onPressed;
+  /// Texto que se muestra.
   final String texto;
 
   @override
@@ -279,6 +316,7 @@ class MediFab extends StatelessWidget {
 
 /// Flecha de volver, arriba a la izquierda, con área táctil grande.
 class BotonVolver extends StatelessWidget {
+  /// Crea [BotonVolver] con los datos indicados.
   const BotonVolver({super.key});
 
   @override
@@ -300,8 +338,10 @@ class BotonVolver extends StatelessWidget {
 /// Etiqueta de estado de una toma: Pendiente / Tomado / Omitida.
 /// Lleva icono y color para que no dependa solo del color.
 class EstadoChip extends StatelessWidget {
+  /// Crea [EstadoChip] con los datos indicados.
   const EstadoChip({super.key, required this.estado, this.proxima = false});
 
+  /// Estado actual de [EstadoChip].
   final EstadoToma estado;
 
   /// Una toma pendiente que todavía no llega a su hora se muestra como "Próxima" (azul).
@@ -348,6 +388,7 @@ class EstadoChip extends StatelessWidget {
 
 /// Indicación con alimentos e información adicional de una medicina (solo lo que tenga).
 class DetallesMedicina extends StatelessWidget {
+  /// Crea [DetallesMedicina] con los datos indicados.
   const DetallesMedicina({
     super.key,
     required this.medicamento,
@@ -355,8 +396,11 @@ class DetallesMedicina extends StatelessWidget {
     this.tamano = 14,
   });
 
+  /// Medicamento relacionado de [DetallesMedicina].
   final Medicamento medicamento;
+  /// Color principal de [DetallesMedicina].
   final Color? color;
+  /// Tamaño en píxeles.
   final double tamano;
 
   Widget _fila(IconData icono, String texto, Color col) {

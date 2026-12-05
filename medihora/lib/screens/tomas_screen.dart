@@ -20,6 +20,7 @@ String _fechaHora(DateTime d) =>
 /// Se filtra por fecha, medicamento y estado. Las tomas las genera la app a partir
 /// del horario del medicamento: aquí no se crean a mano.
 class TomasScreen extends StatefulWidget {
+  /// Crea [TomasScreen] con los datos indicados.
   const TomasScreen({super.key});
 
   @override

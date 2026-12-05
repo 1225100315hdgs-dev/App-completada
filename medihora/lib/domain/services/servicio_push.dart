@@ -1,15 +1,23 @@
 /// Mensaje push recibido (Firebase Cloud Messaging / Web Push).
 class MensajePush {
+  /// Crea [MensajePush] con los datos indicados.
   const MensajePush({this.notificacionId, this.tipo, this.referenciaId, this.titulo, this.mensaje});
 
+  /// Identificador de notificación.
   final String? notificacionId;
+  /// Tipo o categoría.
   final String? tipo;
+  /// Identificador de referencia.
   final String? referenciaId;
+  /// Título que se muestra.
   final String? titulo;
+  /// Mensaje que se muestra al usuario.
   final String? mensaje;
 
+  /// Payload de [MensajePush].
   String get payload => '${tipo ?? ''}|${referenciaId ?? ''}';
 
+  /// Devuelve de datos.
   static MensajePush deDatos(Map<String, dynamic> datos, {String? titulo, String? mensaje}) => MensajePush(
         notificacionId: datos['notification_id'] as String?,
         tipo: datos['type'] as String?,
@@ -21,6 +29,7 @@ class MensajePush {
 
 /// Notificaciones push remotas (llegan aunque la app esté cerrada).
 abstract class ServicioPush {
+  /// Indica si está disponible.
   bool get disponible;
 
   /// Plataforma para la tabla `device_tokens`: android, ios, web, macos, windows o linux.
@@ -42,7 +51,9 @@ abstract class ServicioPush {
   Stream<MensajePush> get abiertos;
 }
 
+/// Push nulo de [ServicioPush].
 class PushNulo implements ServicioPush {
+  /// Crea [PushNulo] con los datos indicados.
   const PushNulo();
 
   @override

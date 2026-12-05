@@ -39,6 +39,7 @@ DateTime? _fechaOpcional(Object? v) =>
 T _enumDe<T extends Enum>(List<T> valores, Object? nombre) =>
     valores.byName(nombre as String);
 
+/// Convierte usuario a un mapa para guardarlo.
 Map<String, dynamic> usuarioAMapa(Usuario u) => {
       'id': u.id,
       'nombre': u.nombre,
@@ -53,6 +54,7 @@ Map<String, dynamic> usuarioAMapa(Usuario u) => {
       'telefono': u.telefono,
     };
 
+/// Crea usuario a partir de un mapa guardado.
 Usuario usuarioDeMapa(Map<String, dynamic> m) => Usuario(
       id: m['id'] as String,
       nombre: m['nombre'] as String,
@@ -67,6 +69,7 @@ Usuario usuarioDeMapa(Map<String, dynamic> m) => Usuario(
       telefono: m['telefono'] as String?,
     );
 
+/// Convierte cuidador a un mapa para guardarlo.
 Map<String, dynamic> cuidadorAMapa(Cuidador c) => {
       'id': c.id,
       'usuarioId': c.usuarioId,
@@ -79,6 +82,7 @@ Map<String, dynamic> cuidadorAMapa(Cuidador c) => {
       'permisos': [for (final p in c.permisos) p.clave],
     };
 
+/// Crea cuidador a partir de un mapa guardado.
 Cuidador cuidadorDeMapa(Map<String, dynamic> m) => Cuidador(
       id: m['id'] as String,
       usuarioId: m['usuarioId'] as String,
@@ -98,6 +102,7 @@ Cuidador cuidadorDeMapa(Map<String, dynamic> m) => Cuidador(
           : permisosCuidadorPorDefecto,
     );
 
+/// Convierte medicamento a un mapa para guardarlo.
 Map<String, dynamic> medicamentoAMapa(Medicamento m) => {
       'id': m.id,
       'usuarioId': m.usuarioId,
@@ -135,6 +140,7 @@ Dosis _dosisDeMapa(Map<String, dynamic> m) {
       const Dosis(cantidad: 1, unidad: 'dosis');
 }
 
+/// Crea medicamento a partir de un mapa guardado.
 Medicamento medicamentoDeMapa(Map<String, dynamic> m) => Medicamento(
       id: m['id'] as String,
       usuarioId: m['usuarioId'] as String,
@@ -168,6 +174,7 @@ Medicamento medicamentoDeMapa(Map<String, dynamic> m) => Medicamento(
       creadoPorId: m['creadoPorId'] as String?,
     );
 
+/// Convierte toma a un mapa para guardarlo.
 Map<String, dynamic> tomaAMapa(Toma t) => {
       'id': t.id,
       'medicamentoId': t.medicamentoId,
@@ -179,6 +186,7 @@ Map<String, dynamic> tomaAMapa(Toma t) => {
       'fechaHoraCorreccion': t.fechaHoraCorreccion?.toIso8601String(),
     };
 
+/// Crea toma a partir de un mapa guardado.
 Toma tomaDeMapa(Map<String, dynamic> m) => Toma(
       id: m['id'] as String,
       medicamentoId: m['medicamentoId'] as String,
@@ -194,6 +202,7 @@ Toma tomaDeMapa(Map<String, dynamic> m) => Toma(
       fechaHoraCorreccion: _fechaOpcional(m['fechaHoraCorreccion']),
     );
 
+/// Convierte recordatorio a un mapa para guardarlo.
 Map<String, dynamic> recordatorioAMapa(Recordatorio r) => {
       'id': r.id,
       'tomaId': r.tomaId,
@@ -202,6 +211,7 @@ Map<String, dynamic> recordatorioAMapa(Recordatorio r) => {
       'estado': r.estado.name,
     };
 
+/// Crea recordatorio a partir de un mapa guardado.
 Recordatorio recordatorioDeMapa(Map<String, dynamic> m) => Recordatorio(
       id: m['id'] as String,
       tomaId: m['tomaId'] as String,
@@ -210,6 +220,7 @@ Recordatorio recordatorioDeMapa(Map<String, dynamic> m) => Recordatorio(
       estado: _enumDe(EstadoRecordatorio.values, m['estado']),
     );
 
+/// Convierte alerta a un mapa para guardarlo.
 Map<String, dynamic> alertaAMapa(AlertaCuidador a) => {
       'id': a.id,
       'tomaId': a.tomaId,
@@ -222,6 +233,7 @@ Map<String, dynamic> alertaAMapa(AlertaCuidador a) => {
       'nota': a.nota,
     };
 
+/// Crea alerta a partir de un mapa guardado.
 AlertaCuidador alertaDeMapa(Map<String, dynamic> m) => AlertaCuidador(
       id: m['id'] as String,
       tomaId: m['tomaId'] as String,
@@ -237,6 +249,7 @@ AlertaCuidador alertaDeMapa(Map<String, dynamic> m) => AlertaCuidador(
       nota: m['nota'] as String?,
     );
 
+/// Convierte consumo agua a un mapa para guardarlo.
 Map<String, dynamic> consumoAguaAMapa(ConsumoAgua c) => {
       'id': c.id,
       'usuarioId': c.usuarioId,
@@ -245,6 +258,7 @@ Map<String, dynamic> consumoAguaAMapa(ConsumoAgua c) => {
       'conMedicina': c.conMedicina,
     };
 
+/// Crea consumo agua a partir de un mapa guardado.
 ConsumoAgua consumoAguaDeMapa(Map<String, dynamic> m) => ConsumoAgua(
       id: m['id'] as String,
       usuarioId: m['usuarioId'] as String,
@@ -253,6 +267,7 @@ ConsumoAgua consumoAguaDeMapa(Map<String, dynamic> m) => ConsumoAgua(
       conMedicina: m['conMedicina'] as bool? ?? false,
     );
 
+/// Convierte comida a un mapa para guardarlo.
 Map<String, dynamic> comidaAMapa(RegistroComida c) => {
       'id': c.id,
       'usuarioId': c.usuarioId,
@@ -261,6 +276,7 @@ Map<String, dynamic> comidaAMapa(RegistroComida c) => {
       'descripcion': c.descripcion,
     };
 
+/// Crea comida a partir de un mapa guardado.
 RegistroComida comidaDeMapa(Map<String, dynamic> m) => RegistroComida(
       id: m['id'] as String,
       usuarioId: m['usuarioId'] as String,
@@ -271,6 +287,7 @@ RegistroComida comidaDeMapa(Map<String, dynamic> m) => RegistroComida(
 
 // ---------------- Entidades nuevas ----------------
 
+/// Convierte vínculo profesional a un mapa para guardarlo.
 Map<String, dynamic> vinculoProfesionalAMapa(VinculoProfesional v) => {
       'id': v.id,
       'pacienteId': v.pacienteId,
@@ -283,6 +300,7 @@ Map<String, dynamic> vinculoProfesionalAMapa(VinculoProfesional v) => {
       'permiteObservaciones': v.permiteObservaciones,
     };
 
+/// Crea vínculo profesional a partir de un mapa guardado.
 VinculoProfesional vinculoProfesionalDeMapa(Map<String, dynamic> m) => VinculoProfesional(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -295,6 +313,7 @@ VinculoProfesional vinculoProfesionalDeMapa(Map<String, dynamic> m) => VinculoPr
       permiteObservaciones: m['permiteObservaciones'] as bool? ?? true,
     );
 
+/// Convierte observación a un mapa para guardarlo.
 Map<String, dynamic> observacionAMapa(Observacion o) => {
       'id': o.id,
       'pacienteId': o.pacienteId,
@@ -304,6 +323,7 @@ Map<String, dynamic> observacionAMapa(Observacion o) => {
       'fecha': o.fecha.toIso8601String(),
     };
 
+/// Crea observación a partir de un mapa guardado.
 Observacion observacionDeMapa(Map<String, dynamic> m) => Observacion(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -313,6 +333,7 @@ Observacion observacionDeMapa(Map<String, dynamic> m) => Observacion(
       fecha: _fecha(m['fecha']),
     );
 
+/// Convierte notificación a un mapa para guardarlo.
 Map<String, dynamic> notificacionAMapa(Notificacion n) => {
       'id': n.id,
       'usuarioId': n.usuarioId,
@@ -326,6 +347,7 @@ Map<String, dynamic> notificacionAMapa(Notificacion n) => {
       'estado': n.estado.name,
     };
 
+/// Crea notificación a partir de un mapa guardado.
 Notificacion notificacionDeMapa(Map<String, dynamic> m) => Notificacion(
       id: m['id'] as String,
       usuarioId: m['usuarioId'] as String,
@@ -339,6 +361,7 @@ Notificacion notificacionDeMapa(Map<String, dynamic> m) => Notificacion(
       estado: m['estado'] == null ? null : _enumDe(EstadoNotificacion.values, m['estado']),
     );
 
+/// Convierte catálogo a un mapa para guardarlo.
 Map<String, dynamic> catalogoAMapa(MedicamentoCatalogo c) => {
       'id': c.id,
       'nombre': c.nombre,
@@ -347,6 +370,7 @@ Map<String, dynamic> catalogoAMapa(MedicamentoCatalogo c) => {
       'activo': c.activo,
     };
 
+/// Crea catálogo a partir de un mapa guardado.
 MedicamentoCatalogo catalogoDeMapa(Map<String, dynamic> m) => MedicamentoCatalogo(
       id: m['id'] as String,
       nombre: m['nombre'] as String,
@@ -355,6 +379,7 @@ MedicamentoCatalogo catalogoDeMapa(Map<String, dynamic> m) => MedicamentoCatalog
       activo: m['activo'] as bool? ?? true,
     );
 
+/// Convierte logro a un mapa para guardarlo.
 Map<String, dynamic> logroAMapa(DefinicionLogro l) => {
       'codigo': l.codigo,
       'titulo': l.titulo,
@@ -366,6 +391,7 @@ Map<String, dynamic> logroAMapa(DefinicionLogro l) => {
       'activo': l.activo,
     };
 
+/// Crea logro a partir de un mapa guardado.
 DefinicionLogro logroDeMapa(Map<String, dynamic> m) => DefinicionLogro(
       codigo: m['codigo'] as String,
       titulo: m['titulo'] as String,
@@ -377,6 +403,7 @@ DefinicionLogro logroDeMapa(Map<String, dynamic> m) => DefinicionLogro(
       activo: m['activo'] as bool? ?? true,
     );
 
+/// Convierte recompensa a un mapa para guardarlo.
 Map<String, dynamic> recompensaAMapa(Recompensa r) => {
       'codigo': r.codigo,
       'titulo': r.titulo,
@@ -386,6 +413,7 @@ Map<String, dynamic> recompensaAMapa(Recompensa r) => {
       'activo': r.activo,
     };
 
+/// Crea recompensa a partir de un mapa guardado.
 Recompensa recompensaDeMapa(Map<String, dynamic> m) => Recompensa(
       codigo: m['codigo'] as String,
       titulo: m['titulo'] as String,
@@ -395,6 +423,7 @@ Recompensa recompensaDeMapa(Map<String, dynamic> m) => Recompensa(
       activo: m['activo'] as bool? ?? true,
     );
 
+/// Convierte configuración a un mapa para guardarlo.
 Map<String, dynamic> configuracionAMapa(ConfiguracionSistema c) => {
       'tiposInactivos': [for (final t in c.tiposInactivos) t.name],
       'gamificacionActiva': c.gamificacionActiva,
@@ -406,6 +435,7 @@ const List<String> _tiposV20 = [
   'recordatorio', 'dosisPendiente', 'confirmacion', 'logro', 'avance', 'alertaCuidador', 'observacion', 'sistema',
 ];
 
+/// Crea configuración a partir de un mapa guardado.
 ConfiguracionSistema configuracionDeMapa(Map<String, dynamic> m) {
   final inactivos = <TipoNotificacion>{};
   if (m['tiposInactivos'] is List) {
@@ -428,6 +458,7 @@ ConfiguracionSistema configuracionDeMapa(Map<String, dynamic> m) {
   );
 }
 
+/// Convierte evento a un mapa para guardarlo.
 Map<String, dynamic> eventoAMapa(EventoBitacora e) => {
       'id': e.id,
       'fecha': e.fecha.toIso8601String(),
@@ -438,6 +469,7 @@ Map<String, dynamic> eventoAMapa(EventoBitacora e) => {
       'detalle': e.detalle,
     };
 
+/// Crea evento a partir de un mapa guardado.
 EventoBitacora eventoDeMapa(Map<String, dynamic> m) => EventoBitacora(
       id: m['id'] as String,
       fecha: _fecha(m['fecha']),
@@ -448,6 +480,7 @@ EventoBitacora eventoDeMapa(Map<String, dynamic> m) => EventoBitacora(
       detalle: m['detalle'] as String?,
     );
 
+/// Convierte preferencias a un mapa para guardarlo.
 Map<String, dynamic> preferenciasAMapa(PreferenciasNotificacion p) => {
       'activas': p.activas,
       'push': p.push,
@@ -475,6 +508,7 @@ Map<String, dynamic> preferenciasAMapa(PreferenciasNotificacion p) => {
       'leerEnVoz': p.leerEnVoz,
     };
 
+/// Crea preferencias a partir de un mapa guardado.
 PreferenciasNotificacion preferenciasDeMapa(Map<String, dynamic> m) {
   const d = PreferenciasNotificacion();
   final tipos = <TipoNotificacion>{};
@@ -511,6 +545,7 @@ PreferenciasNotificacion preferenciasDeMapa(Map<String, dynamic> m) {
   );
 }
 
+/// Convierte solicitud a un mapa para guardarlo.
 Map<String, dynamic> solicitudAMapa(SolicitudSeguimiento s) => {
       'id': s.id,
       'pacienteId': s.pacienteId,
@@ -520,6 +555,7 @@ Map<String, dynamic> solicitudAMapa(SolicitudSeguimiento s) => {
       'atendida': s.atendida,
     };
 
+/// Crea solicitud a partir de un mapa guardado.
 SolicitudSeguimiento solicitudDeMapa(Map<String, dynamic> m) => SolicitudSeguimiento(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -529,6 +565,7 @@ SolicitudSeguimiento solicitudDeMapa(Map<String, dynamic> m) => SolicitudSeguimi
       atendida: m['atendida'] as bool? ?? false,
     );
 
+/// Convierte cita a un mapa para guardarlo.
 Map<String, dynamic> citaAMapa(CitaMedica c) => {
       'id': c.id,
       'pacienteId': c.pacienteId,
@@ -540,6 +577,7 @@ Map<String, dynamic> citaAMapa(CitaMedica c) => {
       'creadoPorId': c.creadoPorId,
     };
 
+/// Crea cita a partir de un mapa guardado.
 CitaMedica citaDeMapa(Map<String, dynamic> m) => CitaMedica(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -551,6 +589,7 @@ CitaMedica citaDeMapa(Map<String, dynamic> m) => CitaMedica(
       creadoPorId: m['creadoPorId'] as String?,
     );
 
+/// Convierte registro salud a un mapa para guardarlo.
 Map<String, dynamic> registroSaludAMapa(RegistroSalud r) => {
       'id': r.id,
       'pacienteId': r.pacienteId,
@@ -563,6 +602,7 @@ Map<String, dynamic> registroSaludAMapa(RegistroSalud r) => {
       'medicamentoId': r.medicamentoId,
     };
 
+/// Crea registro salud a partir de un mapa guardado.
 RegistroSalud registroSaludDeMapa(Map<String, dynamic> m) => RegistroSalud(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -575,6 +615,7 @@ RegistroSalud registroSaludDeMapa(Map<String, dynamic> m) => RegistroSalud(
       medicamentoId: m['medicamentoId'] as String?,
     );
 
+/// Convierte nota cuidado a un mapa para guardarlo.
 Map<String, dynamic> notaCuidadoAMapa(NotaCuidado n) => {
       'id': n.id,
       'pacienteId': n.pacienteId,
@@ -584,6 +625,7 @@ Map<String, dynamic> notaCuidadoAMapa(NotaCuidado n) => {
       'fecha': n.fecha.toIso8601String(),
     };
 
+/// Crea nota cuidado a partir de un mapa guardado.
 NotaCuidado notaCuidadoDeMapa(Map<String, dynamic> m) => NotaCuidado(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -593,6 +635,7 @@ NotaCuidado notaCuidadoDeMapa(Map<String, dynamic> m) => NotaCuidado(
       fecha: _fecha(m['fecha']),
     );
 
+/// Convierte propuesta a un mapa para guardarlo.
 Map<String, dynamic> propuestaAMapa(PropuestaCambio p) => {
       'id': p.id,
       'pacienteId': p.pacienteId,
@@ -609,6 +652,7 @@ Map<String, dynamic> propuestaAMapa(PropuestaCambio p) => {
       'respondidaEn': p.respondidaEn?.toIso8601String(),
     };
 
+/// Crea propuesta a partir de un mapa guardado.
 PropuestaCambio propuestaDeMapa(Map<String, dynamic> m) => PropuestaCambio(
       id: m['id'] as String,
       pacienteId: m['pacienteId'] as String,
@@ -625,6 +669,7 @@ PropuestaCambio propuestaDeMapa(Map<String, dynamic> m) => PropuestaCambio(
       respondidaEn: _fechaOpcional(m['respondidaEn']),
     );
 
+/// Convierte verificación a un mapa para guardarlo.
 Map<String, dynamic> verificacionAMapa(VerificacionProfesional v) => {
       'profesionalId': v.profesionalId,
       'cedula': v.cedula,
@@ -633,6 +678,7 @@ Map<String, dynamic> verificacionAMapa(VerificacionProfesional v) => {
       'verificadaPor': v.verificadaPor,
     };
 
+/// Crea verificación a partir de un mapa guardado.
 VerificacionProfesional verificacionDeMapa(Map<String, dynamic> m) => VerificacionProfesional(
       profesionalId: m['profesionalId'] as String,
       cedula: m['cedula'] as String?,
@@ -641,6 +687,7 @@ VerificacionProfesional verificacionDeMapa(Map<String, dynamic> m) => Verificaci
       verificadaPor: m['verificadaPor'] as String?,
     );
 
+/// Convierte anuncio a un mapa para guardarlo.
 Map<String, dynamic> anuncioAMapa(Anuncio a) => {
       'id': a.id,
       'titulo': a.titulo,
@@ -651,6 +698,7 @@ Map<String, dynamic> anuncioAMapa(Anuncio a) => {
       'destinatarios': a.destinatarios,
     };
 
+/// Crea anuncio a partir de un mapa guardado.
 Anuncio anuncioDeMapa(Map<String, dynamic> m) => Anuncio(
       id: m['id'] as String,
       titulo: m['titulo'] as String,

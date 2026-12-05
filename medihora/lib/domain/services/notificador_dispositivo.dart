@@ -6,6 +6,7 @@ abstract class NotificadorDispositivo {
   /// El dispositivo puede programar avisos (en web no se programan: se usa Web Push).
   bool get puedeProgramar;
 
+  /// Inicializa (operación de [NotificadorDispositivo]).
   Future<void> inicializar({void Function(String? payload)? alTocar});
 
   /// Pide permiso al sistema (Android 13+, iOS, navegador). true si quedó concedido.
@@ -23,11 +24,13 @@ abstract class NotificadorDispositivo {
     bool importante = false,
   });
 
+  /// Cancela todo (operación de [NotificadorDispositivo]).
   Future<void> cancelarTodo();
 }
 
 /// Para pruebas y plataformas sin soporte: no hace nada.
 class NotificadorNulo implements NotificadorDispositivo {
+  /// Crea [NotificadorNulo] con los datos indicados.
   const NotificadorNulo();
 
   @override

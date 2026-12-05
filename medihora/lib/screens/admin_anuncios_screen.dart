@@ -11,6 +11,7 @@ import '../presentation/widgets/ui_kit.dart';
 
 /// Anuncios generales del administrador (llegan como notificación).
 class AdminAnunciosScreen extends StatefulWidget {
+  /// Crea [AdminAnunciosScreen] con los datos indicados.
   const AdminAnunciosScreen({super.key});
 
   @override

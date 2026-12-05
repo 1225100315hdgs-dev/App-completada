@@ -14,6 +14,7 @@ enum _Filtro { todas, sinAtender, atendidas }
 
 /// Lista principal del CUIDADOR: las alertas que recibió, con filtro y estado vacío.
 class CuidadorAlertasScreen extends StatefulWidget {
+  /// Crea [CuidadorAlertasScreen] con los datos indicados.
   const CuidadorAlertasScreen({super.key});
 
   @override
