@@ -1,0 +1,44 @@
+# Compilación de MediHora para iPhone en la nube (Codemagic), sin necesidad de una Mac.
+# Genera un .ipa SIN FIRMAR. Para instalarlo en un iPhone se firma con un Apple ID
+# (por ejemplo con Sideloadly en Windows). Las claves NO están en el repositorio:
+# se configuran en Codemagic como variables del grupo "medihora_env".
+workflows:
+  ios-sin-firma:
+    name: MediHora iOS (IPA sin firmar)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: medihora
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - medihora_env
+    scripts:
+      - name: Crear env.json desde las variables seguras
+        script: |
+          python3 - <<'PY'
+          import json, os
+          claves = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_REDIRECT_URL",
+                    "FIREBASE_PROJECT_ID", "FIREBASE_MESSAGING_SENDER_ID",
+                    "FIREBASE_IOS_API_KEY", "FIREBASE_IOS_APP_ID", "FIREBASE_IOS_BUNDLE_ID"]
+          datos = {k: os.environ[k] for k in claves if os.environ.get(k)}
+          json.dump(datos, open("env.json", "w"))
+          print("Variables cargadas:", ", ".join(datos) or "ninguna (modo demostración)")
+          PY
+      - name: Dependencias
+        script: |
+          flutter pub get
+          cd ios && pod install --repo-update
+      - name: Pruebas
+        script: flutter test
+      - name: Compilar iOS sin firma
+        script: flutter build ios --release --no-codesign --dart-define-from-file=env.json
+      - name: Empaquetar IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr MediHora-ios-sin-firma.ipa Payload
+          rm -f env.json
+    artifacts:
+      - medihora/MediHora-ios-sin-firma.ipa
