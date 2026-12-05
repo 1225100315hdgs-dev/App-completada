@@ -117,7 +117,7 @@ App-completada/
 
 ## Ejemplos de código documentado (dartdoc)
 
-Todo el código del dominio está documentado con comentarios `///`. Dos ejemplos:
+Todas las clases y miembros públicos están documentados con comentarios `///` (unas 2,260 líneas). La regla `public_member_api_docs` del analizador está activada para que no quede nada sin documentar. Algunos ejemplos:
 
 **1. Horario de tomas** (`medihora/lib/domain/value_objects/horario.dart`)
 
