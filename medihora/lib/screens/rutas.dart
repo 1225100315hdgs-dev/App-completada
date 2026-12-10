@@ -78,6 +78,12 @@ const String rutaTarjetaEmergencia = '/tarjeta-emergencia';
 
 /// Ruta de la pantalla «Preparar viaje».
 const String rutaViaje = '/viaje';
+
+/// Ruta de la pantalla «¿Ya me lo tomé?».
+const String rutaYaTome = '/ya-tome';
+
+/// Ruta de la pantalla «Preguntas para mi médico».
+const String rutaPreguntasMedico = '/preguntas-medico';
 /// Ruta notas cuidado (argumento: id del paciente).
 const String rutaNotasCuidado = '/notas'; // argumento: id del paciente
 /// Ruta propuestas.

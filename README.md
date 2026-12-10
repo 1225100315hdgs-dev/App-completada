@@ -3,7 +3,7 @@
 **Recordatorio y seguimiento de medicamentos** para pacientes, familiares o cuidadores y
 profesionales de salud. Aplicación móvil hecha en Flutter, con Supabase como servidor.
 
-![Versión](https://img.shields.io/badge/versión-2.6.0%20(9)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
+![Versión](https://img.shields.io/badge/versión-2.7.0%20(10)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
 
 ## Descripción
 
@@ -34,6 +34,9 @@ de la medicina en la pantalla de bloqueo.
 8. **Modo fácil** con letra grande y **exportación** de los datos del paciente en PDF.
 9. **Tarjeta de emergencia médica** *(nuevo en 2.5)*: tipo de sangre, alergias, padecimientos, contacto y medicamentos activos en una tarjeta con letra grande y un **código QR** que cualquier cámara lee sin internet ni la app. Los datos se guardan solo en el teléfono.
 10. **Preparar viaje** *(nuevo en 2.6)*: eliges las fechas de salida y regreso, y la app cuenta las tomas que ya tienes programadas en esos días, te dice cuánto llevar de cada medicamento (con días de reserva), si tus existencias alcanzan y te deja marcar lo que ya empacaste. No cambia dosis ni horarios.
+11. **¿Ya me lo tomé?** *(nuevo en 2.7)*: responde en letra grande, por cada medicamento, si ya confirmaste la toma de hoy, si quedó sin confirmar u omitida, y cuál es la siguiente. Ayuda a no tomar doble por olvido; no indica tomar ni repetir dosis.
+12. **Aviso de medicamento repetido** *(nuevo en 2.7)*: al registrar un medicamento, avisa si ya tienes uno activo con el mismo nombre (sin importar acentos, mayúsculas o concentración). Solo avisa; tú decides si lo guardas.
+13. **Preguntas para mi médico** *(nuevo en 2.7)*: anota tus dudas cuando te surjan, llévalas a tu próxima cita, márcalas como respondidas con lo que te dijo el médico y compártelas. Se guardan solo en el teléfono.
 10. **Panel de administración**: usuarios y roles, catálogo de medicamentos, estadísticas, anuncios y verificación de profesionales.
 
 ## Capturas de pantalla
@@ -114,7 +117,7 @@ App-completada/
     ├── assets/                ← ícono y fuentes
     ├── android/  ios/         ← proyectos nativos
     ├── PRIVACIDAD.md          ← aviso de privacidad
-    └── pubspec.yaml           ← dependencias y versión (2.6.0+9)
+    └── pubspec.yaml           ← dependencias y versión (2.7.0+10)
 ```
 
 ## Ejemplos de código documentado (dartdoc)

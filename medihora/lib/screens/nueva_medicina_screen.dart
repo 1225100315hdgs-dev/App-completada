@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/fechas.dart';
 import '../domain/builders/medicamento_builder.dart';
 import '../domain/entities/medicamento.dart';
+import '../domain/services/detector_duplicados.dart';
 import '../domain/services/lector_receta.dart';
 import '../domain/value_objects/dosis.dart';
 import '../domain/value_objects/estados.dart';
@@ -10,6 +11,7 @@ import '../domain/value_objects/horario.dart';
 import '../presentation/app_scope.dart';
 import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
+import '../presentation/widgets/dialogos.dart';
 import '../presentation/widgets/medi_pagina.dart';
 import 'rutas.dart';
 
@@ -203,6 +205,17 @@ class _NuevaMedicinaScreenState extends State<NuevaMedicinaScreen> {
         fechaInicio = original.fechaInicio;
       } else {
         fechaInicio = horario.proximaDesde(app.ahora);
+      }
+    }
+    // v2.7: avisa si el medicamento ya está registrado (solo avisa; el paciente decide).
+    final anterior = _editando;
+    if (anterior == null || anterior.nombre.trim() != _nombre.text.trim()) {
+      final aviso = DetectorDuplicados.mensaje(
+          DetectorDuplicados.buscar(_nombre.text, app.medicamentos, excluirId: anterior?.id));
+      if (aviso != null) {
+        final seguir = await confirmar(context,
+            titulo: 'Este medicamento ya está en tu lista', mensaje: aviso, boton: 'Guardar de todos modos');
+        if (!seguir || !mounted) return;
       }
     }
     final existencias = double.tryParse(_existencias.text.trim().replaceAll(',', '.'));

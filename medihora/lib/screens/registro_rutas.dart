@@ -26,6 +26,7 @@ import 'escanear_receta_screen.dart';
 import 'exportar_datos_screen.dart';
 import 'farmacia_screen.dart';
 import 'notas_cuidado_screen.dart';
+import 'preguntas_medico_screen.dart';
 import 'propuestas_screen.dart';
 import 'proponer_cambio_screen.dart';
 import 'preferencias_notificaciones_screen.dart';
@@ -37,6 +38,7 @@ import 'rutas.dart';
 import 'seguimiento_paciente_screen.dart';
 import 'tarjeta_emergencia_screen.dart';
 import 'viaje_screen.dart';
+import 'ya_tome_screen.dart';
 import 'tomas_screen.dart';
 
 /// Todas las rutas con nombre de la app.
@@ -51,6 +53,8 @@ final Map<String, WidgetBuilder> rutasDeLaApp = {
   rutaFarmacia: (_) => const FarmaciaScreen(),
   rutaTarjetaEmergencia: (_) => const TarjetaEmergenciaScreen(),
   rutaViaje: (_) => const ViajeScreen(),
+  rutaYaTome: (_) => const YaTomeScreen(),
+  rutaPreguntasMedico: (_) => const PreguntasMedicoScreen(),
   rutaNotasCuidado: (_) => const NotasCuidadoScreen(),
   rutaPropuestas: (_) => const PropuestasScreen(),
   rutaProponerCambio: (_) => const ProponerCambioScreen(),

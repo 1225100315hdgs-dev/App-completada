@@ -444,6 +444,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
             anchoMinimo: 220,
             children: [
               acceso(Icons.event_note_rounded, 'Agenda', c.primario, () => nav.pushNamed(rutaAgendaTomas)),
+              acceso(Icons.fact_check_rounded, '¿Ya me lo tomé?', c.verde, () => nav.pushNamed(rutaYaTome)),
               acceso(Icons.emergency_rounded, 'Emergencia', c.rojo, () => nav.pushNamed(rutaTarjetaEmergencia)),
               acceso(Icons.document_scanner_rounded, 'Escanear receta', c.primario,
                   () => nav.pushNamed(rutaEscanearReceta)),
@@ -463,10 +464,13 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
           anchoMinimo: 140,
           children: [
             acceso(Icons.event_note_rounded, 'Agenda', c.primario, () => nav.pushNamed(rutaAgendaTomas)),
+            acceso(Icons.fact_check_rounded, '¿Ya me lo tomé?', c.verde, () => nav.pushNamed(rutaYaTome)),
             acceso(Icons.emergency_rounded, 'Emergencia', c.rojo, () => nav.pushNamed(rutaTarjetaEmergencia)),
             acceso(Icons.document_scanner_rounded, 'Escanear receta', c.primario,
                 () => nav.pushNamed(rutaEscanearReceta)),
             acceso(Icons.event_rounded, 'Citas médicas', c.azul, () => nav.pushNamed(rutaCitas)),
+            acceso(Icons.question_answer_rounded, 'Preguntas al médico', c.azul,
+                () => nav.pushNamed(rutaPreguntasMedico)),
             acceso(Icons.monitor_heart_rounded, 'Diario de salud', c.rojo, () => nav.pushNamed(rutaDiarioSalud)),
             acceso(Icons.local_pharmacy_rounded, 'Farmacia', c.verde, () => nav.pushNamed(rutaFarmacia)),
             acceso(Icons.luggage_rounded, 'Viaje', c.azul, () => nav.pushNamed(rutaViaje)),
