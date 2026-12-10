@@ -35,6 +35,7 @@ import 'recordatorios_screen.dart';
 import 'registro_screen.dart';
 import 'rutas.dart';
 import 'seguimiento_paciente_screen.dart';
+import 'tarjeta_emergencia_screen.dart';
 import 'tomas_screen.dart';
 
 /// Todas las rutas con nombre de la app.
@@ -47,6 +48,7 @@ final Map<String, WidgetBuilder> rutasDeLaApp = {
   rutaEscanearReceta: (_) => const EscanearRecetaScreen(),
   rutaDiarioSalud: (_) => const DiarioSaludScreen(),
   rutaFarmacia: (_) => const FarmaciaScreen(),
+  rutaTarjetaEmergencia: (_) => const TarjetaEmergenciaScreen(),
   rutaNotasCuidado: (_) => const NotasCuidadoScreen(),
   rutaPropuestas: (_) => const PropuestasScreen(),
   rutaProponerCambio: (_) => const ProponerCambioScreen(),

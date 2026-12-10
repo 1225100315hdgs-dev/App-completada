@@ -444,6 +444,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
             anchoMinimo: 220,
             children: [
               acceso(Icons.event_note_rounded, 'Agenda', c.primario, () => nav.pushNamed(rutaAgendaTomas)),
+              acceso(Icons.emergency_rounded, 'Emergencia', c.rojo, () => nav.pushNamed(rutaTarjetaEmergencia)),
               acceso(Icons.document_scanner_rounded, 'Escanear receta', c.primario,
                   () => nav.pushNamed(rutaEscanearReceta)),
               acceso(Icons.event_rounded, 'Mis citas', c.azul, () => nav.pushNamed(rutaCitas)),
@@ -462,6 +463,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
           anchoMinimo: 140,
           children: [
             acceso(Icons.event_note_rounded, 'Agenda', c.primario, () => nav.pushNamed(rutaAgendaTomas)),
+            acceso(Icons.emergency_rounded, 'Emergencia', c.rojo, () => nav.pushNamed(rutaTarjetaEmergencia)),
             acceso(Icons.document_scanner_rounded, 'Escanear receta', c.primario,
                 () => nav.pushNamed(rutaEscanearReceta)),
             acceso(Icons.event_rounded, 'Citas médicas', c.azul, () => nav.pushNamed(rutaCitas)),

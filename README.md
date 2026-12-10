@@ -3,7 +3,7 @@
 **Recordatorio y seguimiento de medicamentos** para pacientes, familiares o cuidadores y
 profesionales de salud. Aplicación móvil hecha en Flutter, con Supabase como servidor.
 
-![Versión](https://img.shields.io/badge/versión-2.4.0%20(7)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
+![Versión](https://img.shields.io/badge/versión-2.5.0%20(8)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
 
 ## Descripción
 
@@ -32,7 +32,8 @@ de la medicina en la pantalla de bloqueo.
 6. **Seguimiento del profesional de salud**: cumplimiento, diario de salud y propuestas de cambio que solo se aplican si el paciente las acepta.
 7. **Citas médicas, diario de salud, consumo de agua y lista de farmacia** con aviso cuando una medicina se está acabando.
 8. **Modo fácil** con letra grande y **exportación** de los datos del paciente en PDF.
-9. **Panel de administración**: usuarios y roles, catálogo de medicamentos, estadísticas, anuncios y verificación de profesionales.
+9. **Tarjeta de emergencia médica** *(nuevo en 2.5)*: tipo de sangre, alergias, padecimientos, contacto y medicamentos activos en una tarjeta con letra grande y un **código QR** que cualquier cámara lee sin internet ni la app. Los datos se guardan solo en el teléfono.
+10. **Panel de administración**: usuarios y roles, catálogo de medicamentos, estadísticas, anuncios y verificación de profesionales.
 
 ## Capturas de pantalla
 
@@ -112,7 +113,7 @@ App-completada/
     ├── assets/                ← ícono y fuentes
     ├── android/  ios/         ← proyectos nativos
     ├── PRIVACIDAD.md          ← aviso de privacidad
-    └── pubspec.yaml           ← dependencias y versión (2.4.0+7)
+    └── pubspec.yaml           ← dependencias y versión (2.5.0+8)
 ```
 
 ## Ejemplos de código documentado (dartdoc)
