@@ -75,6 +75,9 @@ const String rutaFarmacia = '/farmacia';
 
 /// Tarjeta de emergencia médica con código QR (versión 2.5).
 const String rutaTarjetaEmergencia = '/tarjeta-emergencia';
+
+/// Ruta de la pantalla «Preparar viaje».
+const String rutaViaje = '/viaje';
 /// Ruta notas cuidado (argumento: id del paciente).
 const String rutaNotasCuidado = '/notas'; // argumento: id del paciente
 /// Ruta propuestas.

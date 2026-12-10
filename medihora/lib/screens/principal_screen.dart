@@ -469,6 +469,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
             acceso(Icons.event_rounded, 'Citas médicas', c.azul, () => nav.pushNamed(rutaCitas)),
             acceso(Icons.monitor_heart_rounded, 'Diario de salud', c.rojo, () => nav.pushNamed(rutaDiarioSalud)),
             acceso(Icons.local_pharmacy_rounded, 'Farmacia', c.verde, () => nav.pushNamed(rutaFarmacia)),
+            acceso(Icons.luggage_rounded, 'Viaje', c.azul, () => nav.pushNamed(rutaViaje)),
             acceso(Icons.rate_review_rounded, 'Propuestas', c.violeta, () => nav.pushNamed(rutaPropuestas)),
             acceso(Icons.sticky_note_2_rounded, 'Notas de cuidado', c.oro, () => nav.pushNamed(rutaNotasCuidado)),
             acceso(Icons.emoji_events_rounded, 'Mi progreso', c.violeta, () => shell?.irA(2)),
