@@ -12,6 +12,7 @@ import '../presentation/widgets/dashboard.dart';
 import '../presentation/widgets/dialogos.dart';
 import '../presentation/widgets/medi_pagina.dart';
 import 'rutas.dart';
+import '../presentation/widgets/foto_pastilla.dart';
 
 String _fechaHora(DateTime d) =>
     '${formatoFecha(d)} · ${formatoHora12(d.hour, d.minute)}';
@@ -54,6 +55,21 @@ class DetalleMedicamentoScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
+          MediTarjeta(
+            padding: const EdgeInsets.all(16),
+            child: Row(children: [
+              FotoPastilla(medicamentoId: m.id, tamano: 84, editable: true),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Foto de la pastilla', style: Tema.subtitulo(tamano: 16)),
+                  Text('Tómale foto a la pastilla o a la caja para reconocerla fácil. Se guarda solo en tu teléfono.',
+                      style: Tema.cuerpo(color: c.textoSuave, tamano: 14)),
+                ]),
+              ),
+            ]),
+          ),
+          const SizedBox(height: 12),
           MediTarjeta(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

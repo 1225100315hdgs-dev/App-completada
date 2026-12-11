@@ -3,7 +3,7 @@
 **Recordatorio y seguimiento de medicamentos** para pacientes, familiares o cuidadores y
 profesionales de salud. Aplicación móvil hecha en Flutter, con Supabase como servidor.
 
-![Versión](https://img.shields.io/badge/versión-2.8.0%20(11)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
+![Versión](https://img.shields.io/badge/versión-2.9.0%20(12)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
 
 ## Descripción
 
@@ -40,6 +40,9 @@ de la medicina en la pantalla de bloqueo.
 14. **Medicamentos por surtir** *(cuidador, nuevo en 2.8)*: junta en una sola lista los medicamentos que se acaban en 3, 7 o 14 días de todas las personas a su cuidado, con los urgentes primero, para comprarlos en una visita a la farmacia y compartir la lista.
 15. **Patrones de cumplimiento** *(profesional y cuidador, nuevo en 2.8)*: en el seguimiento de un paciente, muestra el cumplimiento por parte del día, día de la semana y medicamento en los últimos 14, 30 o 90 días, y resume lo más notable. Solo describe los datos; no propone cambios de horario ni dosis.
 16. **Cuentas sin actividad** *(administrador, nuevo en 2.8)*: lista a los pacientes con tratamiento activo que llevan 3, 7, 14 o 30 días sin registrar tomas o que nunca han registrado una, para darles seguimiento. Solo usa fechas, sin mostrar medicamentos ni datos de salud.
+17. **Asistente de voz** *(nuevo en 2.9)*: tocas el micrófono y preguntas con tus palabras: «¿ya me tomé la metformina?», «¿qué me toca?», «ya me tomé la pastilla», «¿cuántas me quedan de losartán?», «anota una pregunta para el doctor…» o «llama a mi hija». Responde en pantalla y en voz alta, tolera pequeños errores del reconocimiento y nunca registra una toma ni llama sin que toques el botón.
+18. **Llenar mi pastillero** *(nuevo en 2.9)*: convierte tus horarios en una cuadrícula como la de un pastillero semanal (días × mañana, tarde y noche), con fracciones (½, ¼) y el total de la semana. Marcas cada compartimento al llenarlo, lo puedes escuchar en voz alta y avisa si no te alcanzan las pastillas. Los jarabes, gotas o inyecciones se listan aparte.
+19. **Foto de la pastilla** *(nuevo en 2.9)*: le tomas foto a la pastilla o a la caja desde el detalle del medicamento y aparece en «¿Ya me lo tomé?», en el pastillero y en las respuestas del asistente, para reconocerla fácil. Se guarda solo en el teléfono.
 10. **Panel de administración**: usuarios y roles, catálogo de medicamentos, estadísticas, anuncios y verificación de profesionales.
 
 ## Capturas de pantalla
@@ -120,7 +123,7 @@ App-completada/
     ├── assets/                ← ícono y fuentes
     ├── android/  ios/         ← proyectos nativos
     ├── PRIVACIDAD.md          ← aviso de privacidad
-    └── pubspec.yaml           ← dependencias y versión (2.8.0+11)
+    └── pubspec.yaml           ← dependencias y versión (2.9.0+12)
 ```
 
 ## Ejemplos de código documentado (dartdoc)

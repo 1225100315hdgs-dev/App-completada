@@ -1,7 +1,7 @@
 name: medihora
 description: MediHora 2.0 - seguimiento de medicamentos con roles, Supabase y recompensas.
 publish_to: "none"
-version: 2.8.0+11
+version: 2.9.0+12
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
@@ -33,6 +33,8 @@ dependencies:
   google_mlkit_text_recognition: ">=0.15.0 <2.0.0"
   share_plus: ">=11.0.0 <14.0.0"
   flutter_tts: ^4.2.0
+  # Asistente de voz: reconocimiento de voz del teléfono (v2.9)
+  speech_to_text: ^7.4.0
 
 dev_dependencies:
   flutter_test:

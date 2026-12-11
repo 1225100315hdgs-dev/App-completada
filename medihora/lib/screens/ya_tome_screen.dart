@@ -4,6 +4,7 @@ import '../domain/services/consulta_toma.dart';
 import '../presentation/app_scope.dart';
 import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
+import '../presentation/widgets/foto_pastilla.dart';
 import '../presentation/widgets/medi_pagina.dart';
 import 'rutas.dart';
 
@@ -64,7 +65,11 @@ class YaTomeScreen extends StatelessWidget {
                   bordeColor: color.withValues(alpha: 0.4),
                   padding: const EdgeInsets.all(16),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(icono, color: color, size: 40),
+                    Column(children: [
+                      Icon(icono, color: color, size: 40),
+                      const SizedBox(height: 8),
+                      FotoPastilla(medicamentoId: r.medicamento.id, tamano: 44),
+                    ]),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

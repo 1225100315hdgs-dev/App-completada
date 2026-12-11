@@ -444,6 +444,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
             anchoMinimo: 220,
             children: [
               acceso(Icons.event_note_rounded, 'Agenda', c.primario, () => nav.pushNamed(rutaAgendaTomas)),
+              acceso(Icons.mic_rounded, 'Asistente de voz', c.violeta, () => nav.pushNamed(rutaAsistenteVoz)),
               acceso(Icons.fact_check_rounded, '¿Ya me lo tomé?', c.verde, () => nav.pushNamed(rutaYaTome)),
               acceso(Icons.emergency_rounded, 'Emergencia', c.rojo, () => nav.pushNamed(rutaTarjetaEmergencia)),
               acceso(Icons.document_scanner_rounded, 'Escanear receta', c.primario,
@@ -464,6 +465,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
           anchoMinimo: 140,
           children: [
             acceso(Icons.event_note_rounded, 'Agenda', c.primario, () => nav.pushNamed(rutaAgendaTomas)),
+            acceso(Icons.mic_rounded, 'Asistente de voz', c.violeta, () => nav.pushNamed(rutaAsistenteVoz)),
             acceso(Icons.fact_check_rounded, '¿Ya me lo tomé?', c.verde, () => nav.pushNamed(rutaYaTome)),
             acceso(Icons.emergency_rounded, 'Emergencia', c.rojo, () => nav.pushNamed(rutaTarjetaEmergencia)),
             acceso(Icons.document_scanner_rounded, 'Escanear receta', c.primario,
@@ -473,6 +475,7 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
                 () => nav.pushNamed(rutaPreguntasMedico)),
             acceso(Icons.monitor_heart_rounded, 'Diario de salud', c.rojo, () => nav.pushNamed(rutaDiarioSalud)),
             acceso(Icons.local_pharmacy_rounded, 'Farmacia', c.verde, () => nav.pushNamed(rutaFarmacia)),
+            acceso(Icons.grid_on_rounded, 'Mi pastillero', c.ambar, () => nav.pushNamed(rutaPastillero)),
             acceso(Icons.luggage_rounded, 'Viaje', c.azul, () => nav.pushNamed(rutaViaje)),
             acceso(Icons.rate_review_rounded, 'Propuestas', c.violeta, () => nav.pushNamed(rutaPropuestas)),
             acceso(Icons.sticky_note_2_rounded, 'Notas de cuidado', c.oro, () => nav.pushNamed(rutaNotasCuidado)),

@@ -82,10 +82,14 @@
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MediHora usa el micrófono para que puedas preguntarle al asistente de voz por tus medicinas.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>MediHora convierte tu voz en texto para entender lo que le preguntas al asistente.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>MediHora usa la cámara para tomar la foto de tu receta y llenar los datos de tus medicinas. La foto no se guarda.</string>
+	<string>MediHora usa la cámara para leer tu receta (esa foto no se guarda) y para tomar la foto de tus pastillas, que se guarda solo en tu teléfono.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>MediHora te deja elegir la foto de una receta para llenar los datos de tus medicinas. La foto no se guarda.</string>
+	<string>MediHora te deja elegir la foto de una receta (no se guarda) o de tus pastillas (se guarda solo en tu teléfono).</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>

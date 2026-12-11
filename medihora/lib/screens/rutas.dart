@@ -93,6 +93,12 @@ const String rutaPatrones = '/paciente/patrones';
 
 /// Ruta de las cuentas sin actividad (administrador).
 const String rutaAdminInactividad = '/admin/inactividad';
+
+/// Ruta del asistente de voz.
+const String rutaAsistenteVoz = '/asistente';
+
+/// Ruta de la guía para llenar el pastillero.
+const String rutaPastillero = '/pastillero';
 /// Ruta notas cuidado (argumento: id del paciente).
 const String rutaNotasCuidado = '/notas'; // argumento: id del paciente
 /// Ruta propuestas.

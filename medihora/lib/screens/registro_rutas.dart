@@ -8,6 +8,7 @@ import 'admin_notificaciones_screen.dart';
 import 'admin_roles_screen.dart';
 import 'agua_screen.dart';
 import 'alertas_screen.dart';
+import 'asistente_voz_screen.dart';
 import 'atender_alerta_screen.dart';
 import 'comidas_screen.dart';
 import 'config_avisos_screen.dart';
@@ -27,6 +28,7 @@ import 'escanear_receta_screen.dart';
 import 'exportar_datos_screen.dart';
 import 'farmacia_screen.dart';
 import 'notas_cuidado_screen.dart';
+import 'pastillero_screen.dart';
 import 'patrones_screen.dart';
 import 'preguntas_medico_screen.dart';
 import 'propuestas_screen.dart';
@@ -61,6 +63,8 @@ final Map<String, WidgetBuilder> rutasDeLaApp = {
   rutaSurtidoCuidador: (_) => const SurtidoCuidadorScreen(),
   rutaPatrones: (_) => const PatronesScreen(),
   rutaAdminInactividad: (_) => const AdminInactividadScreen(),
+  rutaAsistenteVoz: (_) => const AsistenteVozScreen(),
+  rutaPastillero: (_) => const PastilleroScreen(),
   rutaNotasCuidado: (_) => const NotasCuidadoScreen(),
   rutaPropuestas: (_) => const PropuestasScreen(),
   rutaProponerCambio: (_) => const ProponerCambioScreen(),
