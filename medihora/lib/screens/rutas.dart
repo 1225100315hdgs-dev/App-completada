@@ -84,6 +84,15 @@ const String rutaYaTome = '/ya-tome';
 
 /// Ruta de la pantalla «Preguntas para mi médico».
 const String rutaPreguntasMedico = '/preguntas-medico';
+
+/// Ruta de la lista de surtido del cuidador.
+const String rutaSurtidoCuidador = '/cuidador/surtido';
+
+/// Ruta de los patrones de cumplimiento de un paciente (argumento: id del paciente).
+const String rutaPatrones = '/paciente/patrones';
+
+/// Ruta de las cuentas sin actividad (administrador).
+const String rutaAdminInactividad = '/admin/inactividad';
 /// Ruta notas cuidado (argumento: id del paciente).
 const String rutaNotasCuidado = '/notas'; // argumento: id del paciente
 /// Ruta propuestas.

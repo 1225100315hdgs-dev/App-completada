@@ -133,6 +133,10 @@ class _Resumen extends StatelessWidget {
                 onPressed: () => nav.pushNamed(rutaNotasCuidado, arguments: paciente.id),
                 icon: const Icon(Icons.sticky_note_2_outlined),
                 label: const Text('Notas de cuidado')),
+          OutlinedButton.icon(
+              onPressed: () => nav.pushNamed(rutaPatrones, arguments: paciente.id),
+              icon: const Icon(Icons.insights_rounded),
+              label: const Text('Patrones de cumplimiento')),
           if (app.puedeVerDiario(paciente.id))
             OutlinedButton.icon(
                 onPressed: () => nav.pushNamed(rutaDiarioSalud, arguments: paciente.id),

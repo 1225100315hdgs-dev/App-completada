@@ -173,6 +173,9 @@ class AdminHomeScreen extends StatelessWidget {
       const SizedBox(height: 10),
       herramienta(Icons.verified_rounded, 'Verificar profesionales', _textoVerificacion(app), c.verde,
           () => nav.pushNamed(rutaAdminProfesionales)),
+      const SizedBox(height: 10),
+      herramienta(Icons.person_off_rounded, 'Cuentas sin actividad', 'Pacientes que dejaron de registrar tomas',
+          c.rojo, () => nav.pushNamed(rutaAdminInactividad)),
       SeccionTitulo('Actividad reciente',
           icono: Icons.history_rounded, accion: 'Ver todo', alPresionar: () => shell?.irA(3)),
       if (eventos.isEmpty)

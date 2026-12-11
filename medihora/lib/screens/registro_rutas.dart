@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'admin_bitacora_screen.dart';
 import 'admin_catalogo_screen.dart';
 import 'admin_gamificacion_screen.dart';
+import 'admin_inactividad_screen.dart';
 import 'admin_notificaciones_screen.dart';
 import 'admin_roles_screen.dart';
 import 'agua_screen.dart';
@@ -26,6 +27,7 @@ import 'escanear_receta_screen.dart';
 import 'exportar_datos_screen.dart';
 import 'farmacia_screen.dart';
 import 'notas_cuidado_screen.dart';
+import 'patrones_screen.dart';
 import 'preguntas_medico_screen.dart';
 import 'propuestas_screen.dart';
 import 'proponer_cambio_screen.dart';
@@ -36,6 +38,7 @@ import 'recordatorios_screen.dart';
 import 'registro_screen.dart';
 import 'rutas.dart';
 import 'seguimiento_paciente_screen.dart';
+import 'surtido_cuidador_screen.dart';
 import 'tarjeta_emergencia_screen.dart';
 import 'viaje_screen.dart';
 import 'ya_tome_screen.dart';
@@ -55,6 +58,9 @@ final Map<String, WidgetBuilder> rutasDeLaApp = {
   rutaViaje: (_) => const ViajeScreen(),
   rutaYaTome: (_) => const YaTomeScreen(),
   rutaPreguntasMedico: (_) => const PreguntasMedicoScreen(),
+  rutaSurtidoCuidador: (_) => const SurtidoCuidadorScreen(),
+  rutaPatrones: (_) => const PatronesScreen(),
+  rutaAdminInactividad: (_) => const AdminInactividadScreen(),
   rutaNotasCuidado: (_) => const NotasCuidadoScreen(),
   rutaPropuestas: (_) => const PropuestasScreen(),
   rutaProponerCambio: (_) => const ProponerCambioScreen(),

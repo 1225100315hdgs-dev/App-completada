@@ -3,7 +3,7 @@
 **Recordatorio y seguimiento de medicamentos** para pacientes, familiares o cuidadores y
 profesionales de salud. Aplicación móvil hecha en Flutter, con Supabase como servidor.
 
-![Versión](https://img.shields.io/badge/versión-2.7.0%20(10)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
+![Versión](https://img.shields.io/badge/versión-2.8.0%20(11)-0E8A8F) ![Plataforma](https://img.shields.io/badge/Android-7.0%2B-3DDC84) ![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B)
 
 ## Descripción
 
@@ -37,6 +37,9 @@ de la medicina en la pantalla de bloqueo.
 11. **¿Ya me lo tomé?** *(nuevo en 2.7)*: responde en letra grande, por cada medicamento, si ya confirmaste la toma de hoy, si quedó sin confirmar u omitida, y cuál es la siguiente. Ayuda a no tomar doble por olvido; no indica tomar ni repetir dosis.
 12. **Aviso de medicamento repetido** *(nuevo en 2.7)*: al registrar un medicamento, avisa si ya tienes uno activo con el mismo nombre (sin importar acentos, mayúsculas o concentración). Solo avisa; tú decides si lo guardas.
 13. **Preguntas para mi médico** *(nuevo en 2.7)*: anota tus dudas cuando te surjan, llévalas a tu próxima cita, márcalas como respondidas con lo que te dijo el médico y compártelas. Se guardan solo en el teléfono.
+14. **Medicamentos por surtir** *(cuidador, nuevo en 2.8)*: junta en una sola lista los medicamentos que se acaban en 3, 7 o 14 días de todas las personas a su cuidado, con los urgentes primero, para comprarlos en una visita a la farmacia y compartir la lista.
+15. **Patrones de cumplimiento** *(profesional y cuidador, nuevo en 2.8)*: en el seguimiento de un paciente, muestra el cumplimiento por parte del día, día de la semana y medicamento en los últimos 14, 30 o 90 días, y resume lo más notable. Solo describe los datos; no propone cambios de horario ni dosis.
+16. **Cuentas sin actividad** *(administrador, nuevo en 2.8)*: lista a los pacientes con tratamiento activo que llevan 3, 7, 14 o 30 días sin registrar tomas o que nunca han registrado una, para darles seguimiento. Solo usa fechas, sin mostrar medicamentos ni datos de salud.
 10. **Panel de administración**: usuarios y roles, catálogo de medicamentos, estadísticas, anuncios y verificación de profesionales.
 
 ## Capturas de pantalla
@@ -117,7 +120,7 @@ App-completada/
     ├── assets/                ← ícono y fuentes
     ├── android/  ios/         ← proyectos nativos
     ├── PRIVACIDAD.md          ← aviso de privacidad
-    └── pubspec.yaml           ← dependencias y versión (2.7.0+10)
+    └── pubspec.yaml           ← dependencias y versión (2.8.0+11)
 ```
 
 ## Ejemplos de código documentado (dartdoc)

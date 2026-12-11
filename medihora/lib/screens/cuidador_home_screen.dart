@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/fechas.dart';
+import '../domain/services/lista_surtido.dart';
 import '../presentation/app_scope.dart';
 import '../presentation/tema.dart';
 import '../presentation/widgets/componentes.dart';
@@ -143,6 +144,36 @@ class CuidadorHomeScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 12),
+            Builder(builder: (context) {
+              final surtido = ListaSurtido.generar([
+                for (final p in pacientes)
+                  MedicamentosDePaciente(
+                      pacienteId: p.id, nombre: p.nombre, medicamentos: app.medicamentosDePaciente(p.id)),
+              ]);
+              return MediTarjeta(
+                onTap: () => Navigator.of(context).pushNamed(rutaSurtidoCuidador),
+                color: surtido.urgentes > 0 ? c.rojoSuave : null,
+                padding: const EdgeInsets.all(16),
+                child: Row(children: [
+                  Icon(Icons.local_pharmacy_rounded, color: surtido.urgentes > 0 ? c.rojo : c.verde, size: 32),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Medicamentos por surtir', style: Tema.subtitulo(tamano: 17)),
+                      Text(
+                        surtido.items.isEmpty
+                            ? 'Nada se acaba en los próximos 7 días.'
+                            : '${surtido.items.length} se acaban en 7 días o menos'
+                                '${surtido.urgentes > 0 ? ' (${surtido.urgentes} urgentes)' : ''}.',
+                        style: Tema.cuerpo(tamano: 14.5, color: c.textoSuave),
+                      ),
+                    ]),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ]),
+              );
+            }),
             const SeccionTitulo('Personas a mi cuidado', icono: Icons.family_restroom_rounded),
             if (pacientes.isNotEmpty)
               Padding(
